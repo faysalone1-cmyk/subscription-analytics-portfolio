@@ -112,3 +112,395 @@ models:
         description: >-
           Recovered invoices divided by invoices with at least one failed attempt;
           null when the date has no initially failed invoices.
+
+  - name: mart_subscription_mrr_monthly
+    description: >-
+      One row per calendar month summarizing active subscription MRR, ARR, and
+      lifecycle movements. Active-to-past-due and recovery transitions are
+      signed payment-status adjustments, separate from churn.
+    columns:
+      - name: snapshot_month
+        description: First day of the calendar month represented by the mart.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: snapshot_date
+        description: Calendar month-end date represented by the mart.
+        data_tests:
+          - not_null
+
+      - name: subscription_count
+        description: Number of subscriptions represented in the detailed monthly snapshot.
+        data_tests:
+          - not_null
+
+      - name: active_subscription_count
+        description: Number of active subscriptions contributing to ending MRR.
+        data_tests:
+          - not_null
+
+      - name: beginning_mrr_eur
+        description: Prior month's ending MRR; zero for the first observed month.
+        data_tests:
+          - not_null
+
+      - name: new_mrr_eur
+        description: MRR added by subscriptions converting from trial to active in the month.
+        data_tests:
+          - not_null
+
+      - name: expansion_mrr_eur
+        description: Positive MRR change from active plan upgrades in the month.
+        data_tests:
+          - not_null
+
+      - name: payment_status_mrr_change_eur
+        description: >-
+          Signed MRR change from active-to-past-due transitions and later
+          payment recovery; excluded from churn.
+        data_tests:
+          - not_null
+
+      - name: contraction_mrr_eur
+        description: Positive magnitude of MRR removed by active plan downgrades.
+        data_tests:
+          - not_null
+
+      - name: churned_mrr_eur
+        description: Positive magnitude of MRR removed by active-to-canceled transitions.
+        data_tests:
+          - not_null
+
+      - name: ending_mrr_eur
+        description: Total MRR for active subscriptions at calendar month-end.
+        data_tests:
+          - not_null
+
+      - name: arr_eur
+        description: Ending MRR multiplied by 12; operational annualized run rate.
+        data_tests:
+          - not_null
+
+      - name: bridge_ending_mrr_eur
+        description: Beginning MRR plus additions and adjustments less contractions and churn.
+        data_tests:
+          - not_null
+
+      - name: mrr_bridge_difference_eur
+        description: Ending MRR minus the value implied by the monthly movement bridge.
+        data_tests:
+          - not_null
+
+  - name: mart_payment_health_monthly
+    description: >-
+      One row per invoice-issue month and customer acquisition channel with
+      governed collection, first-attempt success, payment recovery, and refund
+      metrics. Collection and recovery use the approved five-day maturity rule.
+    columns:
+      - name: invoice_issue_month
+        description: First day of the calendar month in which invoices were issued.
+        data_tests:
+          - not_null
+
+      - name: acquisition_channel
+        description: Customer acquisition channel, with missing values labeled unknown.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['organic_search', 'paid_search', 'paid_social', 'referral', 'affiliate', 'direct', 'unknown']
+
+      - name: invoice_count
+        description: All invoices issued in the cohort, including void invoices.
+        data_tests:
+          - not_null
+
+      - name: eligible_mature_invoice_count
+        description: Mature invoices excluding void invoices; denominator for collection rate.
+        data_tests:
+          - not_null
+
+      - name: paid_mature_invoice_count
+        description: Eligible mature invoices collected by the reporting cutoff.
+        data_tests:
+          - not_null
+
+      - name: collection_rate
+        description: Paid mature invoices divided by eligible mature invoices; null with no eligible invoices.
+
+      - name: attempted_invoice_count
+        description: Non-void invoices with one or more payment attempts.
+        data_tests:
+          - not_null
+
+      - name: first_attempt_paid_invoice_count
+        description: Attempted non-void invoices paid without an earlier failed attempt.
+        data_tests:
+          - not_null
+
+      - name: first_attempt_success_rate
+        description: First-attempt paid invoices divided by attempted non-void invoices; null with no attempts.
+
+      - name: failed_mature_invoice_count
+        description: Mature non-void invoices with at least one failed attempt.
+        data_tests:
+          - not_null
+
+      - name: recovered_mature_invoice_count
+        description: Mature non-void invoices paid after one or more failed attempts.
+        data_tests:
+          - not_null
+
+      - name: payment_recovery_rate
+        description: Recovered mature invoices divided by mature invoices with a failed attempt.
+
+      - name: collected_invoice_count
+        description: Non-void invoices paid by the reporting cutoff.
+        data_tests:
+          - not_null
+
+      - name: refunded_paid_invoice_count
+        description: Collected non-void invoices with at least one successful refund.
+        data_tests:
+          - not_null
+
+      - name: invoice_refund_rate
+        description: Refunded paid invoices divided by collected invoices.
+
+      - name: gross_collected_eur
+        description: Total successfully collected euros for non-void paid invoices.
+        data_tests:
+          - not_null
+
+      - name: refunded_eur
+        description: Total euros refunded against non-void paid invoices.
+        data_tests:
+          - not_null
+
+      - name: refund_amount_rate
+        description: Refunded euros divided by gross collected euros; null when nothing was collected.
+
+  - name: mart_trial_to_paid_conversion
+    description: >-
+      One row per trial-start cohort month and acquisition channel. Counts
+      subscription instances with a complete 14-day observation window and
+      treats a first trial-converted lifecycle event exactly 14 elapsed days
+      after trial start as a conversion. Reactivations are excluded.
+    columns:
+      - name: trial_start_month
+        description: Calendar month in which the subscription trial started.
+        data_tests:
+          - not_null
+
+      - name: acquisition_channel
+        description: Customer acquisition channel, or unknown when unavailable.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['organic_search', 'paid_search', 'paid_social', 'referral', 'affiliate', 'direct', 'unknown']
+
+      - name: eligible_trial_count
+        description: >-
+          Trial-started subscription instances with a full 14-day observation
+          period by the 2026-06-30 reporting cutoff.
+        data_tests:
+          - not_null
+
+      - name: converted_trial_count
+        description: >-
+          Eligible trial instances with a trialing-to-active lifecycle event
+          no later than 14 elapsed days after trial start, inclusive.
+        data_tests:
+          - not_null
+
+      - name: trial_to_paid_conversion_rate
+        description: Converted trial instances divided by eligible trial instances.
+        data_tests:
+          - not_null
+
+  - name: mart_subscription_mrr_by_channel
+    description: >-
+      Monthly subscription MRR and movement bridge by customer acquisition
+      channel. Each month/channel bridge reconciles to its ending MRR, and
+      channel totals reconcile to the portfolio-wide bridge.
+    columns:
+      - name: snapshot_month
+        description: First day of the calendar month represented.
+        data_tests:
+          - not_null
+
+      - name: snapshot_date
+        description: Last calendar day of the represented month.
+        data_tests:
+          - not_null
+
+      - name: acquisition_channel
+        description: Customer acquisition channel or unknown when unavailable.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['organic_search', 'paid_search', 'paid_social', 'referral', 'affiliate', 'direct', 'unknown']
+
+      - name: subscription_count
+        description: Subscription instances represented in the monthly channel snapshot.
+        data_tests:
+          - not_null
+
+      - name: active_subscription_count
+        description: Active subscription instances contributing to ending MRR.
+        data_tests:
+          - not_null
+
+      - name: beginning_mrr_eur
+        description: Prior month ending MRR for this acquisition channel.
+        data_tests:
+          - not_null
+
+      - name: new_mrr_eur
+        description: MRR added by trial conversions in this month and channel.
+        data_tests:
+          - not_null
+
+      - name: expansion_mrr_eur
+        description: Positive MRR movement from plan upgrades.
+        data_tests:
+          - not_null
+
+      - name: payment_status_mrr_change_eur
+        description: Signed MRR adjustment for active-to-past-due and recovery events.
+        data_tests:
+          - not_null
+
+      - name: contraction_mrr_eur
+        description: Positive magnitude of MRR removed by plan downgrades.
+        data_tests:
+          - not_null
+
+      - name: churned_mrr_eur
+        description: MRR removed by active-to-canceled transitions.
+        data_tests:
+          - not_null
+
+      - name: ending_mrr_eur
+        description: Active recurring revenue at month end for this channel.
+        data_tests:
+          - not_null
+
+      - name: arr_eur
+        description: Ending MRR multiplied by 12 for this channel.
+        data_tests:
+          - not_null
+
+      - name: bridge_ending_mrr_eur
+        description: Beginning MRR plus net movements for this channel.
+        data_tests:
+          - not_null
+
+      - name: mrr_bridge_difference_eur
+        description: Difference between snapshot ending MRR and movement bridge.
+        data_tests:
+          - not_null
+
+  - name: mart_customer_retention_90d
+    description: >-
+      90-day retained customer rate by first paid-start month and acquisition
+      channel. Customers enter once at their first paid start and qualify as
+      retained with lesson activity in days 61 through 90.
+    columns:
+      - name: paid_start_month
+        description: Calendar month of the customer's first paid start.
+        data_tests:
+          - not_null
+
+      - name: acquisition_channel
+        description: Customer acquisition channel or unknown when unavailable.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['organic_search', 'paid_search', 'paid_social', 'referral', 'affiliate', 'direct', 'unknown']
+
+      - name: eligible_paid_start_customer_count
+        description: Distinct first-paid-start customers with a complete 90-day observation window.
+        data_tests:
+          - not_null
+
+      - name: retained_customer_count
+        description: Eligible customers with lesson activity during days 61 through 90 after first paid start.
+        data_tests:
+          - not_null
+
+      - name: retained_customer_rate_90d
+        description: Retained customer count divided by eligible first-paid-start customers.
+        data_tests:
+          - not_null
+
+  - name: mart_onboarding_activation
+    description: >-
+      Customer onboarding completion within seven elapsed days of the first
+      onboarding start, grouped by start month and starting platform. The
+      working definition is validated; the seven-day window awaits owner approval.
+    columns:
+      - name: onboarding_start_month
+        description: Calendar month of the customer's first onboarding start.
+        data_tests:
+          - not_null
+
+      - name: platform
+        description: Platform recorded on the customer's first onboarding start.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ios', 'android', 'web']
+
+      - name: eligible_onboarding_customer_count
+        description: Distinct first-start customers with a complete seven-day observation window.
+        data_tests:
+          - not_null
+
+      - name: activated_customer_count
+        description: Eligible customers completing onboarding after start and within seven elapsed days.
+        data_tests:
+          - not_null
+
+      - name: onboarding_completion_rate_7d
+        description: Activated customers divided by eligible first-start customers.
+        data_tests:
+          - not_null
+
+  - name: mart_customer_revenue_retention_monthly
+    description: >-
+      Month-over-month customer opening-cohort GRR, NRR, and logo churn. GRR
+      caps each customer's ending active MRR at opening MRR; NRR includes
+      expansion. Active-to-past-due reduces active-MRR GRR/NRR and is reported
+      separately; past-due-only customers are excluded from canceled logo churn.
+    columns:
+      - name: reporting_month
+        description: Month of the ending customer snapshot.
+        tests:
+          - not_null
+          - unique
+      - name: observed_opening_customer_count
+        description: Opening active customers with an ending-month snapshot.
+        tests:
+          - not_null
+      - name: observed_opening_mrr_eur
+        description: Opening active MRR for the observed opening customer cohort.
+        tests:
+          - not_null
+      - name: grr_active_mrr
+        description: Gross revenue retention, excluding expansion and including active-MRR losses from past-due transitions.
+        tests:
+          - not_null
+      - name: nrr_active_mrr
+        description: Net revenue retention for the opening customer cohort, including expansion.
+        tests:
+          - not_null
+      - name: logo_churn_rate_excluding_past_due
+        description: Canceled opening active customers with no active or past-due subscription, divided by observed opening active customers.
+        tests:
+          - not_null

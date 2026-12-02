@@ -1,6 +1,6 @@
 # SkillSpring Dimensional Model Design
 
-Status: Week 3 dimensional models implemented and validated; physical-design benchmark remains open
+Status: Week 3 dimensional models implemented and validated; product-event physical-design benchmark completed
 
 ## Purpose
 
@@ -87,27 +87,73 @@ model instead of rebuilding its complete upstream logic on every request.
 | `fct_subscriptions` | Table | None | None | Roughly 47,000 subscription rows remain small and are commonly read as a complete population. |
 | `fct_subscription_events` | Table | None initially | None initially | Roughly 129,000 rows do not yet justify many small date partitions; re-evaluate after measuring growth and query patterns. |
 | `int_invoice_payment_outcomes` | View | None | None | Roughly 129,000 already-aggregated rows remain inexpensive at the current portfolio scale; re-evaluate as invoice history grows. |
-| `fct_product_events` | Table | None currently | None currently | Nearly two million rows justify a measured partitioning and clustering benchmark before changing the physical design. |
+| `fct_product_events` | Table | None currently | None currently | The tested `event_date` partition plus `event_name, customer_id` clustering candidate lowered the April query's dry-run upper bound by 91.41%; the production layout remains unchanged pending a history-retention decision. |
 
-`event_date` is derived from `occurred_at`. The intended benchmark will compare
-the current table with a candidate partition on `event_date` and candidate
-clusters on `event_name` and `customer_id` using equivalent filters.
+`event_date` is derived from `occurred_at`. A BigQuery benchmark compared the
+current table with a candidate partitioned on `event_date` and clustered on
+`event_name` and `customer_id` using the same date and event filters. The
+candidate remains a benchmark only; the production dbt model is not yet changed.
 
 Partitioning is not applied automatically to every fact. Small facts would form
 many tiny partitions with little expected benefit. The design records current
 scale and will change only when measured query behavior supports the tradeoff.
 
-## Efficiency evidence plan
+## Efficiency benchmark evidence
 
-After `fct_product_events` is built, run equivalent BigQuery dry runs against:
+The benchmark used the April 2026 `lesson_started` query below against both
+tables. Both returned 49,079 rows, so the comparison held the selected columns,
+date range, and event filter constant.
 
-1. The unpartitioned product-event input.
-2. The partitioned and clustered `fct_product_events` table.
+```sql
+SELECT product_event_id, customer_id, event_date, event_name
+FROM `skillspring-analytics.skillspring_analytics.fct_product_events`
+WHERE event_date >= DATE("2026-04-01")
+  AND event_date < DATE("2026-05-01")
+  AND event_name = "lesson_started";
+```
 
-Both queries will filter the same date range and `event_name`. Record estimated
-bytes processed, the absolute and percentage difference, and the exact SQL.
-This becomes the Week 3 evidence that a physical-design choice improved a real
-query rather than merely adding configuration.
+The temporary candidate was built from the full fact with this physical design
+and explicit retention settings:
+
+```sql
+CREATE OR REPLACE TABLE
+  `skillspring-analytics.skillspring_analytics.product_events_benchmark_partitioned`
+PARTITION BY event_date
+CLUSTER BY event_name, customer_id
+OPTIONS (
+  partition_expiration_days = 2000,
+  expiration_timestamp = TIMESTAMP_ADD(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
+)
+AS
+SELECT *
+FROM `skillspring-analytics.skillspring_analytics.fct_product_events`;
+```
+
+The candidate query changed only the table name to
+`skillspring-analytics.skillspring_analytics.product_events_benchmark_partitioned`.
+
+| Table | Rows | Estimated bytes processed |
+|---|---:|---:|
+| Current unpartitioned `fct_product_events` | 1,998,136 | 95,073,288 (precise dry-run estimate) |
+| Partitioned and clustered benchmark candidate | 1,998,136 | 8,169,138 (dry-run upper bound) |
+
+The candidate's reported upper-bound estimate is 86,904,150 bytes (91.41%)
+below the baseline's precise estimate. This is evidence that the tested layout
+prunes data for this date-and-event query. It does not isolate the effect of
+clustering from partitioning, prove faster wall-clock runtime, or establish
+savings for other query shapes. The candidate table was temporary, configured
+to expire after one day, and deleted after the measurements.
+
+### Retention constraint discovered during the benchmark
+
+The `skillspring_analytics` dataset has a 60-day default partition expiration.
+The source event history ends on 2026-06-30, so inheriting that default would
+expire all historical partitions in a newly partitioned copy. The empty first
+candidate exposed this risk. The temporary benchmark candidate explicitly set
+a 2,000-day partition lifetime to override the dataset default and a one-day
+table lifetime for cleanup. The dataset setting was not changed. Before
+partitioning the production model, choose and document an appropriate retention
+period; it must preserve the historical event range required by analytics.
 
 ## Remaining design decisions
 
@@ -116,5 +162,6 @@ filters, table sizes, and update behavior:
 
 - Whether measured growth later justifies partitioning or clustering the smaller
   facts.
-- The measured BigQuery dry-run result and final physical design for
-  `fct_product_events`.
+- Whether to apply the measured partitioning and clustering layout to the
+  production `fct_product_events` dbt model, including a retention policy that
+  preserves required history.
