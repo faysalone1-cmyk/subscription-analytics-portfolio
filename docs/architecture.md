@@ -1,6 +1,6 @@
 # SkillSpring Analytics Architecture
 
-Status: Week 3 dimensional lineage validated and merged through 2026-11-05
+Status: Week 3 lineage validated; Week 4 MRR, payment-health, trial-conversion, channel-MRR, 90-day retention, and working activation marts validated through 2026-11-30
 
 ## Purpose
 
@@ -16,7 +16,7 @@ flowchart LR
         validator["Python data validator"]
         loader["BigQuery raw-data loader"]
         sources["dbt source declarations"]
-        models["Fifteen dbt models across three layers"]
+        models["Twenty-two dbt models across three layers"]
         checks["Generic tests, singular tests, and validation SQL"]
         evidence["Validation evidence"]
     end
@@ -32,10 +32,18 @@ flowchart LR
         recoveryMart["Daily payment-recovery mart"]
         dimensions["Customer and plan-version dimensions"]
         facts["Subscription, lifecycle-event, and product-event facts"]
+        mrrSnapshot["Subscription-month MRR snapshot"]
+        mrrMart["Portfolio-wide monthly MRR and ARR bridge"]
+        paymentHealth["Monthly payment health by invoice cohort and channel"]
+        trialConversion["Trial conversion by trial-start month and acquisition channel"]
+        channelMrr["Monthly MRR bridge by acquisition channel"]
+        retention["90-day retained customers by paid-start month and channel"]
+        activation["Onboarding completion by start month and platform (approved 7-day window)"]
+        revenueRetention["Monthly customer GRR, NRR, and logo churn"]
     end
 
     subgraph planned["Planned later weeks"]
-        dimensional["Governed metric marts and dictionary"]
+        dimensional["Remaining governed metric marts"]
         pythonAnalysis["Python analysis and experiment"]
         dashboard["Dashboard and case study"]
     end
@@ -48,12 +56,27 @@ flowchart LR
     loader -->|"Creates raw tables"| rawData
     rawData -->|"Referenced by"| sources
     sources -->|"Feeds"| models
-    models -->|"Creates views"| stagingViews
+    models -->|"Creates staging views"| stagingViews
     stagingViews -->|"Aggregated safely"| invoiceOutcomes
     invoiceOutcomes -->|"Grouped by invoice date"| recoveryMart
     stagingViews -->|"Publishes conformed entities"| dimensions
     stagingViews -->|"Publishes analytical events"| facts
     dimensions -->|"Enriches"| facts
+    facts -->|"Lifecycle state by month-end"| mrrSnapshot
+    dimensions -->|"Supplies plan prices"| mrrSnapshot
+    mrrSnapshot -->|"Aggregated to monthly movement bridge"| mrrMart
+    mrrSnapshot -->|"Aggregated to opening customer cohort"| revenueRetention
+    facts -->|"Lifecycle movement amounts"| mrrMart
+    facts -->|"Trial start and conversion milestones"| trialConversion
+    facts -->|"Paid starts and lesson activity"| retention
+    dimensions -->|"Acquisition channel context"| retention
+    facts -->|"First onboarding starts and completion events"| activation
+    mrrMart -->|"Portfolio totals reconciled by customer acquisition channel"| channelMrr
+    dimensions -->|"Supplies historical plan prices"| mrrMart
+    mrrMart -.->|"Segmented revenue metrics pending"| dimensional
+    intPayments -->|"Invoice outcomes and attempt history"| paymentHealth
+    facts -->|"Subscription customer keys"| paymentHealth
+    dimensions -->|"Acquisition channel context"| paymentHealth
     rawData -->|"Validated by"| checks
     stagingViews -->|"Validated by"| checks
     invoiceOutcomes -->|"Validated by"| checks
@@ -61,6 +84,9 @@ flowchart LR
     checks -->|"Documents results"| evidence
     recoveryMart -.->|"Future input"| dimensional
     facts -.->|"Future input"| dimensional
+    retention -->|"Validated product retention evidence"| dimensional
+    activation -->|"Approved seven-day activation metric"| dimensional
+    revenueRetention -->|"Validated monthly retention metrics"| dimensional
     dimensional -.-> pythonAnalysis
     pythonAnalysis -.-> dashboard
 ```
@@ -77,7 +103,7 @@ Solid connections represent current working lineage. Dotted connections represen
 | dbt source declarations | Repository | Register raw-table addresses, descriptions, and lineage without copying data | Version controlled metadata |
 | Staging layer | BigQuery `skillspring_analytics` | Apply light, reusable, grain-preserving transformations | Eight logical views |
 | Intermediate layer | BigQuery `skillspring_analytics` | Aggregate attempts and refunds safely to one row per invoice and classify outcomes | One logical view |
-| Mart layer | BigQuery `skillspring_analytics` | Publish conformed dimensions, analytical facts, and daily invoice-cohort payment recovery | Five tables and one logical view |
+| Mart layer | BigQuery `skillspring_analytics` | Publish conformed dimensions, analytical facts, monthly MRR snapshots and bridge, monthly invoice-cohort payment health, and daily payment recovery | Nine tables and one logical view |
 | Tests and validation | Repository plus BigQuery execution | Detect grain, relationship, accepted-value, and transformation failures | Version-controlled tests and evidence |
 
 ## Current dbt lineage
@@ -102,6 +128,12 @@ Solid connections represent current working lineage. Dotted connections represen
 | `stg_subscriptions` | `fct_subscriptions` | One row per subscription instance | Trial, conversion, cancellation, and current-state milestones |
 | `stg_subscription_events`, `fct_subscriptions` | `fct_subscription_events` | One row per lifecycle event | Customer enrichment and ordered lifecycle transitions |
 | `stg_product_events` | `fct_product_events` | One row per product event | Analysis-ready event, session, platform, and content context |
+| `fct_subscription_events`, `dim_plan_versions` | `fct_subscription_mrr_monthly` | One row per subscription and calendar month | Latest lifecycle status and plan as of month-end; active-only monthlyized recurring value |
+| `fct_subscription_mrr_monthly`, `fct_subscription_events`, `dim_plan_versions` | `mart_subscription_mrr_monthly` | One row per calendar month | Beginning and ending MRR, new/expansion/contraction/churn movements, signed payment-status changes, and ARR |
+| `int_invoice_payment_outcomes`, `fct_subscriptions`, `dim_customers` | `mart_payment_health_monthly` | One row per invoice issue month and acquisition channel | Mature collection and recovery rates, first-attempt success, invoice and amount refund rates |
+| `fct_subscriptions`, `fct_subscription_events`, `dim_customers` | `mart_trial_to_paid_conversion` | One row per trial-start month and acquisition channel | Mature 14-day trial denominator and inclusive day-14 conversion numerator, excluding reactivations |
+| `fct_subscription_mrr_monthly`, `fct_subscription_events`, `dim_customers`, `dim_plan_versions` | `mart_subscription_mrr_by_channel` | One row per snapshot month and acquisition channel | Channel-level beginning/ending MRR, ARR, movement components, and reconciliation to portfolio bridge |
+| `fct_subscription_mrr_monthly` | `mart_customer_revenue_retention_monthly` | One row per month-to-month transition | Opening active customer cohort, capped GRR, expansion-inclusive NRR, past-due lapse counts, and canceled logo churn |
 
 ## Modeling boundary
 
@@ -122,7 +154,10 @@ Payment attempts are aggregated by invoice and refunds are linked to their succe
 - The full generator produced 2,512,863 rows across nine entities using seed `20260827`.
 - Local validation passed 11 independent groups with zero errors.
 - Warehouse raw validation passed 27 checks.
-- The latest full dbt build created 15 models and passed 177 data tests (`PASS=192 WARN=0 ERROR=0 SKIP=0`).
+- The last full Week 3 dbt build created 15 models and passed 177 data tests (`PASS=192 WARN=0 ERROR=0 SKIP=0`).
+- The Week 4 MRR snapshot selected build created one table and passed 19 data tests (`PASS=20 WARN=0 ERROR=0 SKIP=0`). The model contains 438,205 subscription-month rows across 18 months. Its June 2026 snapshot matched the current subscription fact on all 46,810 statuses and plan versions, with 17,701 active subscriptions and zero MRR difference after independent calculation.
+- The portfolio-wide MRR aggregate selected build created one table and passed 16 data tests (`PASS=17 WARN=0 ERROR=0 SKIP=0`). The updated reconciliation includes independent lifecycle-event movement-component checks. The monthly bridge reconciles to the detailed snapshot for all 18 months with zero residual. June ending MRR is EUR 357,646.576667955 and ARR is EUR 4,291,758.92001546. The bridge treats active-to-past-due and recovery changes separately from churn. Faisal's local run completed in 15.77 seconds on 2026-11-12.
+- The monthly payment-health mart produced 108 invoice-issue-month × acquisition-channel rows. Its selected dbt build passed one table and 15 tests (`PASS=16 WARN=0 ERROR=0 SKIP=0`) in 9.63 seconds, processing 12.9 MiB. The independent query in `sql/validation/payment_health_monthly_validation.sql` rebuilt attempt and refund outcomes from staging rows and returned zero violations for cohort coverage, metric reconciliation, and duplicate keys.
 - Independent staging checks confirmed preserved plan, invoice, and refund grains; exact euro conversions; consistent statuses and timestamps; valid invoice periods; positive amounts; successful refund parents; and no over-refunded payments.
 - The invoice-grain model retained 128,633 rows and 128,633 distinct invoice IDs, with zero attempt, status, outcome, refund, or net-amount mismatches.
 - The daily mart retained all 128,633 invoices across 532 unique invoice dates, with zero daily formula, rate, financial, or cross-layer reconciliation differences.

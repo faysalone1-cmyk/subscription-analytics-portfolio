@@ -385,3 +385,94 @@ models:
 
       - name: lesson_id
         description: Lesson context when the event relates to a lesson.
+
+  - name: fct_subscription_mrr_monthly
+    description: >-
+      One row per subscription and calendar month, carrying the latest recorded
+      lifecycle state as of month-end and its monthlyized recurring value.
+      Only subscriptions in active status contribute MRR; trials and past-due
+      subscriptions remain in the snapshot with zero MRR.
+    columns:
+      - name: snapshot_month
+        description: First calendar day of the month represented by the snapshot.
+        data_tests:
+          - not_null
+
+      - name: snapshot_date
+        description: Calendar month-end date for the snapshot.
+        data_tests:
+          - not_null
+
+      - name: subscription_id
+        description: Subscription identifier; repeats across monthly snapshots.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_subscriptions')
+                field: subscription_id
+
+      - name: customer_id
+        description: Customer who owns the subscription.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: last_subscription_event_id
+        description: Latest lifecycle event at or before the represented month-end.
+        data_tests:
+          - not_null
+
+      - name: last_lifecycle_event_at
+        description: Timestamp of the lifecycle event that determines month-end state.
+        data_tests:
+          - not_null
+
+      - name: subscription_status
+        description: Subscription status after the latest lifecycle event by month-end.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['trialing', 'active', 'past_due', 'canceled']
+
+      - name: plan_version_id
+        description: Plan version in effect after the latest lifecycle event by month-end.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_plan_versions')
+                field: plan_version_id
+
+      - name: billing_interval
+        description: Recurring billing interval of the month-end plan version.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['month', 'year']
+
+      - name: price_eur
+        description: EUR catalog price for the plan version in effect at month-end.
+        data_tests:
+          - not_null
+
+      - name: is_mrr_eligible
+        description: True only when the month-end subscription status is active.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true, false]
+                quote: false
+
+      - name: mrr_eur
+        description: >-
+          Monthly recurring run rate for this subscription; annual catalog
+          prices are divided by 12 and non-active statuses contribute zero.
+        data_tests:
+          - not_null

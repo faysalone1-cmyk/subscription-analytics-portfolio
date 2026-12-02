@@ -4,7 +4,7 @@ SkillSpring is a production-style analytics portfolio project for a fictional co
 
 ## Project status
 
-Week 3 complete — the repository now contains a governed dimensional model for subscriptions, lifecycle events, product interactions, and invoice-payment recovery. The dbt project is connected to two EU BigQuery datasets. The validated `skillspring_raw` layer contains 2,512,863 deterministic synthetic rows across nine physical tables. The `skillspring_analytics` layer contains eight grain-preserving staging views, one invoice-grain intermediate view, one daily payment-recovery mart, two conformed dimensions, and three core facts. Week 4 metric governance is next.
+Week 3 is complete and Week 4 metric governance is underway. The repository contains a governed dimensional model for subscriptions, lifecycle events, product interactions, invoice-payment recovery, and monthly subscription revenue. The dbt project is connected to two EU BigQuery datasets. The validated `skillspring_raw` layer contains 2,512,863 deterministic synthetic rows across nine physical tables. The `skillspring_analytics` layer contains eight grain-preserving staging views, one invoice-grain intermediate view, seven monthly metric marts, one daily payment-recovery mart, two conformed dimensions, and four core facts. The portfolio-wide MRR and ARR bridge, invoice-month payment-health mart, trial-to-paid conversion mart, channel MRR bridge, 90-day customer retention mart, and a working onboarding activation mart are implemented and independently reconciled. The seven-day activation window is approved by Faisal and implemented; the customer-month GRR/NRR/logo-churn mart is built and validated. Week 4 handoff review remains before Week 5.
 
 ## Evidence at a glance
 
@@ -14,9 +14,17 @@ Week 3 complete — the repository now contains a governed dimensional model for
 | Raw BigQuery tables | 9 |
 | Local validation groups | 11 passed |
 | Warehouse raw checks | 27 passed |
-| dbt models | 15 across staging, intermediate, and mart layers |
-| dbt data tests | 177 passed |
-| Full dbt build | 192/192 operations passed |
+| dbt models | 23 across staging, intermediate, and mart layers |
+| dbt data tests | 273 declared; MRR bridge, payment-health, trial-conversion, and channel-MRR builds passed |
+| Last full dbt build (Week 3) | 192/192 operations passed |
+| MRR snapshot build | 20/20 model and test operations passed |
+| MRR aggregate build | 17/17 model and test operations passed, including the enhanced movement-component reconciliation |
+| MRR monthly snapshot | 438,205 rows across 18 months; June matched the current subscription snapshot |
+| MRR bridge | Zero residual across all 18 months |
+| Payment-health mart | 108 month/channel rows; 15/15 tests and 3/3 independent controls passed; weighted mature collection 96.52% |
+| Trial conversion mart | 108 month/channel rows; 7/7 tests and 3/3 independent controls passed; weighted conversion 56.20% |
+| Channel MRR mart | 108 month/channel rows; 17/17 tests and 18/18 build operations passed; zero segment and portfolio bridge residuals |
+| Customer revenue retention mart | 17 month transitions; 8/8 tests, independent reconciliation zero violations; weighted GRR 94.67%, NRR 95.80%, logo churn 3.73% |
 | Independent baseline staging checks | 9 passed |
 | Invoice outcomes | 128,633 unique invoices |
 | Daily recovery mart | 532 unique invoice dates |
@@ -27,7 +35,7 @@ Week 3 complete — the repository now contains a governed dimensional model for
 
 The approved business scope, dataset boundary, entities, and seven-week delivery chain are documented in [`docs/project-brief.md`](docs/project-brief.md). The verified warehouse connection is documented in [`docs/dbt-connection-validation.md`](docs/dbt-connection-validation.md), raw generation/load evidence is in [`docs/raw-data-load-validation.md`](docs/raw-data-load-validation.md), and the tested dbt lineage is in [`docs/dbt-staging-validation.md`](docs/dbt-staging-validation.md).
 
-The current raw-to-mart system, component responsibilities, model grains, and security boundary are shown in [`docs/architecture.md`](docs/architecture.md). The dimensional design and still-open physical-design benchmark are documented in [`docs/dimensional-model-design.md`](docs/dimensional-model-design.md).
+The current raw-to-mart system, component responsibilities, model grains, and security boundary are shown in [`docs/architecture.md`](docs/architecture.md). The dimensional design and completed product-event physical-design benchmark are documented in [`docs/dimensional-model-design.md`](docs/dimensional-model-design.md). Week 4 metric definitions and MRR evidence are in [`docs/metric-dictionary.md`](docs/metric-dictionary.md); payment-health, trial-conversion, channel-MRR, retention, and working activation reconciliations are in `sql/validation/`, with review notes in [`docs/payment-health-monthly-review.md`](docs/payment-health-monthly-review.md), [`docs/trial-conversion-review.md`](docs/trial-conversion-review.md), [`docs/mrr-channel-review.md`](docs/mrr-channel-review.md), [`docs/customer-retention-90d-review.md`](docs/customer-retention-90d-review.md), and [`docs/onboarding-activation-review.md`](docs/onboarding-activation-review.md).
 
 Repository changes follow the branch, validation, review, and pull-request process documented in [`docs/git-workflow.md`](docs/git-workflow.md).
 
