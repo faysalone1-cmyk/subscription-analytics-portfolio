@@ -4,7 +4,7 @@ SkillSpring is a production-style analytics portfolio project for a fictional co
 
 ## Project status
 
-Week 4 metric governance is complete and merged through PR #14 (`13ccb99`). The repository contains a governed dimensional model for subscriptions, lifecycle events, product interactions, invoice-payment recovery, and monthly subscription revenue. The validated `skillspring_raw` layer contains 2,512,863 deterministic synthetic rows across nine physical tables. The analytics layer includes subscription MRR/ARR, invoice payment health, trial conversion, channel MRR, activation, 90-day retention, and customer-month GRR/NRR/logo-churn marts. The Week 4 handoff records metric definitions, validation, and synthetic-data limitations. Week 5 has started with a reproducible Python validator that independently recomputes three governed metrics from modeled inputs.
+Week 4 metric governance is complete and merged through PR #14 (`13ccb99`). The repository contains a governed dimensional model for subscriptions, lifecycle events, product interactions, invoice-payment recovery, and monthly subscription revenue. The validated `skillspring_raw` layer contains 2,512,863 deterministic synthetic rows across nine physical tables. The analytics layer includes subscription MRR/ARR, invoice payment health, trial conversion, channel MRR, activation, 90-day retention, and customer-month GRR/NRR/logo-churn marts. The Week 4 handoff records metric definitions, validation, and synthetic-data limitations. Week 5 now includes a Python validator for three governed metrics and a descriptive 90-day retention comparison across acquisition channels.
 
 ## Evidence at a glance
 
@@ -41,7 +41,7 @@ Repository changes follow the branch, validation, review, and pull-request proce
 
 Pull requests and pushes to `main` also run the credential-free workflow in [`.github/workflows/analytics-ci.yml`](.github/workflows/analytics-ci.yml). It checks Python syntax and metric-comparison unit tests, validates JSON schemas, generates and independently validates a small deterministic dataset, and parses the dbt project without connecting to BigQuery. Live warehouse builds remain a separate authenticated validation step.
 
-The evidence trail includes the Week 1 foundation review, model-specific review notes, and independent SQL controls under `sql/validation/`. Two decision-focused exploratory analyses are published in [`docs/active-subscriptions-by-country.md`](docs/active-subscriptions-by-country.md) and [`docs/career-customer-analysis.md`](docs/career-customer-analysis.md).
+The evidence trail includes the Week 1 foundation review, model-specific review notes, and independent SQL controls under `sql/validation/`. Week 5 Python evidence includes [`docs/week-5-python-validation.md`](docs/week-5-python-validation.md) and the [`90-day retention by channel analysis`](docs/retention-by-channel-analysis.md). Two earlier decision-focused exploratory analyses are published in [`docs/active-subscriptions-by-country.md`](docs/active-subscriptions-by-country.md) and [`docs/career-customer-analysis.md`](docs/career-customer-analysis.md).
 
 ## Planned analytical flow
 
@@ -59,9 +59,11 @@ The evidence trail includes the Week 1 foundation review, model-specific review 
 - `data/`: explicit BigQuery schemas and instructions for reproducible synthetic data; generated extracts are ignored.
 - `dbt/`: dbt project, source declarations, models, tests, macros, and documentation.
 - `scripts/`: deterministic generation, independent source-data validation, raw BigQuery loading, and Week 5 Python metric validation.
+- `scripts/analyze_retention_by_channel.py`: reproducible channel-level 90-day retention summary and SVG chart.
 - `sql/validation/`: independent warehouse validation queries.
 - `sql/analysis/`: reviewed exploratory SQL analyses that reuse the governed dimensional model.
 - `docs/week-5-python-validation.md`: Week 5 validation method, run instructions, evidence, and limitations.
+- `docs/retention-by-channel-analysis.md`: Week 5 channel retention findings, decision recommendation, chart, and caveats.
 - `dashboard/`: planned Week 7 dashboard assets; not yet created.
 
 ## Reproduce the current foundation
