@@ -4,7 +4,7 @@ SkillSpring is a production-style analytics portfolio project for a fictional co
 
 ## Project status
 
-Week 4 metric governance is complete and merged through PR #14 (`13ccb99`). The repository contains a governed dimensional model for subscriptions, lifecycle events, product interactions, invoice-payment recovery, and monthly subscription revenue. The validated `skillspring_raw` layer contains 2,512,863 deterministic synthetic rows across nine physical tables. The analytics layer includes subscription MRR/ARR, invoice payment health, trial conversion, channel MRR, activation, 90-day retention, and customer-month GRR/NRR/logo-churn marts. Week 5 adds an independent Python validator for three governed metrics and a descriptive retention-by-channel investigation. Week 6 has started with an assignment-integrity and baseline-balance audit for the synthetic onboarding experiment.
+Week 4 metric governance is complete and merged through PR #14 (`13ccb99`). The repository contains a governed dimensional model for subscriptions, lifecycle events, product interactions, invoice-payment recovery, and monthly subscription revenue. The validated `skillspring_raw` layer contains 2,512,863 deterministic synthetic rows across nine physical tables. The analytics layer includes subscription MRR/ARR, invoice payment health, trial conversion, channel MRR, activation, 90-day retention, and customer-month GRR/NRR/logo-churn marts. Week 5 adds an independent Python validator for three governed metrics and a descriptive retention-by-channel investigation. Week 6 now includes the merged experiment-assignment audit and an initial ITT outcome and power analysis on synthetic data.
 
 ## Evidence at a glance
 
@@ -31,6 +31,7 @@ Week 4 metric governance is complete and merged through PR #14 (`13ccb99`). The 
 | Product events | 1,998,136 unique product interactions |
 | Latest payment-recovery controls | 10/10 passed with zero violations |
 | Week 6 experiment assignment audit | 8,220 assignments; no duplicate or invalid rows; 1:1 SRM p=0.774; all checked baseline SMDs <0.05; full 90-day follow-up |
+| Week 6 synthetic ITT analysis | Onboarding completion +11.10 pp (95% CI +8.99 to +13.22); 80%-power MDE 2.98 pp; not real-world impact |
 
 ## Architecture and scope
 
@@ -42,7 +43,7 @@ Repository changes follow the branch, validation, review, and pull-request proce
 
 Pull requests and pushes to `main` also run the credential-free workflow in [`.github/workflows/analytics-ci.yml`](.github/workflows/analytics-ci.yml). It checks Python syntax and analytics unit tests, validates JSON schemas, generates and independently validates a small deterministic dataset, and parses the dbt project without connecting to BigQuery. Live warehouse builds remain a separate authenticated validation step.
 
-The evidence trail includes the Week 1 foundation review, model-specific review notes, and independent SQL controls under `sql/validation/`. Week 5 Python evidence includes [`docs/week-5-python-validation.md`](docs/week-5-python-validation.md) and the [`90-day retention by channel analysis`](docs/retention-by-channel-analysis.md). Week 6 assignment diagnostics and their interpretation are documented in [`docs/week6-experiment-randomization-review.md`](docs/week6-experiment-randomization-review.md). Two earlier decision-focused exploratory analyses are published in [`docs/active-subscriptions-by-country.md`](docs/active-subscriptions-by-country.md) and [`docs/career-customer-analysis.md`](docs/career-customer-analysis.md).
+The evidence trail includes the Week 1 foundation review, model-specific review notes, and independent SQL controls under `sql/validation/`. Week 5 Python evidence includes [`docs/week-5-python-validation.md`](docs/week-5-python-validation.md) and the [`90-day retention by channel analysis`](docs/retention-by-channel-analysis.md). Week 6 assignment diagnostics and their interpretation are documented in [`docs/week6-experiment-randomization-review.md`](docs/week6-experiment-randomization-review.md); the experiment plan, ITT outcome analysis, and power sensitivity are in [`docs/week6-experiment-analysis.md`](docs/week6-experiment-analysis.md). Two earlier decision-focused exploratory analyses are published in [`docs/active-subscriptions-by-country.md`](docs/active-subscriptions-by-country.md) and [`docs/career-customer-analysis.md`](docs/career-customer-analysis.md).
 
 ## Planned analytical flow
 
@@ -62,6 +63,7 @@ The evidence trail includes the Week 1 foundation review, model-specific review 
 - `scripts/`: deterministic generation, independent source-data validation, raw BigQuery loading, governed-metric validation, and experiment diagnostics.
 - `scripts/analyze_retention_by_channel.py`: reproducible channel-level 90-day retention summary and SVG chart.
 - `scripts/validate_week6_experiment.py`: reproducible experiment assignment, sample-ratio, baseline-balance, exposure-timing, and follow-up audit.
+- `scripts/analyze_week6_experiment.py`: reproducible customer-level ITT estimates and planning power/MDE calculations for onboarding completion, paid start, and refunds.
 - `sql/validation/`: independent warehouse validation queries.
 - `sql/analysis/`: reviewed exploratory SQL analyses that reuse the governed dimensional model.
 - `docs/week-5-python-validation.md`: Week 5 validation method, run instructions, evidence, and limitations.
