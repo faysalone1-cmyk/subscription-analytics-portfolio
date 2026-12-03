@@ -39,7 +39,7 @@ The current raw-to-mart system, component responsibilities, model grains, and se
 
 Repository changes follow the branch, validation, review, and pull-request process documented in [`docs/git-workflow.md`](docs/git-workflow.md).
 
-Pull requests and pushes to `main` also run the credential-free workflow in [`.github/workflows/analytics-ci.yml`](.github/workflows/analytics-ci.yml). It checks Python syntax and JSON schemas, generates and independently validates a small deterministic dataset, and parses the dbt project without connecting to BigQuery. Live warehouse builds remain a separate authenticated validation step.
+Pull requests and pushes to `main` also run the credential-free workflow in [`.github/workflows/analytics-ci.yml`](.github/workflows/analytics-ci.yml). It checks Python syntax and metric-comparison unit tests, validates JSON schemas, generates and independently validates a small deterministic dataset, and parses the dbt project without connecting to BigQuery. Live warehouse builds remain a separate authenticated validation step.
 
 The evidence trail includes the Week 1 foundation review, model-specific review notes, and independent SQL controls under `sql/validation/`. Two decision-focused exploratory analyses are published in [`docs/active-subscriptions-by-country.md`](docs/active-subscriptions-by-country.md) and [`docs/career-customer-analysis.md`](docs/career-customer-analysis.md).
 

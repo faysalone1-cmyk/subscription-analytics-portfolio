@@ -62,6 +62,20 @@ Command completed successfully with exit code 0. All checks passed:
 The output is generated as JSON by the script. BigQuery Storage API was not
 required; the client used the standard REST result path.
 
+## Local comparison tests
+
+Four `unittest` cases cover exact matches, values inside tolerance, values
+outside tolerance, and missing reporting groups. Run them without BigQuery
+credentials:
+
+```bash
+python -m unittest discover -s scripts/tests -p 'test_*.py'
+```
+
+All four cases passed locally. The credential-free GitHub Actions workflow now
+runs this suite on pull requests as well as installing the pinned analysis
+dependencies.
+
 ## Limitations and next work
 
 The synthetic dataset is deterministic and ends on 2026-06-30. These checks
