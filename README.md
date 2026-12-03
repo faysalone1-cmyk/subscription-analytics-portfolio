@@ -4,7 +4,7 @@ SkillSpring is a production-style analytics portfolio project for a fictional co
 
 ## Project status
 
-Week 3 is complete and Week 4 metric governance is underway. The repository contains a governed dimensional model for subscriptions, lifecycle events, product interactions, invoice-payment recovery, and monthly subscription revenue. The dbt project is connected to two EU BigQuery datasets. The validated `skillspring_raw` layer contains 2,512,863 deterministic synthetic rows across nine physical tables. The `skillspring_analytics` layer contains eight grain-preserving staging views, one invoice-grain intermediate view, seven monthly metric marts, one daily payment-recovery mart, two conformed dimensions, and four core facts. The portfolio-wide MRR and ARR bridge, invoice-month payment-health mart, trial-to-paid conversion mart, channel MRR bridge, 90-day customer retention mart, and a working onboarding activation mart are implemented and independently reconciled. The seven-day activation window is approved by Faisal and implemented; the customer-month GRR/NRR/logo-churn mart is built and validated. Week 4 handoff review remains before Week 5.
+Week 4 metric governance is complete and merged through PR #14 (`13ccb99`). The repository contains a governed dimensional model for subscriptions, lifecycle events, product interactions, invoice-payment recovery, and monthly subscription revenue. The validated `skillspring_raw` layer contains 2,512,863 deterministic synthetic rows across nine physical tables. The analytics layer includes subscription MRR/ARR, invoice payment health, trial conversion, channel MRR, activation, 90-day retention, and customer-month GRR/NRR/logo-churn marts. The Week 4 handoff records metric definitions, validation, and synthetic-data limitations. Week 5 has started with a reproducible Python validator that independently recomputes three governed metrics from modeled inputs.
 
 ## Evidence at a glance
 
@@ -39,7 +39,7 @@ The current raw-to-mart system, component responsibilities, model grains, and se
 
 Repository changes follow the branch, validation, review, and pull-request process documented in [`docs/git-workflow.md`](docs/git-workflow.md).
 
-Pull requests and pushes to `main` also run the credential-free workflow in [`.github/workflows/analytics-ci.yml`](.github/workflows/analytics-ci.yml). It checks Python syntax and JSON schemas, generates and independently validates a small deterministic dataset, and parses the dbt project without connecting to BigQuery. Live warehouse builds remain a separate authenticated validation step.
+Pull requests and pushes to `main` also run the credential-free workflow in [`.github/workflows/analytics-ci.yml`](.github/workflows/analytics-ci.yml). It checks Python syntax and metric-comparison unit tests, validates JSON schemas, generates and independently validates a small deterministic dataset, and parses the dbt project without connecting to BigQuery. Live warehouse builds remain a separate authenticated validation step.
 
 The evidence trail includes the Week 1 foundation review, model-specific review notes, and independent SQL controls under `sql/validation/`. Two decision-focused exploratory analyses are published in [`docs/active-subscriptions-by-country.md`](docs/active-subscriptions-by-country.md) and [`docs/career-customer-analysis.md`](docs/career-customer-analysis.md).
 
@@ -58,17 +58,17 @@ The evidence trail includes the Week 1 foundation review, model-specific review 
 - `docs/`: business scope, architecture, metric definitions, validation, and decision records.
 - `data/`: explicit BigQuery schemas and instructions for reproducible synthetic data; generated extracts are ignored.
 - `dbt/`: dbt project, source declarations, models, tests, macros, and documentation.
-- `scripts/`: deterministic generation, independent validation, and raw BigQuery loading.
+- `scripts/`: deterministic generation, independent source-data validation, raw BigQuery loading, and Week 5 Python metric validation.
 - `sql/validation/`: independent warehouse validation queries.
 - `sql/analysis/`: reviewed exploratory SQL analyses that reuse the governed dimensional model.
-- `analysis/`: planned Week 5 Python analysis and metric validation; not yet created.
+- `docs/week-5-python-validation.md`: Week 5 validation method, run instructions, evidence, and limitations.
 - `dashboard/`: planned Week 7 dashboard assets; not yet created.
 
 ## Reproduce the current foundation
 
 ### Prerequisites
 
-- Python 3.10 or newer.
+- Python 3.11 or newer.
 - A Google Cloud project with the BigQuery API available.
 - Google Cloud CLI, including the `gcloud` and `bq` commands.
 - EU BigQuery datasets named `skillspring_raw` and `skillspring_analytics`.
@@ -103,6 +103,27 @@ The profile reads the project ID from `GOOGLE_CLOUD_PROJECT` and contains no acc
 source .venv/bin/activate
 dbt debug --project-dir dbt --profiles-dir .tools/dbt
 ```
+
+### Run the Week 5 Python metric validation
+
+Install the pinned analysis dependencies in the same isolated environment:
+
+```bash
+python -m pip install -r requirements-analysis.txt
+```
+
+With BigQuery access configured, run:
+
+```bash
+GOOGLE_CLOUD_PROJECT=skillspring-analytics \
+  ./.venv/bin/python scripts/validate_week5_metrics.py
+```
+
+The script uses Application Default Credentials, including the ignored
+repository-local Cloud SDK configuration when present. It reads dbt fact and
+mart tables only; it creates no warehouse objects. See
+[`docs/week-5-python-validation.md`](docs/week-5-python-validation.md) for the
+recomputation logic and captured results.
 
 ### Generate, validate, load, and build
 
