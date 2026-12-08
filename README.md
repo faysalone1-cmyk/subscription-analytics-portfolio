@@ -68,7 +68,7 @@ The evidence trail includes the Week 1 foundation review, model-specific review 
 - `sql/analysis/`: reviewed exploratory SQL analyses that reuse the governed dimensional model.
 - `docs/week-5-python-validation.md`: Week 5 validation method, run instructions, evidence, and limitations.
 - `docs/retention-by-channel-analysis.md`: Week 5 channel retention findings, decision recommendation, chart, and caveats.
-- `dashboard/`: planned Week 7 dashboard assets; not yet created.
+- `dashboard/dashboard-spec.md`: Week 7 Looker Studio page layout, governed metric-source contract, filter behavior, and acceptance checks; report implementation follows.
 
 ## Reproduce the current foundation
 
