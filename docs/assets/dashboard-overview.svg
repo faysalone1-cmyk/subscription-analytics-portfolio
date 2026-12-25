@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-label="SkillSpring executive dashboard preview">
+<rect x="0" y="0" width="1200" height="780" rx="0" fill="#f3efe6" stroke="none"/>
+<rect x="0" y="0" width="225" height="780" rx="0" fill="#253e35" stroke="none"/>
+<rect x="20" y="25" width="38" height="38" rx="19" fill="#e9c88d" stroke="none"/>
+<text x="32" y="51" fill="#253e35" font-family="Arial, sans-serif" font-size="23" font-weight="700">S</text>
+<text x="69" y="41" fill="#fff7e7" font-family="Arial, sans-serif" font-size="15" font-weight="700">SKILLSPRING</text>
+<text x="69" y="58" fill="#d3dfd1" font-family="Arial, sans-serif" font-size="10" font-weight="400">Subscription analytics</text>
+<text x="24" y="105" fill="#b6c8b7" font-family="Arial, sans-serif" font-size="11" font-weight="700">DASHBOARD</text>
+<rect x="13" y="122" width="198" height="43" rx="9" fill="#3d5948" stroke="none"/>
+<rect x="13" y="128" width="3" height="31" rx="2" fill="#e9c88d" stroke="none"/>
+<text x="28" y="149" fill="#fff7e7" font-family="Arial, sans-serif" font-size="14" font-weight="600">Executive Overview</text>
+<text x="28" y="194" fill="#d3dfd1" font-family="Arial, sans-serif" font-size="14" font-weight="600">Conversion &amp; Payments</text>
+<text x="28" y="239" fill="#d3dfd1" font-family="Arial, sans-serif" font-size="14" font-weight="600">Activation &amp; Retention</text>
+<rect x="15" y="664" width="193" height="90" rx="12" fill="#344d41" stroke="none"/>
+<text x="27" y="686" fill="#fff7e7" font-family="Arial, sans-serif" font-size="12" font-weight="700">About this view</text>
+<text x="27" y="706" fill="#d3dfd1" font-family="Arial, sans-serif" font-size="11" font-weight="400">Generated demonstration</text>
+<text x="27" y="722" fill="#d3dfd1" font-family="Arial, sans-serif" font-size="11" font-weight="400">data · aggregate snapshot</text>
+<text x="250" y="35" fill="#65665e" font-family="Arial, sans-serif" font-size="13" font-weight="400">Portfolio  /  Subscription health</text>
+<text x="988" y="35" fill="#65665e" font-family="Arial, sans-serif" font-size="12" font-weight="400">Through 30 Jun 2026</text>
+<text x="250" y="94" fill="#253e35" font-family="Georgia, serif" font-size="36" font-weight="500">Revenue health at a glance</text>
+<text x="250" y="120" fill="#65665e" font-family="Arial, sans-serif" font-size="14" font-weight="400">Recurring revenue, current subscription base, and the monthly movement behind the close.</text>
+<rect x="250" y="140" width="922" height="48" rx="10" fill="#eaeedf" stroke="none"/>
+<text x="264" y="159" fill="#405846" font-family="Arial, sans-serif" font-size="10" font-weight="700">SNAPSHOT MONTH</text>
+<text x="264" y="178" fill="#253e35" font-family="Arial, sans-serif" font-size="13" font-weight="600">Jun 2026</text>
+<text x="450" y="169" fill="#65665e" font-family="Arial, sans-serif" font-size="12" font-weight="400">Applies to MRR, ARR and subscription counts</text>
+<rect x="250" y="205" width="220" height="111" rx="14" fill="#fffdf8" stroke="#e4dfd4"/>
+<text x="265" y="229" fill="#65665e" font-family="Arial, sans-serif" font-size="12" font-weight="600">Ending MRR</text>
+<text x="265" y="267" fill="#253e35" font-family="Arial, sans-serif" font-size="25" font-weight="700">€357,647</text>
+<text x="265" y="297" fill="#65665e" font-family="Arial, sans-serif" font-size="11" font-weight="400">Jun 2026 · month end</text>
+<rect x="483" y="205" width="220" height="111" rx="14" fill="#fffdf8" stroke="#e4dfd4"/>
+<text x="498" y="229" fill="#65665e" font-family="Arial, sans-serif" font-size="12" font-weight="600">Annualized run rate</text>
+<text x="498" y="267" fill="#253e35" font-family="Arial, sans-serif" font-size="25" font-weight="700">€4,291,759</text>
+<text x="498" y="297" fill="#65665e" font-family="Arial, sans-serif" font-size="11" font-weight="400">MRR × 12</text>
+<rect x="716" y="205" width="220" height="111" rx="14" fill="#fffdf8" stroke="#e4dfd4"/>
+<text x="731" y="229" fill="#65665e" font-family="Arial, sans-serif" font-size="12" font-weight="600">Active subscriptions</text>
+<text x="731" y="267" fill="#253e35" font-family="Arial, sans-serif" font-size="25" font-weight="700">17,701</text>
+<text x="731" y="297" fill="#65665e" font-family="Arial, sans-serif" font-size="11" font-weight="400">Subscription instances</text>
+<rect x="949" y="205" width="220" height="111" rx="14" fill="#fffdf8" stroke="#e4dfd4"/>
+<text x="964" y="229" fill="#65665e" font-family="Arial, sans-serif" font-size="12" font-weight="600">Trial conversion</text>
+<text x="964" y="267" fill="#253e35" font-family="Arial, sans-serif" font-size="25" font-weight="700">56.20%</text>
+<text x="964" y="297" fill="#65665e" font-family="Arial, sans-serif" font-size="11" font-weight="400">All mature cohorts</text>
+<rect x="250" y="333" width="595" height="399" rx="15" fill="#fffdf8" stroke="#e4dfd4"/>
+<text x="270" y="362" fill="#292b28" font-family="Arial, sans-serif" font-size="16" font-weight="700">Monthly ending MRR</text>
+<text x="270" y="382" fill="#65665e" font-family="Arial, sans-serif" font-size="12" font-weight="400">Select a point to inspect that month’s bridge.</text>
+<path d="M318 534 H823" stroke="#e4dfd4"/>
+<text x="267" y="538" fill="#65665e" font-family="Arial, sans-serif" font-size="10" font-weight="400">€0k</text>
+<path d="M318 469.0 H823" stroke="#e4dfd4"/>
+<text x="267" y="473.0" fill="#65665e" font-family="Arial, sans-serif" font-size="10" font-weight="400">€200k</text>
+<path d="M318 404 H823" stroke="#e4dfd4"/>
+<text x="267" y="408" fill="#65665e" font-family="Arial, sans-serif" font-size="10" font-weight="400">€401k</text>
+<polygon points="318,534 318.0,529.5 347.7,521.9 377.4,513.8 407.1,506.5 436.8,498.9 466.5,491.8 496.2,484.5 525.9,477.4 555.6,470.9 585.4,463.9 615.1,458.2 644.8,451.8 674.5,445.3 704.2,440.5 733.9,433.9 763.6,428.2 793.3,422.9 823.0,417.9 823,534" fill="#dbe7d7"/><polyline points="318.0,529.5 347.7,521.9 377.4,513.8 407.1,506.5 436.8,498.9 466.5,491.8 496.2,484.5 525.9,477.4 555.6,470.9 585.4,463.9 615.1,458.2 644.8,451.8 674.5,445.3 704.2,440.5 733.9,433.9 763.6,428.2 793.3,422.9 823.0,417.9" fill="none" stroke="#426d58" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="318.0" cy="529.5" r="3" fill="#426d58"/>
+<text x="304.0" y="553" fill="#65665e" font-family="Arial, sans-serif" font-size="9" font-weight="400">2025-01</text>
+<circle cx="347.7" cy="521.9" r="3" fill="#426d58"/>
+<circle cx="377.4" cy="513.8" r="3" fill="#426d58"/>
+<circle cx="407.1" cy="506.5" r="3" fill="#426d58"/>
+<circle cx="436.8" cy="498.9" r="3" fill="#426d58"/>
+<text x="422.8235294117647" y="553" fill="#65665e" font-family="Arial, sans-serif" font-size="9" font-weight="400">2025-05</text>
+<circle cx="466.5" cy="491.8" r="3" fill="#426d58"/>
+<circle cx="496.2" cy="484.5" r="3" fill="#426d58"/>
+<circle cx="525.9" cy="477.4" r="3" fill="#426d58"/>
+<circle cx="555.6" cy="470.9" r="3" fill="#426d58"/>
+<text x="541.6470588235294" y="553" fill="#65665e" font-family="Arial, sans-serif" font-size="9" font-weight="400">2025-09</text>
+<circle cx="585.4" cy="463.9" r="3" fill="#426d58"/>
+<circle cx="615.1" cy="458.2" r="3" fill="#426d58"/>
+<circle cx="644.8" cy="451.8" r="3" fill="#426d58"/>
+<circle cx="674.5" cy="445.3" r="3" fill="#426d58"/>
+<text x="660.4705882352941" y="553" fill="#65665e" font-family="Arial, sans-serif" font-size="9" font-weight="400">2026-01</text>
+<circle cx="704.2" cy="440.5" r="3" fill="#426d58"/>
+<circle cx="733.9" cy="433.9" r="3" fill="#426d58"/>
+<circle cx="763.6" cy="428.2" r="3" fill="#426d58"/>
+<circle cx="793.3" cy="422.9" r="3" fill="#426d58"/>
+<text x="779.2941176470588" y="553" fill="#65665e" font-family="Arial, sans-serif" font-size="9" font-weight="400">2026-05</text>
+<circle cx="823.0" cy="417.9" r="3" fill="#426d58"/>
+<text x="809.0" y="553" fill="#65665e" font-family="Arial, sans-serif" font-size="9" font-weight="400">2026-06</text>
+<text x="270" y="580" fill="#292b28" font-family="Arial, sans-serif" font-size="14" font-weight="700">Monthly MRR bridge</text>
+<text x="270" y="609" fill="#65665e" font-family="Arial, sans-serif" font-size="11" font-weight="400">New MRR</text>
+<rect x="385" y="600" width="310" height="8" rx="4" fill="#e9e9d8" stroke="none"/>
+<rect x="385" y="600" width="310.0" height="8" rx="4" fill="#537c60" stroke="none"/>
+<text x="705" y="609" fill="#292b28" font-family="Arial, sans-serif" font-size="11" font-weight="600">+€30,743</text>
+<text x="270" y="633" fill="#65665e" font-family="Arial, sans-serif" font-size="11" font-weight="400">Expansion</text>
+<rect x="385" y="624" width="310" height="8" rx="4" fill="#e9e9d8" stroke="none"/>
+<rect x="385" y="624" width="38.872166665664544" height="8" rx="4" fill="#537c60" stroke="none"/>
+<text x="705" y="633" fill="#292b28" font-family="Arial, sans-serif" font-size="11" font-weight="600">+€3,855</text>
+<text x="270" y="657" fill="#65665e" font-family="Arial, sans-serif" font-size="11" font-weight="400">Payment status</text>
+<rect x="385" y="648" width="310" height="8" rx="4" fill="#e9e9d8" stroke="none"/>
+<rect x="385" y="648" width="97.69173774968596" height="8" rx="4" fill="#ad5144" stroke="none"/>
+<text x="705" y="657" fill="#292b28" font-family="Arial, sans-serif" font-size="11" font-weight="600">−€9,688</text>
+<text x="270" y="681" fill="#65665e" font-family="Arial, sans-serif" font-size="11" font-weight="400">Contraction</text>
+<rect x="385" y="672" width="310" height="8" rx="4" fill="#e9e9d8" stroke="none"/>
+<rect x="385" y="672" width="19.118450842568087" height="8" rx="4" fill="#ad5144" stroke="none"/>
+<text x="705" y="681" fill="#292b28" font-family="Arial, sans-serif" font-size="11" font-weight="600">−€1,896</text>
+<text x="270" y="705" fill="#65665e" font-family="Arial, sans-serif" font-size="11" font-weight="400">Churn</text>
+<rect x="385" y="696" width="310" height="8" rx="4" fill="#e9e9d8" stroke="none"/>
+<rect x="385" y="696" width="78.30758480827035" height="8" rx="4" fill="#ad5144" stroke="none"/>
+<text x="705" y="705" fill="#292b28" font-family="Arial, sans-serif" font-size="11" font-weight="600">−€7,766</text>
+<rect x="860" y="333" width="312" height="399" rx="15" fill="#354f40" stroke="none"/>
+<text x="879" y="365" fill="#d3dfd1" font-family="Arial, sans-serif" font-size="11" font-weight="700">MOVEMENT READOUT</text>
+<text x="879" y="405" fill="#fff7e7" font-family="Arial, sans-serif" font-size="23" font-weight="700">New MRR</text>
+<text x="879" y="436" fill="#d3dfd1" font-family="Arial, sans-serif" font-size="13" font-weight="400">New subscriptions reached paid</text>
+<text x="879" y="455" fill="#d3dfd1" font-family="Arial, sans-serif" font-size="13" font-weight="400">status during the month.</text>
+<text x="879" y="510" fill="#d3dfd1" font-family="Arial, sans-serif" font-size="12" font-weight="400">Selected component</text>
+<text x="879" y="542" fill="#fff7e7" font-family="Arial, sans-serif" font-size="22" font-weight="700">+€30,743</text>
+<text x="879" y="682" fill="#d3dfd1" font-family="Arial, sans-serif" font-size="12" font-weight="400">Bridge residual</text>
+<text x="879" y="704" fill="#fff7e7" font-family="Arial, sans-serif" font-size="15" font-weight="700">€0.00 · Jun 2026</text>
+<text x="250" y="758" fill="#65665e" font-family="Arial, sans-serif" font-size="11" font-weight="400">Dashboard preview · generated demonstration data · aggregate snapshot</text>
+</svg>

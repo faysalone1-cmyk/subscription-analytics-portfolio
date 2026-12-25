@@ -111,6 +111,10 @@ from this repository and can be rebuilt using the instructions in
 [the dashboard guide](../dashboard/html/README.md).
 
 
+![Executive dashboard preview](assets/dashboard-overview.svg)
+
+*Static preview of the Executive Overview, generated from the same aggregate snapshot as the interactive dashboard.*
+
 ## Scope and limitations
 
 All records and business findings are generated. MRR and ARR are operational run-rate measures, not recognized accounting revenue. Channel findings are descriptive, experiment intervals are unadjusted Wald intervals, and the power calculation is retrospective. The validation evidence covers documented runs; it does not establish live freshness monitoring, incremental-model reliability, or production service levels.
