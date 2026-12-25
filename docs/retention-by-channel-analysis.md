@@ -44,7 +44,7 @@ window.
 ## Recommendation
 
 Do not reallocate acquisition spend based on this 1.44-point descriptive gap.
-The result is small, comes from deterministic synthetic data, and does not
+The result is small, comes from deterministic generated data, and does not
 adjust for cohort month, plan mix, customer profile, or other confounders. The
 monthly cohort ranges and small cell sizes reinforce this caution. Use the
 pattern to form a hypothesis for a controlled onboarding or early engagement
@@ -71,4 +71,4 @@ The mart follows the approved 90-day retention definition: first paid start per
 customer, a complete 90-day observation window, and at least one lesson start
 or completion strictly after day 60 through day 90. Channel differences are
 descriptive associations. No confidence interval or causal effect is claimed;
-the dataset is deterministic and synthetic.
+the dataset is deterministic and generated.

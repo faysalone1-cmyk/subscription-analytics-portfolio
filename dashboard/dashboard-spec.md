@@ -1,12 +1,41 @@
 # Week 7 dashboard data contract and layout
 
+## Implementation status — 2026-12-23
+
+The saved Looker Studio report remains the primary dashboard deliverable. A
+separate, local HTML companion is available at `dashboard/html/index.html`.
+It uses the same seven governed marts through the aggregate-only snapshot in
+`dashboard/html/dashboard_data.js`; the browser page does not connect to
+BigQuery. The exporter at `dashboard/html/export_dashboard_data.py` checks the
+expected row coverage before writing the snapshot.
+
+The HTML companion currently has three tabs: Executive Overview, Conversion &
+Payments, and Activation & Retention. It supports snapshot-month MRR selection;
+independent trial-month/channel and invoice-month/channel filters; activation
+month/platform filters; paid-start month/channel filters; and a revenue-
+retention reporting-month selector. Each rate is recomputed from summed
+numerator and denominator fields, with eligible counts displayed. These are
+local selector scopes and do not imply a cross-mart global filter.
+
+The HTML page still needs a visual review in a browser and Faisal's choice of
+the proposed color theme before its styling is finalized. The Looker Studio
+Activation & Retention page is built; its activation and retention tables no
+longer include Record Count and now sort by cohort month in ascending order.
+The table cleanup was confirmed in viewer mode on 2026-12-22. Its broader
+layout/legibility review, source reconciliation, and final viewer evidence
+remain pending. A follow-up review attempt on 2026-12-23 was blocked because
+desktop control did not expose the saved report. The report still has four
+pages, so its structure must be reconciled with the three-page contract. The
+local HTML companion is not evidence that the Looker Studio report has passed
+acceptance.
+
 ## Purpose
 
 Build a three-page Looker Studio dashboard over the existing BigQuery marts.
 It should help Product, Growth, Finance, and Payments answer how recurring
 revenue, conversion, payment health, activation, and retention are moving. Use
 the existing `skillspring_analytics` dataset, governed metric definitions, and
-the synthetic-data caveat. This is a layout and source contract; the report
+the generated-data caveat. This is a layout and source contract; the report
 itself is the next implementation artifact.
 
 ## Reporting boundary
@@ -26,7 +55,7 @@ itself is the next implementation artifact.
 ### 1. Executive overview
 
 **Header:** `SkillSpring subscription health`, source cutoff, and short note
-that the underlying data is deterministic and synthetic.
+that the underlying data is deterministic and generated.
 
 **Scorecards:**
 
@@ -111,7 +140,7 @@ that the underlying data is deterministic and synthetic.
   to each mart's existing rules; do not add a second, conflicting cutoff.
 - Add a note that channel comparisons are descriptive and not causal.
 - Keep experiment results in the experiment analysis and memo; do not mix the
-  synthetic treatment effect into ongoing business KPI cards.
+  generated treatment effect into ongoing business KPI cards.
 
 ## Source inventory
 

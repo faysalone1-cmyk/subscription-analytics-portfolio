@@ -2,7 +2,7 @@
 
 ## Decision summary
 
-In this deterministic synthetic experiment, the treatment assignment is
+In this deterministic generated experiment, the treatment assignment is
 associated with an 11.10 percentage-point increase in onboarding completion
 within seven days (95% Wald CI: +8.99 to +13.22 pp). The primary contrast is
 large relative to the estimated 2.98 pp minimum detectable effect at 80% power.
@@ -19,7 +19,7 @@ refund harm threshold.
 
 | Element | Pre-specified definition |
 |---|---|
-| Experiment | `onboarding_checklist_v1`, synthetic assignment data |
+| Experiment | `onboarding_checklist_v1`, generated assignment data |
 | Randomization and analysis unit | One customer; one row per customer and experiment |
 | Allocation | 1:1 control and treatment, randomized at signup |
 | Primary outcome | At least one `onboarding_completed` event from assignment through 7 elapsed days, inclusive; denominator is every assigned customer |
@@ -68,7 +68,7 @@ The source generator deliberately changes treatment customers' trial-start,
 trial-to-paid, and onboarding-step probabilities. Its `first_exposed_at` field
 is recorded only for some trial starters, so it is post-assignment and not a
 safe primary-analysis filter. The assigned-variant comparison estimates the
-synthetic generator's contrast, not the causal effect on actual customers.
+generated generator's contrast, not the causal effect on actual customers.
 
 Intervals are unadjusted Wald intervals for risk differences; p-values use a
 pooled two-proportion z-test. A production analysis should follow the approved

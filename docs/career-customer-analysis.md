@@ -1,6 +1,6 @@
 # Career-focused customer analysis
 
-Originally executed on 2026-10-17 and revalidated against full BigQuery data on 2026-11-10. Synthetic reporting cutoff: 2026-06-30.
+Originally executed on 2026-10-17 and revalidated against full BigQuery data on 2026-11-10. Generated reporting cutoff: 2026-06-30.
 
 Metric: customers with at least one currently active subscription divided by all customers in the segment, including customers without a subscription. This is active customer penetration, not conversion, retention, churn, or application usage. Subscriptions are aggregated by customer before joining.
 
@@ -42,7 +42,7 @@ Metric: customers with at least one currently active subscription divided by all
 - Career represents 17,695 of 50,000 customers (35.39%); 6,327 are active (35.76%), versus 35.40% overall. Learning-goal rates are close (34.60%–35.77%); no conspicuous descriptive outlier at this level.
 - Within career, referral is 40.73% active and paid social is 32.30%, a gap of 8.43 percentage points. Flag for investigation, not a confirmed anomaly or causal effect. Organic search is also relatively high at 38.04%.
 - Career country rates span 34.92% (FI) to 36.43% (ES), a relatively narrow 1.51-point range. Counts primarily reflect segment size; Germany's largest count alone is not evidence of superior performance.
-- Generator inspection shows learning goals sampled with configured weights of 35/28/20/17. The observed career share is consistent with that design. These are synthetic patterns, not discoveries about actual customers.
+- Generator inspection shows learning goals sampled with configured weights of 35/28/20/17. The observed career share is consistent with that design. These are generated patterns, not discoveries about actual customers.
 - Check signup cohort and country mix before interpreting channel differences. Active status depends on subscription age and lifecycle. No cohort adjustment, formal anomaly threshold, or significance test was applied; no causal claim is supported.
 
 ## Verification

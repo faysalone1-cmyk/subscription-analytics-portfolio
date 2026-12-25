@@ -78,7 +78,7 @@ dependencies.
 
 ## Limitations and next work
 
-The synthetic dataset is deterministic and ends on 2026-06-30. These checks
+The generated dataset is deterministic and ends on 2026-06-30. These checks
 reimplement metric logic over the same warehouse facts and compare it to dbt
 aggregations, so they can catch transformation and aggregation drift but cannot
 detect errors shared by the modeled inputs and marts. The next Week 5 slice is

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the deterministic SkillSpring synthetic source dataset.
+"""Generate the deterministic SkillSpring generated source dataset.
 
 The generator implements the approved contract in docs/source-data-contract.md.
 It uses only Python's standard library so the source data can be reproduced

@@ -25,7 +25,7 @@ the window.
 
 ## Interpretation and limitations
 
-The metric is descriptive of deterministic synthetic data and the defined
+The metric is descriptive of deterministic generated data and the defined
 observation cutoff. It counts completion, not downstream engagement, paid
 conversion, or causal onboarding impact. Repeat onboarding sessions do not
 create extra customer rows; only first start and first qualifying completion

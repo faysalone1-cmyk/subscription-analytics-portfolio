@@ -3,13 +3,13 @@ version: 2
 sources:
   - name: skillspring_raw
     description: >-
-      Immutable synthetic SkillSpring source tables generated from the approved
+      Immutable SkillSpring demonstration source tables generated from the approved
       source-data contract and loaded into the EU BigQuery raw dataset.
     database: "{{ env_var('GOOGLE_CLOUD_PROJECT', 'skillspring-analytics') }}"
     schema: skillspring_raw
     tables:
       - name: customers
-        description: One row per synthetic SkillSpring customer.
+        description: One row per generated SkillSpring customer.
       - name: plans
         description: One row per version of a subscription plan.
       - name: subscriptions

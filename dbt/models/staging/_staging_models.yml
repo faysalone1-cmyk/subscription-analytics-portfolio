@@ -7,7 +7,7 @@ models:
       derived from the raw country code.
     columns:
       - name: customer_id
-        description: Unique synthetic customer identifier.
+        description: Unique generated customer identifier.
         data_tests:
           - unique
           - not_null

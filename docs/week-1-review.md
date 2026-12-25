@@ -27,7 +27,7 @@ Live data remains in BigQuery. GitHub stores the definitions used to reproduce, 
 | Area | Evidence at the end of Week 1 |
 |---|---|
 | Business boundary | One SkillSpring subscription product, three stakeholder decision owners, five analytical questions, explicit scope exclusions, nine canonical entities, and defined grains |
-| Deterministic source data | 2,512,863 synthetic rows generated with seed `20260827`; full data passed 11 independent validation groups |
+| Deterministic source data | 2,512,863 generated rows generated with seed `20260827`; full data passed 11 independent validation groups |
 | BigQuery raw layer | Nine physical tables in EU dataset `skillspring_raw`; 27 warehouse checks passed |
 | dbt source layer | Nine raw sources declared in `_sources.yml` |
 | dbt staging layer | Three grain-preserving views: `stg_customers`, `stg_subscriptions`, and `stg_payment_attempts` |

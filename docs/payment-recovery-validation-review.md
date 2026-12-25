@@ -95,7 +95,7 @@ generated warehouse data remain ignored and are not part of the change.
 
 - Outcomes are attributed to the invoice issue-date cohort, not the later date
   on which a retry, collection, or refund occurred.
-- The project uses synthetic EUR-denominated data and does not implement foreign
+- The project uses generated EUR-denominated data and does not implement foreign
   exchange remeasurement or statutory revenue recognition.
 - The validation proves the current full-refresh outputs; it does not test an
   incremental loading strategy.

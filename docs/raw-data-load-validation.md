@@ -4,12 +4,12 @@ Validated: 2026-08-27
 
 ## Purpose
 
-Prove that the approved synthetic source contract can be generated reproducibly, loaded into BigQuery with explicit schemas, and reconciled across all canonical relationships before dbt transformations begin.
+Prove that the approved generated source contract can be generated reproducibly, loaded into BigQuery with explicit schemas, and reconciled across all canonical relationships before dbt transformations begin.
 
 ## Reproducible inputs
 
 - Contract: `docs/source-data-contract.md`
-- Generator: `scripts/generate_synthetic_data.py`
+- Generator: `scripts/generate_demo_data.py`
 - Independent file validator: `scripts/validate_generated_data.py`
 - BigQuery schemas: `data/schemas/*.json`
 - Safe loader: `scripts/load_bigquery_raw.sh`
@@ -17,7 +17,7 @@ Prove that the approved synthetic source contract can be generated reproducibly,
 - BigQuery target: `skillspring-analytics.skillspring_raw` in EU
 - Reporting cutoff: 2026-06-30
 
-Generated CSV files and their manifest remain in ignored `data/generated/full/`; no synthetic row data or credentials are committed.
+Generated CSV files and their manifest remain in ignored `data/generated/full/`; no generated row data or credentials are committed.
 
 ## Final manifest counts
 
