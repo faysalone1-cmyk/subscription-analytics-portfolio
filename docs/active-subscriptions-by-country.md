@@ -4,7 +4,7 @@ Originally verified on 2026-10-16 and revalidated against live BigQuery on 2026-
 
 ## Metric and scope
 
-Count subscription instances whose `current_status` is `active`, grouped by the customer dimension's country code. This is neither distinct active customers nor revenue. Status reflects the synthetic dataset's reporting cutoff (2026-06-30), not live business activity on the execution date. Other statuses, including `past_due` and `trialing`, are excluded. Country reflects the customer signup attributes in the source contract.
+Count subscription instances whose `current_status` is `active`, grouped by the customer dimension's country code. This is neither distinct active customers nor revenue. Status reflects the generated dataset's reporting cutoff (2026-06-30), not live business activity on the execution date. Other statuses, including `past_due` and `trialing`, are excluded. Country reflects the customer signup attributes in the source contract.
 
 Sources: `skillspring-analytics.skillspring_analytics.fct_subscriptions` and `dim_customers`. Query: `sql/analysis/active_subscriptions_by_country.sql`.
 

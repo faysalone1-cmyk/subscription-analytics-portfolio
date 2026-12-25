@@ -67,7 +67,7 @@ customer-and-period grain before their measures are combined.
 
 | Model | History rule |
 |---|---|
-| `dim_customers` | One row retains the customer's signup and acquisition attributes. These fields are immutable in the approved synthetic contract; future mutable attributes require an explicit Type 1 or Type 2 decision before they are added. |
+| `dim_customers` | One row retains the customer's signup and acquisition attributes. These fields are immutable in the approved generated contract; future mutable attributes require an explicit Type 1 or Type 2 decision before they are added. |
 | `dim_plan_versions` | Never collapse versions to `plan_code`. Each `plan_version_id` preserves its own price and effective dates, allowing a fact to retain the commercial terms valid when it occurred. |
 | `fct_subscriptions` | An accumulating snapshot representing the latest known milestones and status at the reporting cutoff. A rebuild may update milestone or current-status columns without changing `subscription_id`. |
 | `fct_subscription_events` | Immutable event history. New lifecycle events add rows; existing event rows are not rewritten. |

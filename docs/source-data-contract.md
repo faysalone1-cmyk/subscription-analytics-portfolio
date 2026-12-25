@@ -4,7 +4,7 @@ Status: Approved — all table schemas, scale assumptions, and cross-table gener
 
 ## Purpose
 
-Define what every raw table and column represents before synthetic data is generated or dbt models are written. This prevents downstream SQL, metrics, and dashboards from silently using conflicting meanings.
+Define what every raw table and column represents before generated data is generated or dbt models are written. This prevents downstream SQL, metrics, and dashboards from silently using conflicting meanings.
 
 ## Contract rules
 
@@ -37,11 +37,11 @@ Grain: one row per customer.
 
 | Column | BigQuery type | Required? | Meaning |
 |---|---|---:|---|
-| `customer_id` | `STRING` | Yes | Synthetic unique customer identifier and primary key |
+| `customer_id` | `STRING` | Yes | Generated unique customer identifier and primary key |
 | `signup_at` | `TIMESTAMP` | Yes | UTC timestamp when the account was created |
-| `country_code` | `STRING` | Yes | Synthetic two-letter country code used to derive reporting region in dbt |
+| `country_code` | `STRING` | Yes | Generated two-letter country code used to derive reporting region in dbt |
 | `acquisition_channel` | `STRING` | Yes | Channel credited with acquiring the signup |
-| `acquisition_campaign` | `STRING` | No | Synthetic campaign identifier; null for traffic without a campaign |
+| `acquisition_campaign` | `STRING` | No | Generated campaign identifier; null for traffic without a campaign |
 | `device_type` | `STRING` | Yes | Device used at signup |
 | `learning_goal` | `STRING` | Yes | Customer segment based on the main reason for using SkillSpring |
 
@@ -348,13 +348,13 @@ Grain: one row per recorded customer action in the SkillSpring product.
 |---|---|---:|---|
 | `product_event_id` | `STRING` | Yes | Unique product-event identifier and primary key |
 | `customer_id` | `STRING` | Yes | Customer who performed the action; foreign key to `customers` |
-| `session_id` | `STRING` | Yes | Synthetic product session containing the action |
+| `session_id` | `STRING` | Yes | Generated product session containing the action |
 | `occurred_at` | `TIMESTAMP` | Yes | UTC timestamp when the action occurred |
 | `event_name` | `STRING` | Yes | Controlled name of the recorded product action |
 | `platform` | `STRING` | Yes | Platform where the action occurred: `ios`, `android`, or `web` |
 | `onboarding_step` | `STRING` | No | Completed onboarding step when applicable |
-| `program_id` | `STRING` | No | Synthetic learning-program identifier when applicable |
-| `lesson_id` | `STRING` | No | Synthetic lesson identifier when applicable |
+| `program_id` | `STRING` | No | Generated learning-program identifier when applicable |
+| `lesson_id` | `STRING` | No | Generated lesson identifier when applicable |
 
 ### Proposed event names
 
@@ -430,7 +430,7 @@ The assignment table deliberately excludes conversion, retention, revenue, refun
 
 Approved by Faisal on 2026-08-27. Assignment remains separate from outcomes, unexposed assigned customers remain in the primary intention-to-treat population, and post-assignment outcomes come from canonical models.
 
-## Proposed synthetic scale
+## Proposed generated scale
 
 The targets are large enough to demonstrate warehouse modeling and high-volume event analysis while remaining comfortably within the BigQuery Sandbox limits.
 
@@ -457,7 +457,7 @@ Exact counts will be deterministic after generation with a fixed random seed; ap
 - Approximately 3% of successful payments receive at least one full or partial refund, with variation by plan, acquisition source, and customer experience.
 - Product activity is uneven: many customers generate few events while engaged retained customers generate substantially more.
 - Experiment assignment is approximately 50/50, with a modest predetermined treatment effect and no intentional material increase in the refund guardrail.
-- All important synthetic relationships and planted effects will be documented so portfolio conclusions are presented as demonstrations, not real-world causal claims.
+- All important generated relationships and planted effects will be documented so portfolio conclusions are presented as demonstrations, not real-world causal claims.
 
 ## Proposed cross-table generation rules
 

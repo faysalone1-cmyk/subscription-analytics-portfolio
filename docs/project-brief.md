@@ -34,7 +34,7 @@ Approved by Faisal on 2026-08-26.
 
 Approved by Faisal on 2026-08-26.
 
-- Synthetic, documented customer activity suitable for public portfolio use.
+- Generated, documented customer activity suitable for public portfolio use.
 - Activity period: 2025-01-01 through 2026-06-30.
 - Reporting currency: EUR.
 - Ninety-day retention includes only customers with a complete 90-day observation window as of the reporting cutoff.
@@ -84,7 +84,7 @@ Approved by Faisal on 2026-08-26.
 - [x] Primary business decision approved by Faisal on 2026-08-26.
 - [x] Three stakeholder decisions approved by Faisal on 2026-08-26.
 - [x] Five analytical questions approved by Faisal on 2026-08-26.
-- [x] Dataset duration, synthetic-data approach, reporting currency, and retention observation rule approved by Faisal on 2026-08-26.
+- [x] Dataset duration, generated-data approach, reporting currency, and retention observation rule approved by Faisal on 2026-08-26.
 - [x] Initial raw entities and grains approved by Faisal on 2026-08-26.
 - [x] Scope exclusions approved by Faisal on 2026-08-26.
 - [x] Seven-week deliverable chain approved by Faisal on 2026-08-26.

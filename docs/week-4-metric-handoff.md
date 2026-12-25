@@ -4,7 +4,7 @@ Review date: 2026-12-02
 
 ## Current position
 
-Week 4 metric work is implemented and validated against the deterministic synthetic dataset through 2026-06-30:
+Week 4 metric work is implemented and validated against the deterministic generated dataset through 2026-06-30:
 
 - `mart_subscription_mrr_monthly` provides a portfolio-wide MRR bridge and ARR. All 18 monthly bridge residuals are zero; ARR equals 12 × ending MRR.
 - `mart_payment_health_monthly` reports invoice collection, first-attempt success, recovery, and refunds at invoice-month × channel grain. Its independent controls returned zero violations.
@@ -16,7 +16,7 @@ Week 4 metric work is implemented and validated against the deterministic synthe
 
 The customer retention portfolio-wide weighted rates are GRR 94.67%, NRR 95.80%, and logo churn excluding past-due 3.73%. The active-MRR GRR/NRR contract counts active-to-past-due as an active-MRR loss and reports payment lapses separately. Full definitions, counts, and limitations are in `docs/retention-rate-feasibility.md` and `docs/metric-dictionary.md`.
 
-These are reproducible analytics examples on synthetic EUR data. They do not establish live product performance, incremental-model behavior, or freshness monitoring.
+These are reproducible analytics examples on generated EUR data. They do not establish live product performance, incremental-model behavior, or freshness monitoring.
 
 ## Validation evidence
 

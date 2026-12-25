@@ -1,4 +1,4 @@
--- Customer-level active subscription penetration at the synthetic reporting cutoff.
+-- Customer-level active subscription penetration at the generated reporting cutoff.
 -- Aggregate subscriptions before joining so repeat subscribers count once.
 with subscription_summary as (
     select
