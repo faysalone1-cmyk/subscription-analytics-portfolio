@@ -5,7 +5,7 @@ Status: Implemented and validated in the authenticated EU BigQuery project
 
 ## Purpose and grain
 
-`mart_payment_health_monthly` reports one row per invoice issue month and customer acquisition channel. It aggregates from `int_invoice_payment_outcomes` after attempt and refund activity has been reduced to one row per invoice. Payment-attempt rows are not counted as invoices. The source population is synthetic EUR activity through 2026-06-30.
+`mart_payment_health_monthly` reports one row per invoice issue month and customer acquisition channel. It aggregates from `int_invoice_payment_outcomes` after attempt and refund activity has been reduced to one row per invoice. Payment-attempt rows are not counted as invoices. The source population is generated EUR activity through 2026-06-30.
 
 ## Metric rules reviewed
 
@@ -33,7 +33,7 @@ The mart covers 128,633 invoices over 18 months and six channels. Full-period we
 
 ## Limitations and interpretation
 
-- These results describe the project's deterministic synthetic data, not a live company's payment performance.
+- These results describe the project's deterministic generated data, not a live company's payment performance.
 - Cohorts are assigned by invoice issue date, even when a retry, collection, or refund happens later.
 - Invoices issued within five days of the data cutoff are omitted from mature collection and recovery denominators; the first-attempt rate uses its own attempted-invoice denominator.
 - The query verifies the current full-refresh result. It does not establish incremental-model behavior or production freshness monitoring.

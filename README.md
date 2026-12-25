@@ -4,13 +4,22 @@ SkillSpring is a production-style analytics portfolio project for a fictional co
 
 ## Project status
 
-Week 4 metric governance is complete and merged through PR #14 (`13ccb99`). The repository contains a governed dimensional model for subscriptions, lifecycle events, product interactions, invoice-payment recovery, and monthly subscription revenue. The validated `skillspring_raw` layer contains 2,512,863 deterministic synthetic rows across nine physical tables. The analytics layer includes subscription MRR/ARR, invoice payment health, trial conversion, channel MRR, activation, 90-day retention, and customer-month GRR/NRR/logo-churn marts. Week 5 adds an independent Python validator for three governed metrics and a descriptive retention-by-channel investigation. Week 6 now includes the merged experiment-assignment audit and an initial ITT outcome and power analysis on synthetic data.
+Week 4 metric governance is complete and merged through PR #14 (`13ccb99`). The repository contains a governed dimensional model for subscriptions, lifecycle events, product interactions, invoice-payment recovery, and monthly subscription revenue. The validated `skillspring_raw` layer contains 2,512,863 deterministic generated rows across nine physical tables. The analytics layer includes subscription MRR/ARR, invoice payment health, trial conversion, channel MRR, activation, 90-day retention, and customer-month GRR/NRR/logo-churn marts. Week 5 adds an independent Python validator for three governed metrics and a descriptive retention-by-channel investigation. Week 6 now includes the merged experiment-assignment audit and an initial ITT outcome and power analysis on generated data.
+
+## Portfolio dashboard and case study
+
+Open the [portable interactive dashboard](dashboard/html/skillspring-dashboard.html)
+or read the [portfolio case study](docs/portfolio-case-study.md). The dashboard
+uses a local aggregate snapshot of generated demonstration data. It includes
+revenue, conversion, payments, activation and retention views with independent
+filters. The Looker Studio report remains a separate deliverable under review.
+
 
 ## Evidence at a glance
 
 | Evidence | Verified result |
 |---|---:|
-| Synthetic source rows | 2,512,863 |
+| Generated source rows | 2,512,863 |
 | Raw BigQuery tables | 9 |
 | Local validation groups | 11 passed |
 | Warehouse raw checks | 27 passed |
@@ -31,7 +40,7 @@ Week 4 metric governance is complete and merged through PR #14 (`13ccb99`). The 
 | Product events | 1,998,136 unique product interactions |
 | Latest payment-recovery controls | 10/10 passed with zero violations |
 | Week 6 experiment assignment audit | 8,220 assignments; no duplicate or invalid rows; 1:1 SRM p=0.774; all checked baseline SMDs <0.05; full 90-day follow-up |
-| Week 6 synthetic ITT analysis | Onboarding completion +11.10 pp (95% CI +8.99 to +13.22); 80%-power MDE 2.98 pp; not real-world impact |
+| Week 6 generated ITT analysis | Onboarding completion +11.10 pp (95% CI +8.99 to +13.22); 80%-power MDE 2.98 pp; not real-world impact |
 
 ## Architecture and scope
 
@@ -47,7 +56,7 @@ The evidence trail includes the Week 1 foundation review, model-specific review 
 
 ## Planned analytical flow
 
-1. Generate documented synthetic subscription, invoice, payment, refund, and product-event data.
+1. Generate documented demonstration subscription, invoice, payment, refund, and product-event data.
 2. Load immutable raw tables into BigQuery.
 3. Transform them with dbt through staging, intermediate, and mart layers.
 4. Govern recurring-revenue, conversion, churn, cohort, and retention definitions.
@@ -58,7 +67,7 @@ The evidence trail includes the Week 1 foundation review, model-specific review 
 ## Repository structure
 
 - `docs/`: business scope, architecture, metric definitions, validation, and decision records.
-- `data/`: explicit BigQuery schemas and instructions for reproducible synthetic data; generated extracts are ignored.
+- `data/`: explicit BigQuery schemas and instructions for reproducible generated data; generated extracts are ignored.
 - `dbt/`: dbt project, source declarations, models, tests, macros, and documentation.
 - `scripts/`: deterministic generation, independent source-data validation, raw BigQuery loading, governed-metric validation, and experiment diagnostics.
 - `scripts/analyze_retention_by_channel.py`: reproducible channel-level 90-day retention summary and SVG chart.
@@ -68,7 +77,8 @@ The evidence trail includes the Week 1 foundation review, model-specific review 
 - `sql/analysis/`: reviewed exploratory SQL analyses that reuse the governed dimensional model.
 - `docs/week-5-python-validation.md`: Week 5 validation method, run instructions, evidence, and limitations.
 - `docs/retention-by-channel-analysis.md`: Week 5 channel retention findings, decision recommendation, chart, and caveats.
-- `dashboard/`: planned Week 7 dashboard assets; not yet created.
+- `dashboard/dashboard-spec.md`: Week 7 Looker Studio page layout, governed metric-source contract, filter behavior, and acceptance checks; report implementation follows.
+- `dashboard/html/`: standalone, responsive three-page HTML dashboard and notes on its static snapshot data behavior.
 
 ## Reproduce the current foundation
 
@@ -136,7 +146,7 @@ recomputation logic and captured results.
 Generate the approved dataset with the fixed seed, validate it independently, load the nine raw tables, and build the current dbt lineage:
 
 ```bash
-python3 scripts/generate_synthetic_data.py --customers 50000 --output-dir data/generated/full
+python3 scripts/generate_demo_data.py --customers 50000 --output-dir data/generated/full
 python3 scripts/validate_generated_data.py --data-dir data/generated/full
 bash scripts/load_bigquery_raw.sh data/generated/full
 dbt build --project-dir dbt --profiles-dir .tools/dbt --select path:models
@@ -146,4 +156,4 @@ The generator refuses to overwrite known output unless explicitly instructed, an
 
 ## Data and privacy
 
-The project uses synthetic data and contains no real customer information or payment credentials. Git contains the reproducible definitions and validation logic—not live BigQuery objects. Secrets, local profiles, credentials, generated warehouse extracts, and local virtual environments are excluded from version control.
+The project uses generated data and contains no real customer information or payment credentials. Git contains the reproducible definitions and validation logic—not live BigQuery objects. Secrets, local profiles, credentials, generated warehouse extracts, and local virtual environments are excluded from version control.

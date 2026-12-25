@@ -22,7 +22,7 @@ subscription status do not define retention.
 
 ## Interpretation and limitations
 
-This is a descriptive result on deterministic synthetic data. It measures
+This is a descriptive result on deterministic generated data. It measures
 lesson activity during the defined window, not uninterrupted subscription,
 causal product impact, or retention beyond day 90. The earliest observed paid
 start is used as the customer cohort anchor. The reporting cutoff controls

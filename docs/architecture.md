@@ -4,7 +4,7 @@ Status: Week 3 lineage validated; Week 4 MRR, payment-health, trial-conversion, 
 
 ## Purpose
 
-This document explains how SkillSpring's approved synthetic source contract becomes tested analytical data. It distinguishes the current working architecture from the governed metrics, Python analysis, experiment, and dashboard planned for later weeks.
+This document explains how SkillSpring's approved generated source contract becomes tested analytical data. It distinguishes the current working architecture from the governed metrics, Python analysis, experiment, and dashboard planned for later weeks.
 
 ## Current and planned flow
 
@@ -22,7 +22,7 @@ flowchart LR
     end
 
     subgraph localData["Ignored local output"]
-        csvFiles["Nine synthetic CSV files"]
+        csvFiles["Nine generated CSV files"]
     end
 
     subgraph warehouse["BigQuery project: skillspring-analytics, EU"]
@@ -99,7 +99,7 @@ Solid connections represent current working lineage. Dotted connections represen
 |---|---|---|---|
 | Source contract and schemas | Repository | Define grains, keys, controlled values, relationships, and generation rules | Version controlled |
 | Generated CSV files | Ignored local `data/generated/` directory | Reproducible warehouse-loading inputs | Local and disposable |
-| Raw layer | BigQuery `skillspring_raw` | Preserve source-shaped synthetic records across nine entities | Nine physical tables |
+| Raw layer | BigQuery `skillspring_raw` | Preserve source-shaped generated records across nine entities | Nine physical tables |
 | dbt source declarations | Repository | Register raw-table addresses, descriptions, and lineage without copying data | Version controlled metadata |
 | Staging layer | BigQuery `skillspring_analytics` | Apply light, reusable, grain-preserving transformations | Eight logical views |
 | Intermediate layer | BigQuery `skillspring_analytics` | Aggregate attempts and refunds safely to one row per invoice and classify outcomes | One logical view |
@@ -146,7 +146,7 @@ Payment attempts are aggregated by invoice and refunds are linked to their succe
 - The contract, generator, explicit BigQuery schemas, loader, dbt models, tests, and validation SQL are version controlled.
 - Generated CSV files are excluded from Git because they are large and reproducible from the fixed seed and tracked generator.
 - Local virtual environments, Google credentials, dbt profiles, and cloud tooling are excluded from Git.
-- BigQuery datasets use the EU location and contain only fictional synthetic activity.
+- BigQuery datasets use the EU location and contain only fictional generated activity.
 - Raw data is treated as immutable; governed transformations are created in the separate analytics dataset.
 
 ## Validation evidence

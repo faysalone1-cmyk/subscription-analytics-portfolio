@@ -52,7 +52,7 @@ jobs:
 
       - name: Generate deterministic smoke-test data
         run: |
-          python scripts/generate_synthetic_data.py \
+          python scripts/generate_demo_data.py \
             --customers 250 \
             --output-dir data/generated/ci
 

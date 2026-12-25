@@ -34,7 +34,7 @@ total eligible trials, not by averaging cohort rates.
 
 ## Limitations
 
-- Results describe deterministic synthetic data, not a live product.
+- Results describe deterministic generated data, not a live product.
 - Cohorts use acquisition channel recorded for the customer.
 - Trial maturity is evaluated against the fixed 2026-06-30 reporting cutoff.
 - The mart validates the current full-refresh output; it does not validate

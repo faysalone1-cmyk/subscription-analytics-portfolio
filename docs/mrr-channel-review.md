@@ -35,7 +35,7 @@ portfolio-wide month and component.
 
 - Acquisition channel is a fixed customer attribute, not the channel that
   caused a later upgrade, recovery, or cancellation.
-- The data is deterministic synthetic EUR activity through 2026-06-30.
+- The data is deterministic generated EUR activity through 2026-06-30.
 - Segment reporting does not establish causal channel performance; acquisition
   mix and cohort maturity should be considered before comparing channels.
 - The build validates the current full-refresh table, not incremental updates

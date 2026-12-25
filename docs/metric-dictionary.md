@@ -1,7 +1,7 @@
 # SkillSpring metric dictionary
 
 Status: Week 4 working specification. Definitions below are proposed governance
-contracts for the existing synthetic SkillSpring dataset; they are not yet
+contracts for the existing generated SkillSpring dataset; they are not yet
 published dbt metric models unless marked as existing evidence.
 
 ## Purpose and conventions
@@ -11,7 +11,7 @@ subscription, payment, activation, and retention measures. It extends the
 existing Week 3 dimensional lineage and is the specification for Week 4 metric
 marts and reconciliation tests.
 
-The source dataset is synthetic, denominated in EUR, and has a reporting cutoff
+The source dataset is generated, denominated in EUR, and has a reporting cutoff
 of 2026-06-30. Subscription status and customer attributes therefore describe
 that snapshot, not live activity. Monetary subscription metrics are operational
 run-rate measures, not statutory revenue recognition. Ratios must be computed
@@ -23,7 +23,7 @@ segment-level rates.
 | Metric | Business definition and formula | Grain and source | Inclusion / exclusion rules | Owner | Validation contract | Status |
 |---|---|---|---|---|---|---|
 | Active subscriptions | Count subscription instances whose `current_status = 'active'` at the snapshot cutoff. | Snapshot date × approved segment; base grain `fct_subscriptions` (one row per subscription). | Counts subscriptions, not people. Excludes `trialing`, `past_due`, `canceled`, and `ended` states. | Product / Finance | Reconcile the segment sum to the direct fact count; assert one row per `subscription_id` and no duplicate customer enrichment. | Existing evidence: 17,701 at 2026-06-30. |
-| Active customers | Count distinct customers with at least one active subscription at the cutoff. | Snapshot date × approved segment; derive from `fct_subscriptions` and join to `dim_customers` after deduplicating to customer grain. | A customer with multiple active subscriptions counts once. Do not assume this equals active subscriptions in other datasets. | Product | `active_customers <= active_subscriptions`; reconcile to a customer-level independently computed set. | Existing analysis shows both equal 17,701 in this synthetic snapshot. |
+| Active customers | Count distinct customers with at least one active subscription at the cutoff. | Snapshot date × approved segment; derive from `fct_subscriptions` and join to `dim_customers` after deduplicating to customer grain. | A customer with multiple active subscriptions counts once. Do not assume this equals active subscriptions in other datasets. | Product | `active_customers <= active_subscriptions`; reconcile to a customer-level independently computed set. | Existing analysis shows both equal 17,701 in this generated snapshot. |
 | Active customer penetration | Active customers divided by all eligible customers in a segment. | Snapshot date × segment; numerator at customer grain and denominator from `dim_customers`. | Include customers with no subscription in the denominator. Numerator is a distinct-customer count, not active subscription count. This is not conversion, retention, or causal channel impact. | Growth | Reconcile each segment's denominator to the dimension population; compute ratio from counts, not averaged rates. | Existing exploratory definition; governed mart pending. |
 | Trial-to-paid conversion | Distinct trial-started subscription instances with a first paid start no later than 14 days after trial start, divided by eligible trial-started subscription instances. | Trial-start cohort × acquisition channel; subscription grain from `fct_subscriptions`, validated against `fct_subscription_events`. | Use a fixed 14-day window, matching the approved trial duration. Include only trial starts with a complete 14-day observation period by the reporting cutoff in both numerator and denominator. Count subscriptions, not customers. A later reactivation is not a trial conversion. Exactly 14 elapsed days is included. | Growth / Product | Numerator must be a subset of denominator; independently reproduce at subscription grain and reconcile paid-start milestones with lifecycle events. | 14-day window, mature-trial eligibility, reactivation exclusion, and inclusive day-14 boundary confirmed by Faisal on 2026-11-15. Implemented and validated in `mart_trial_to_paid_conversion`; 108 cohorts, 45,531 eligible trial subscriptions, and 25,590 conversions. |
 | New MRR | Monthly recurring value added by subscriptions first becoming paid in the reporting month. Normalize annual plan price to monthly value using annual recurring price divided by 12. | Calendar month × approved segment; subscription paid-start and plan version from `fct_subscriptions` plus `dim_plan_versions`. | Exclude trials, one-off invoices, refunds, and non-recurring items. Use the applicable plan version and operational list price; no FX conversion is needed for the EUR-only dataset. MRR is recurring run rate, not invoice cash collected in that month. Sum all eligible subscription values when a customer has multiple subscriptions. | Finance | Reconcile to eligible paid-start subscriptions and plan-version price; compare summed monthlyized amount with an independent subscription-level calculation. | Implemented as trial-conversion new MRR in the portfolio-wide bridge; segment-level reporting pending. Updated bridge validation passed on 2026-11-12. |
@@ -119,6 +119,6 @@ tests (8/8 operations, 68 MiB processed). The independent BigQuery query
 reconciled distinct customer counts and rates and checked key and rate bounds;
 both checks returned zero violations. The mart contains 20,988 eligible
 customers and 17,292 retained customers, a count-weighted 82.39% rate. These
-results describe deterministic synthetic data; the earliest-paid-start rule
+results describe deterministic generated data; the earliest-paid-start rule
 is an explicit customer-level cohort convention, not a claim about causal
 retention or subscription status.

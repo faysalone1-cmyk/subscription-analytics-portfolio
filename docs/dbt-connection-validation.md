@@ -10,7 +10,7 @@ Prove that the project can use dbt Core and its BigQuery adapter to authenticate
 
 | Dataset | Role | Write owner |
 |---|---|---|
-| `skillspring_raw` | Immutable synthetic source tables | Data-generation and loading workflow |
+| `skillspring_raw` | Immutable generated source tables | Data-generation and loading workflow |
 | `skillspring_analytics` | Cleaned staging, intermediate, and business-mart relations | dbt |
 
 Both datasets are in BigQuery's EU multi-region. Keeping them separate protects the source records and makes the transformation lineage explicit.

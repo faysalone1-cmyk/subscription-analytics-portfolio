@@ -187,7 +187,7 @@ def render_svg(summary: pd.DataFrame, overall: dict[str, object], output: Path) 
     svg.extend(
         [
             f'<text x="{plot_left}" y="{plot_bottom + 82}" font-family="Arial, sans-serif" font-size="12" fill="#536172">Mature eligible customers across {int(overall["cohort_months"])} monthly cohorts</text>',
-            f'<text x="52" y="{height - 28}" font-family="Arial, sans-serif" font-size="12" fill="#667085">Synthetic data · first paid start per customer · retained if a lesson start/completion occurs on days 61–90 · y-axis starts at {y_min}%</text>',
+            f'<text x="52" y="{height - 28}" font-family="Arial, sans-serif" font-size="12" fill="#667085">Generated data · first paid start per customer · retained if a lesson start/completion occurs on days 61–90 · y-axis starts at {y_min}%</text>',
             "</svg>",
         ]
     )

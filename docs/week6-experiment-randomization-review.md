@@ -7,7 +7,7 @@ analysis. The 1:1 allocation shows no sample-ratio-mismatch signal, the checked
 pre-assignment characteristics are acceptably balanced by a descriptive SMD
 review, and every assigned customer has a complete 90-day window at the
 warehouse cutoff. These checks do not prove that the experiment was correctly
-randomized or that treatment caused an outcome; the synthetic generator is the
+randomized or that treatment caused an outcome; the generated generator is the
 source of the assignment mechanism.
 
 ## Design and source
@@ -28,7 +28,7 @@ start probability for treatment, increases trial-to-paid conversion probability,
 and raises the probability of completing each onboarding step. The assignment
 table's `first_exposed_at` is populated only for a subset of trial starters, so
 exposure is post-assignment and potentially treatment-affected. The generator
-is deterministic synthetic data, not a record of a real product experiment.
+is deterministic generated data, not a record of a real product experiment.
 
 ## Validation results
 

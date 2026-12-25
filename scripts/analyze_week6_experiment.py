@@ -146,7 +146,7 @@ def summarize(data: pd.DataFrame) -> dict[str, Any]:
         "secondary_outcome": secondary,
         "guardrail_outcome": guardrail,
         "interpretation_limits": [
-            "These are descriptive estimates from deterministic synthetic data, not evidence from a real product experiment.",
+            "These are descriptive estimates from deterministic generated data, not evidence from a real product experiment.",
             "The power calculation uses the observed control rate as a planning baseline; it is not prospective assurance and does not guarantee a precise estimate.",
             "The 2 percentage-point refund margin is a provisional portfolio threshold that needs product-owner agreement.",
             "A non-significant result is not proof of no effect; interpret the interval and the MDE together.",

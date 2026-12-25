@@ -43,5 +43,5 @@
 <text x="880.2" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#344054">affiliate</text>
 <text x="880.2" y="468" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#667085">n=2,023</text>
 <text x="112" y="502" font-family="Arial, sans-serif" font-size="12" fill="#536172">Mature eligible customers across 16 monthly cohorts</text>
-<text x="52" y="562" font-family="Arial, sans-serif" font-size="12" fill="#667085">Synthetic data · first paid start per customer · retained if a lesson start/completion occurs on days 61–90 · y-axis starts at 80%</text>
+<text x="52" y="562" font-family="Arial, sans-serif" font-size="12" fill="#667085">Generated data · first paid start per customer · retained if a lesson start/completion occurs on days 61–90 · y-axis starts at 80%</text>
 </svg>

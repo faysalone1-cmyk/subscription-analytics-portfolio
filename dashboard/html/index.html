@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>SkillSpring | Subscription Health</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --paper: #ffffff;
+      --canvas: #f4f7fb;
+      --navy: #18345b;
+      --blue: #4777d2;
+      --teal: #168b83;
+      --green: #23876d;
+      --red: #c26464;
+      --amber: #d29a3d;
+      --shadow: 0 12px 30px rgba(27, 49, 82, .055);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: radial-gradient(circle at 82% 4%, #e8f1fb 0, transparent 26rem), var(--canvas); }
+    button { font: inherit; }
+    .shell { max-width: 1440px; margin: 0 auto; min-height: 100vh; display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+    aside { background: #102746; color: #eaf0fb; padding: 28px 18px; display: flex; flex-direction: column; gap: 34px; }
+    .brand { display: flex; gap: 12px; align-items: center; padding: 0 10px; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: #315a91; color: #fff; font-weight: 800; letter-spacing: -.05em; }
+    .brand-mark { animation: brandBob 4s ease-in-out infinite; }
+    .brand-name { font-size: 13px; font-weight: 750; letter-spacing: .04em; }
+    .brand-sub { display: block; color: #9fb3d0; font-size: 10px; margin-top: 3px; letter-spacing: .11em; text-transform: uppercase; }
+    .nav-label { color: #8ea5c6; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 0 12px; margin-bottom: 10px; }
+    nav { display: grid; gap: 6px; }
+    .nav-tab { border: 0; background: transparent; color: #b7c5d9; text-align: left; padding: 12px; border-radius: 10px; cursor: pointer; display: flex; gap: 12px; align-items: center; font-size: 13px; font-weight: 580; transition: .22s cubic-bezier(.2,.8,.2,1); }
+    .nav-tab:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .nav-tab[aria-selected="true"] { color: #fff; background: #24466f; box-shadow: inset 3px 0 #72bcb2; }
+    .nav-icon { width: 19px; text-align: center; font-size: 15px; color: #91b9d1; }
+    .sidebar-note { margin-top: auto; border: 1px solid rgba(208,224,246,.16); border-radius: 12px; padding: 13px; color: #b7c5d9; font-size: 11px; line-height: 1.55; }
+    .sidebar-note strong { display: block; color: #fff; font-size: 11px; margin-bottom: 4px; }
+    main { min-width: 0; padding: 24px clamp(18px, 3vw, 42px) 28px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .crumb { font-size: 12px; color: var(--muted); }
+    .crumb b { color: var(--ink); font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .status { background: #e7f4ef; color: #26765f; padding: 7px 10px; border-radius: 999px; font-size: 10px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    .date-pill { border: 1px solid var(--line); background: var(--paper); color: #44546b; padding: 8px 11px; border-radius: 9px; font-size: 11px; }
+    .guide-button { border: 1px solid #d6e0ed; color: #36506f; background: #fff; padding: 8px 11px; border-radius: 9px; font-size: 11px; font-weight: 650; cursor: pointer; }
+    .guide-button:hover { border-color: #9db2cc; background: #f7faff; }
+    .guide-button:active, .metric-info:active, .dialog-close:active { transform: scale(.96); }
+    .page { display: none; animation: appear .24s ease; }
+    .page.active { display: block; }
+    @keyframes appear { from { opacity: .45; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: 0 0 21px; }
+    h1 { margin: 0; font-size: clamp(24px, 3vw, 31px); letter-spacing: -.04em; line-height: 1.12; }
+    .subtitle { color: var(--muted); font-size: 12px; margin-top: 8px; line-height: 1.5; }
+    .period-tag { white-space: nowrap; color: #50627b; font-size: 10px; border: 1px solid #dfe6ef; border-radius: 7px; padding: 7px 9px; background: #f9fbfd; }
+    .grid { display: grid; gap: 15px; }
+    .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 17px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .card:hover { transform: translateY(-2px); border-color: #d3deeb; box-shadow: 0 16px 34px rgba(27, 49, 82, .09); }
+    .kpi { padding: 17px 18px 15px; min-height: 126px; position: relative; overflow: hidden; }
+    .kpi:after { content: ""; position: absolute; right: -15px; top: -19px; width: 70px; height: 70px; border-radius: 50%; background: #f1f5fb; }
+    .kpi-label { position: relative; z-index: 1; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi-value { position: relative; z-index: 1; font-size: clamp(21px, 2.1vw, 28px); letter-spacing: -.045em; font-weight: 730; margin: 13px 0 6px; }
+    .kpi-foot { position: relative; z-index: 1; color: #7b8798; font-size: 10px; line-height: 1.4; }
+    .kpi-accent { display: inline-block; width: 6px; height: 6px; border-radius: 10px; margin-right: 5px; background: var(--teal); vertical-align: 1px; }
+    .two-col { grid-template-columns: minmax(0, 1.55fr) minmax(260px, .85fr); }
+    .card-head { padding: 18px 20px 0; display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+    .card-title { font-size: 13px; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+    .card-sub { color: var(--muted); font-size: 10px; margin: 5px 0 0; line-height: 1.45; }
+    .chart-wrap { padding: 8px 16px 14px; }
+    .bridge { padding: 14px 20px 19px; }
+    .bridge-row { width: 100%; border: 0; background: transparent; padding: 5px 7px; border-radius: 8px; display: grid; grid-template-columns: minmax(138px, 1fr) minmax(120px, 1.4fr) 92px; gap: 12px; align-items: center; margin: 5px 0; text-align: left; cursor: pointer; transition: background .16s ease, box-shadow .16s ease; }
+    .bridge-row:hover { background: #f5f8fc; }
+    .bridge-row[aria-pressed="true"] { background: #edf4fb; box-shadow: inset 3px 0 #4d78bd; }
+    .bridge-row:focus-visible, .guide-button:focus-visible, .metric-info:focus-visible { outline: 3px solid #82a9e3; outline-offset: 2px; }
+    .bridge-label { color: #526179; font-size: 11px; }
+    .bridge-track { height: 9px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
+    .bridge-bar { display: block; height: 100%; border-radius: inherit; min-width: 2px; }
+    .bridge-bar.positive { background: var(--teal); }
+    .bridge-bar.negative { background: #d17a78; }
+    .bridge-value { text-align: right; color: #34445c; font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 640; }
+    .bridge-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 13px; font-size: 11px; color: var(--muted); }
+    .balance { font-size: 12px; color: var(--ink); font-weight: 710; }
+    .insight { padding: 20px; background: linear-gradient(145deg, #17365e, #214b6d); color: #eef5fb; min-height: 100%; }
+    .insight .eyebrow { color: #a9cccf; text-transform: uppercase; letter-spacing: .12em; font-size: 9px; font-weight: 750; }
+    .insight h2 { font-size: 17px; letter-spacing: -.025em; margin: 13px 0 9px; }
+    .insight p { color: #d0deea; font-size: 11px; line-height: 1.65; margin: 0; }
+    .insight-stat { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(255,255,255,.16); padding-top: 13px; margin-top: 16px; font-size: 10px; color: #bbccdc; }
+    .insight-stat b { color: #fff; font-size: 11px; }
+    .callout { margin-top: 15px; padding: 13px 15px; border-radius: 10px; background: #edf5f5; color: #385b62; font-size: 10px; line-height: 1.55; border: 1px solid #d8e9e9; }
+    .section-grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 16px; }
+    .metric-card { padding: 17px 18px; }
+    .metric-name { font-size: 11px; color: #66758a; font-weight: 630; }
+    .metric-info { float: right; border: 1px solid #dce5ef; border-radius: 50%; width: 22px; height: 22px; color: #58708e; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .metric-value { font-size: 25px; letter-spacing: -.04em; font-weight: 730; margin: 10px 0 4px; }
+    .metric-count { color: #7b8798; font-size: 10px; line-height: 1.45; }
+    .rate-card { padding: 20px; }
+    .rate-row { display: grid; grid-template-columns: minmax(145px, 1fr) minmax(100px, 2fr) 55px; gap: 12px; align-items: center; margin: 18px 0; }
+    .rate-label { font-size: 11px; color: #516078; }
+    .rate-track { height: 10px; border-radius: 999px; background: #edf1f6; overflow: hidden; }
+    .rate-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #5f8ee0, #3e6bb9); }
+    .rate-value { text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 680; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .window-note { background: #fff9ec; color: #705d39; border: 1px solid #f1e4c9; padding: 12px 14px; border-radius: 10px; font-size: 10px; line-height: 1.55; margin-top: 15px; }
+    .mini-table { width: 100%; border-collapse: collapse; margin-top: 13px; font-size: 10px; }
+    .mini-table th { color: #7b8798; text-align: left; font-weight: 650; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+    .mini-table td { color: #42526a; padding: 10px 8px; border-bottom: 1px solid #edf1f5; font-variant-numeric: tabular-nums; }
+    .mini-table td:last-child, .mini-table th:last-child { text-align: right; }
+    .filter-bar { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; padding: 13px 15px; border: 1px solid #e6ebf2; border-radius: 11px; background: linear-gradient(110deg,#f8fbff,#fff); margin: 13px 0 15px; }
+    .filter-control { display: grid; gap: 5px; min-width: 150px; }
+    .filter-control label { color: #6a7a90; text-transform: uppercase; letter-spacing: .08em; font-size: 9px; font-weight: 750; }
+    .filter-control select { appearance: none; min-width: 150px; border: 1px solid #dce5ef; border-radius: 8px; padding: 9px 31px 9px 10px; color: #31445e; background: #fff linear-gradient(45deg, transparent 50%, #7385a0 50%) calc(100% - 15px) 50%/5px 5px no-repeat; font: inherit; font-size: 11px; cursor: pointer; transition: border-color .18s, box-shadow .18s; }
+    .filter-control select:focus { outline: none; border-color: #6a93d0; box-shadow: 0 0 0 3px rgba(86,132,199,.14); }
+    .filter-hint { color: #8290a2; font-size: 10px; margin-left: auto; padding-bottom: 8px; }
+    .filter-layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+    .filter-card { padding: 17px 18px; }
+    .bar-list { display: grid; gap: 11px; margin-top: 15px; }
+    .data-bar-row { display: grid; grid-template-columns: minmax(105px, 1fr) minmax(100px, 2fr) 64px; gap: 10px; align-items: center; animation: floatIn .3s ease both; }
+    .data-bar-label { color: #57677e; font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .data-bar-track { height: 8px; background: #edf2f7; border-radius: 999px; overflow: hidden; }
+    .data-bar-fill { display: block; height: 100%; background: linear-gradient(90deg,#79a8ed,#497ac4); border-radius: inherit; transform-origin: left center; animation: growBar .5s cubic-bezier(.2,.8,.2,1) both; }
+    .data-bar-value { color: #354963; font-size: 10px; font-variant-numeric: tabular-nums; text-align: right; font-weight: 680; }
+    .result-number { color: var(--ink); font-size: 30px; letter-spacing: -.05em; font-weight: 760; margin: 14px 0 4px; }
+    .result-note { color: #7b8798; font-size: 10px; line-height: 1.5; }
+    .filter-empty { color: #8a97a8; font-size: 11px; padding: 16px 0; }
+    .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .chart-gridline { stroke: #e8edf4; stroke-width: 1; }
+    .chart-area { fill: url(#mrrFill); opacity: .8; }
+    .chart-line { fill: none; stroke: #4b7ed0; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-point { fill: #fff; stroke: #4b7ed0; stroke-width: 2; cursor: pointer; transition: r .16s ease, fill .16s ease; }
+    .chart-point:hover, .chart-point:focus { r: 6; fill: #dceaff; outline: none; }
+    .chart-point.selected { fill: #4b7ed0; stroke: #fff; stroke-width: 3; }
+    .chart-point.selected { animation: pointPulse 2.4s ease-in-out infinite; }
+    .chart-month-label { fill: #7b8798; font-size: 9px; }
+    .filter-summary { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .summary-chip { background: #eef4fa; color: #526782; padding: 6px 9px; border-radius: 999px; font-size: 9px; font-weight: 650; }
+    @keyframes growBar { from { transform: scaleX(.05); opacity:.5 } to { transform:scaleX(1); opacity:1 } }
+    @keyframes floatIn { from { transform:translateY(4px); opacity:.2 } to { transform:translateY(0); opacity:1 } }
+    @keyframes brandBob { 0%,100% { transform:translateY(0) rotate(0) } 50% { transform:translateY(-2px) rotate(-2deg) } }
+    @keyframes pointPulse { 0%,100% { filter:drop-shadow(0 0 0 rgba(75,126,208,0)) } 50% { filter:drop-shadow(0 0 5px rgba(75,126,208,.42)) } }
+    .footer { margin-top: 20px; color: #8190a3; font-size: 9px; line-height: 1.6; display: flex; justify-content: space-between; gap: 15px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    dialog { width: min(520px, calc(100vw - 28px)); border: 1px solid #dce5ef; border-radius: 16px; padding: 0; color: var(--ink); box-shadow: 0 24px 70px rgba(13,31,56,.24); }
+    dialog::backdrop { background: rgba(15,31,52,.42); backdrop-filter: blur(2px); }
+    .dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 21px 22px 15px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { font-size: 18px; letter-spacing: -.025em; margin: 0; }
+    .dialog-head p { color: var(--muted); font-size: 11px; margin: 7px 0 0; line-height: 1.5; }
+    .dialog-close { border: 0; background: #f0f4f8; color: #526179; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; font-size: 16px; }
+    .dialog-body { padding: 18px 22px 22px; font-size: 12px; color: #526179; line-height: 1.65; }
+    .dialog-body strong { color: #273a55; }
+    .dialog-tag { display: inline-block; margin-top: 12px; padding: 5px 8px; background: #edf4fb; border-radius: 6px; color: #47688f; font-size: 10px; font-weight: 680; }
+    @media (max-width: 1000px) {
+      .shell { grid-template-columns: 210px minmax(0,1fr); }
+      .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+      .insight { min-height: 190px; }
+    }
+    @media (max-width: 700px) {
+      .shell { display: block; }
+      aside { padding: 14px 14px 12px; gap: 15px; }
+      .brand { padding: 0 4px; }
+      .nav-label, .sidebar-note { display: none; }
+      nav { display: flex; overflow-x: auto; gap: 5px; }
+      .nav-tab { white-space: nowrap; padding: 10px; font-size: 11px; }
+      .nav-icon { display: none; }
+      main { padding: 19px 14px 24px; }
+      .topbar { margin-bottom: 22px; }
+      .status { display: none; }
+      .page-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .kpi-grid { gap: 9px; }
+      .kpi { padding: 13px; min-height: 112px; }
+      .kpi-value { font-size: 22px; }
+      .section-grid, .split { grid-template-columns: 1fr; gap: 9px; }
+      .bridge-row { grid-template-columns: minmax(112px, 1fr) minmax(65px, 1fr) 78px; gap: 8px; }
+      .footer { display: block; }
+      .footer span { display: block; margin-bottom: 4px; }
+      .filter-layout { grid-template-columns: 1fr; }
+      .filter-hint { margin-left: 0; width: 100%; }
+      .filter-control { flex: 1 1 135px; min-width: 0; }
+      .filter-control select { min-width: 0; width: 100%; }
+      .rate-row { grid-template-columns: minmax(100px,1fr) minmax(55px,1fr) 52px; gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    /* Editorial palette and finishing details */
+    :root {
+      --ink: #292b28; --muted: #65665e; --line: #e4dfd4;
+      --paper: #fffdf8; --canvas: #f3efe6; --navy: #253e35;
+      --blue: #426d58; --teal: #39765e; --green: #39765e;
+      --red: #ad5144; --amber: #a66a27;
+      --shadow: 0 8px 24px rgba(62, 49, 29, .065);
+    }
+    body { background: radial-gradient(ellipse at 85% 0%, #e8dfcb, transparent 34rem), var(--canvas); }
+    aside { background: #253e35; color: #fff7e7; }
+    .brand-mark { background: #e9c88d; color: #253e35; border-radius: 50%; }
+    .brand-sub, .sidebar-note, .nav-tab { color: #d3dfd1; }
+    .nav-label, .nav-icon { color: #b6c8b7; }
+    .nav-tab[aria-selected="true"] { background: #3d5948; box-shadow: inset 3px 0 #e9c88d; }
+    .card { border-radius: 17px; }
+    .kpi:after { background: #e9e9d8; width: 83px; height: 83px; border-radius: 50%; }
+    .kpi-value, .metric-value { color: var(--navy); }
+    h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; font-size: clamp(29px, 3.2vw, 42px); }
+    .insight { background: linear-gradient(145deg, #253e35, #48634b); }
+    .filter-bar, .callout, .summary-chip, .dialog-tag { background: #eaeedf; border-color: #d7ddcb; color: #405846; }
+    .window-note, .status { background: #f6e8cd; border-color: #e9d5af; color: #73501f; }
+    .chart-line, .chart-point { stroke: #426d58; }
+    .chart-point.selected { fill: #426d58; }
+    .bridge-bar.negative { background: #ad5144; }
+    .data-bar-fill, .rate-fill { background: #537c60; }
+    .period-tag, .date-pill, .guide-button, .filter-control select { background-color: #fffdf8; border-color: #ddd6c8; color: #41483c; }
+    .metric-info { background: #fffdf8; color: #426d58; }
+    :focus-visible { outline: 3px solid #a66a27; outline-offset: 3px; }
+    .reset-button { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 9px; padding: 8px 12px; cursor: pointer; font-size: 12px; }
+    .reset-button:hover { background: #eaeedf; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div>SKILLSPRING<span class="brand-sub">Subscription analytics</span></div>
+      </div>
+      <div>
+        <div class="nav-label">Dashboard</div>
+        <nav role="tablist" aria-label="Dashboard pages">
+          <button class="nav-tab" role="tab" id="tab-overview" aria-controls="page-overview" aria-selected="true" data-page="overview"><span class="nav-icon" aria-hidden="true">◫</span>Executive Overview</button>
+          <button class="nav-tab" role="tab" id="tab-payments" aria-controls="page-payments" aria-selected="false" data-page="payments" tabindex="-1"><span class="nav-icon" aria-hidden="true">↗</span>Conversion &amp; Payments</button>
+          <button class="nav-tab" role="tab" id="tab-retention" aria-controls="page-retention" aria-selected="false" data-page="retention" tabindex="-1"><span class="nav-icon" aria-hidden="true">◎</span>Activation &amp; Retention</button>
+        </nav>
+      </div>
+      <div class="sidebar-note"><strong>About this view</strong>Governed subscription metrics on deterministic generated data. Filters update from an aggregate snapshot; no customer-level rows are loaded.</div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="crumb">Portfolio <span aria-hidden="true">/</span> <b>Subscription health</b></div>
+        <div class="top-actions"><button class="reset-button" id="resetFilters" type="button">Reset filters</button><button class="guide-button" id="guideButton" type="button">Metric guide</button><span class="status">Generated portfolio data</span><span class="date-pill">Through 30 Jun 2026</span></div>
+      </div>
+
+      <section class="page active" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="page-head"><div><h1>Revenue health at a glance</h1><div class="subtitle">Recurring revenue, current subscription base, and the monthly movement behind the close.</div></div><div class="period-tag">MONTH-END · EUR RUN RATE</div></div>
+        <div class="filter-bar" aria-label="Overview filters"><div class="filter-control"><label for="mrrMonthFilter">Snapshot month</label><select id="mrrMonthFilter"></select></div><span class="filter-hint">Applies to MRR, ARR and subscription counts on this page.</span></div>
+        <div class="grid kpi-grid">
+          <article class="card kpi"><button class="metric-info" type="button" data-metric="ending-mrr" aria-label="Definition of ending MRR">i</button><div class="kpi-label">Ending MRR</div><div class="kpi-value" id="overviewMrr">—</div><div class="kpi-foot" id="overviewMrrFoot"></div></article>
+          <article class="card kpi"><button class="metric-info" type="button" data-metric="arr" aria-label="Definition of annualized run rate">i</button><div class="kpi-label">Annualized run rate</div><div class="kpi-value" id="overviewArr">—</div><div class="kpi-foot">Month-end MRR × 12 · operational ARR</div></article>
+          <article class="card kpi"><button class="metric-info" type="button" data-metric="active-subscriptions" aria-label="Definition of active subscriptions">i</button><div class="kpi-label">Active subscriptions</div><div class="kpi-value" id="overviewSubs">—</div><div class="kpi-foot">Subscription instances at selected snapshot</div></article>
+          <article class="card kpi"><button class="metric-info" type="button" data-metric="trial-conversion" aria-label="Definition of trial-to-paid conversion">i</button><div class="kpi-label">Trial-to-paid conversion</div><div class="kpi-value" id="overviewConversion">—</div><div class="kpi-foot" id="overviewConversionFoot"></div></article>
+        </div>
+        <div class="grid two-col">
+          <article class="card"><div class="card-head"><div><h2 class="card-title">Monthly ending MRR</h2><p class="card-sub">Select a point to inspect that month’s MRR bridge.</p></div></div><div class="chart-wrap" id="mrrTrend" aria-label="Monthly ending MRR trend"></div>
+            <div class="bridge" id="mrrBridge" aria-label="Selected month recurring revenue bridge"></div></article>
+          <aside class="card insight" aria-label="MRR movement insight"><div class="eyebrow">Movement readout</div><h2 id="insightTitle">Select a bridge component</h2><p id="insightBody">Choose a component in the bridge to see how it contributed to this month’s close.</p><div class="insight-stat"><span id="insightLabel">Selected component</span><b id="insightValue">—</b></div><div class="insight-stat"><span>Bridge residual</span><b id="bridgeResidual">—</b></div></aside>
+        </div>
+        <div class="callout"><strong>How to read this:</strong> MRR and ARR are operational run-rate measures, not cash collected or recognized revenue. ARR is month-end MRR × 12. Bridge residuals reconcile opening balance and movements to ending balance.</div>
+      </section>
+
+      <section class="page" id="page-payments" role="tabpanel" aria-labelledby="tab-payments" hidden>
+        <div class="page-head"><div><h1>Conversion &amp; payments</h1><div class="subtitle">Mature subscription and invoice cohorts, with each rate paired to its own denominator.</div></div><div class="period-tag">WEIGHTED COUNTS</div></div>
+        <div class="filter-bar" aria-label="Conversion and payment filters"><div class="filter-control"><label for="trialMonthFilter">Trial start month</label><select id="trialMonthFilter"></select></div><div class="filter-control"><label for="trialChannelFilter">Trial channel</label><select id="trialChannelFilter"></select></div><div class="filter-control"><label for="paymentMonthFilter">Invoice issue month</label><select id="paymentMonthFilter"></select></div><div class="filter-control"><label for="paymentChannelFilter">Payment channel</label><select id="paymentChannelFilter"></select></div><span class="filter-hint">Trial and invoice cohorts are filtered independently.</span></div>
+        <div class="grid section-grid"><article class="card metric-card"><button class="metric-info" type="button" data-metric="trial-conversion" aria-label="Definition of trial-to-paid conversion">i</button><div class="metric-name">Trial-to-paid conversion</div><div class="metric-value" id="trialRate">—</div><div class="metric-count" id="trialCounts"></div></article><article class="card metric-card"><button class="metric-info" type="button" data-metric="collection" aria-label="Definition of invoice collection rate">i</button><div class="metric-name">Mature invoice collection</div><div class="metric-value" id="collectionRate">—</div><div class="metric-count" id="collectionCounts"></div></article><article class="card metric-card"><button class="metric-info" type="button" data-metric="first-attempt" aria-label="Definition of first-attempt success">i</button><div class="metric-name">First-attempt success</div><div class="metric-value" id="firstAttemptRate">—</div><div class="metric-count" id="firstAttemptCounts"></div></article></div>
+        <div class="grid split"><article class="card rate-card"><div><h2 class="card-title">Payments operating rates</h2><p class="card-sub">Portfolio-weighted ratios from summed numerator and denominator counts.</p></div><div id="paymentRates"></div></article><article class="card rate-card"><div><h2 class="card-title">Cohort rules and coverage</h2><p class="card-sub">A rate is meaningful only with its unit and observation window.</p></div><table class="mini-table"><thead><tr><th>Metric</th><th>Unit / eligibility</th></tr></thead><tbody><tr><td>Trial conversion</td><td>Trial subscription · full 14 days</td></tr><tr><td>Collection</td><td>Invoice · 5-day mature</td></tr><tr><td>First attempt</td><td>Invoice with ≥1 attempt</td></tr><tr><td>Recovery</td><td>Invoice with failed attempt · mature</td></tr><tr><td>Data coverage</td><td>18 months · six channels</td></tr></tbody></table><div class="window-note">Trial conversion is a subscription-grain metric. Payment rates are invoice-grain; attempts are not the denominator. Overall rates are weighted ratios, not averages of cohort percentages.</div></article></div>
+        <div class="grid filter-layout" style="margin-top:15px"><article class="card filter-card"><h2 class="card-title">Trial conversion by channel</h2><p class="card-sub">Trial subscriptions weighted by eligible counts.</p><div id="trialChannelBars" class="bar-list"></div></article><article class="card filter-card"><h2 class="card-title">Invoice collection by channel</h2><p class="card-sub">Eligible mature invoice weighted rates.</p><div id="paymentChannelBars" class="bar-list"></div></article></div>
+      </section>
+
+      <section class="page" id="page-retention" role="tabpanel" aria-labelledby="tab-retention" hidden>
+        <div class="page-head"><div><h1>Activation &amp; retention</h1><div class="subtitle">Customer-level onboarding, retained activity, and opening-cohort revenue retention.</div></div><div class="period-tag">MATURE COHORTS</div></div>
+        <div class="filter-bar" aria-label="Activation and retention filters"><div class="filter-control"><label for="activationMonthFilter">Onboarding start month</label><select id="activationMonthFilter"></select></div><div class="filter-control"><label for="platformFilter">Platform</label><select id="platformFilter"></select></div><div class="filter-control"><label for="retentionMonthFilter">Paid start month</label><select id="retentionMonthFilter"></select></div><div class="filter-control"><label for="retentionChannelFilter">Retention channel</label><select id="retentionChannelFilter"></select></div><div class="filter-control"><label for="revenueMonthFilter">Revenue reporting month</label><select id="revenueMonthFilter"></select></div></div>
+        <div class="grid section-grid"><article class="card metric-card"><button class="metric-info" type="button" data-metric="activation" aria-label="Definition of 7-day onboarding activation">i</button><div class="metric-name">7-day onboarding activation</div><div class="metric-value" id="activationRate">—</div><div class="metric-count" id="activationCounts"></div></article><article class="card metric-card"><button class="metric-info" type="button" data-metric="retention" aria-label="Definition of 90-day customer retention">i</button><div class="metric-name">90-day customer retention</div><div class="metric-value" id="retentionRate">—</div><div class="metric-count" id="retentionCounts"></div></article><article class="card metric-card"><div class="metric-name">Payment lapses</div><div class="metric-value" id="paymentLapses">—</div><div class="metric-count">Reported separately from canceled customers.</div></article></div>
+        <div class="grid split"><article class="card rate-card"><div><h2 class="card-title">Customer revenue retention</h2><p class="card-sub">Opening customer cohort for selected reporting month.</p></div><div id="revenueRetentionRates"></div></article><article class="card rate-card"><div><h2 class="card-title">Cohort definitions</h2><p class="card-sub">Maturity and grain stay specific to each measure.</p></div><table class="mini-table"><thead><tr><th>Measure</th><th>Governed cohort</th></tr></thead><tbody><tr><td>Activation</td><td>First onboarding start · 7 days</td></tr><tr><td>90-day retention</td><td>Earliest paid start · full 90 days</td></tr><tr><td>GRR / NRR</td><td>Opening active customer cohort</td></tr><tr><td>Logo churn</td><td>Canceled opening customers; past due excluded</td></tr></tbody></table><div class="window-note">Small platform or channel cohorts should remain paired with eligible customer counts. Descriptive differences do not establish causal impact.</div></article></div>
+        <div class="grid filter-layout" style="margin-top:15px"><article class="card filter-card"><h2 class="card-title">Activation by platform</h2><p class="card-sub">Selected cohort coverage and activation counts.</p><div id="activationPlatformBars" class="bar-list"></div></article><article class="card filter-card"><h2 class="card-title">90-day retention by channel</h2><p class="card-sub">Customer-weighted mature paid-start cohorts.</p><div id="retentionChannelBars" class="bar-list"></div></article></div>
+      </section>
+
+      <footer class="footer"><span>Source: governed SkillSpring dbt marts and documented validation results · snapshot cutoff: 30 Jun 2026.</span><span>Deterministic generated data · EUR run-rate values are not recognized revenue.</span></footer>
+    </main>
+  </div>
+  <dialog id="metricDialog" aria-labelledby="metricDialogTitle">
+    <div class="dialog-head"><div><h2 id="metricDialogTitle">Metric definition</h2><p id="metricDialogSubtitle"></p></div><button class="dialog-close" id="dialogClose" type="button" aria-label="Close metric guide">×</button></div>
+    <div class="dialog-body"><div id="metricDialogBody"></div><span class="dialog-tag" id="metricDialogTag"></span></div>
+  </dialog>
+  <script src="dashboard_data.js"></script>
+  <script>
+    (() => {
+      const data = window.SKILLSPRING_DATA;
+      if (!data) return;
+      const $ = id => document.getElementById(id);
+      const fmtMoney = value => new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(value)||0);
+      const fmtExact = value => new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(value)||0);
+      const fmtCount = value => new Intl.NumberFormat('en-IE').format(Number(value)||0);
+      const fmtPct = (n,d) => d ? `${(100*n/d).toFixed(2)}%` : '—';
+      const monthLabel = value => new Date(`${value}T00:00:00`).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+      const addOptions = (id, values, allLabel) => { const el=$(id); el.innerHTML=''; const all=document.createElement('option'); all.value='all'; all.textContent=allLabel; el.append(all); [...new Set(values)].sort().forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=/^\d{4}-\d{2}-\d{2}$/.test(v)?monthLabel(v):v;el.append(o);}); };
+      const selected = id => $(id).value;
+      const filterRows = (rows, monthKey, monthId, groupKey, groupId) => rows.filter(r=>(!monthId||selected(monthId)==='all'||r[monthKey]===selected(monthId))&&(!groupId||selected(groupId)==='all'||r[groupKey]===selected(groupId)));
+      const sum = (rows,key) => rows.reduce((a,r)=>a+(Number(r[key])||0),0);
+      const renderBars = (id, rows, labelKey, numeratorKey, denominatorKey) => {
+        const node=$(id); if(!rows.length){node.innerHTML='<div class="filter-empty">No rows for this selection.</div>';return;}
+        const grouped=new Map(); rows.forEach(r=>{const k=r[labelKey];const v=grouped.get(k)||{n:0,d:0};v.n+=Number(r[numeratorKey])||0;v.d+=Number(r[denominatorKey])||0;grouped.set(k,v);});
+        const result=[...grouped].map(([label,v])=>({label,rate:v.d?v.n/v.d:0,n:v.n,d:v.d})).sort((a,b)=>a.label.localeCompare(b.label));
+        node.innerHTML=result.map(x=>`<div class="data-bar-row"><span class="data-bar-label" title="${x.label}">${x.label}</span><span class="data-bar-track"><span class="data-bar-fill" style="width:${Math.max(0,Math.min(100,x.rate*100))}%"></span></span><span class="data-bar-value">${fmtPct(x.n,x.d)}</span></div><div class="result-note">${x.label}: ${fmtCount(x.n)} / ${fmtCount(x.d)} eligible</div>`).join('');
+      };
+      const weighted = (rows,n,d) => ({n:sum(rows,n),d:sum(rows,d)});
+      const rateRow = (label,n,d,color='var(--teal)') => `<div class="rate-row"><div class="rate-label">${label} · ${fmtCount(d)} eligible</div><div class="rate-track"><div class="rate-fill" style="width:${Math.min(100,d?100*n/d:0)}%;background:${color}"></div></div><div class="rate-value">${fmtPct(n,d)}</div></div>`;
+
+      addOptions('mrrMonthFilter',data.mrr.map(r=>r.snapshot_month),'Latest month');
+      addOptions('trialMonthFilter',data.trial.map(r=>r.trial_start_month),'All months'); addOptions('trialChannelFilter',data.trial.map(r=>r.acquisition_channel),'All channels');
+      addOptions('paymentMonthFilter',data.payment.map(r=>r.invoice_issue_month),'All months'); addOptions('paymentChannelFilter',data.payment.map(r=>r.acquisition_channel),'All channels');
+      addOptions('activationMonthFilter',data.activation.map(r=>r.onboarding_start_month),'All months'); addOptions('platformFilter',data.activation.map(r=>r.platform),'All platforms');
+      addOptions('retentionMonthFilter',data.retention.map(r=>r.paid_start_month),'All months'); addOptions('retentionChannelFilter',data.retention.map(r=>r.acquisition_channel),'All channels');
+      addOptions('revenueMonthFilter',data.revenueRetention.map(r=>r.reporting_month),'Latest month');
+      ['mrrMonthFilter','revenueMonthFilter'].forEach(id=>{const el=$(id);el.value=el.options[el.options.length-1].value;});
+
+      const movementMeta={new:['New MRR','New subscriptions reached paid status during the month.'],expansion:['Expansion MRR','Existing paid subscriptions moved to higher-priced plans.'],payment:['Payment-status change','Active to past-due movement is separated from churn.'],contraction:['Contraction MRR','Existing subscriptions moved to lower-priced plans.'],churn:['Churned MRR','Canceled active subscriptions removed recurring value.']};
+      function drawMrr(){
+        $('insightTitle').textContent='Select a bridge component';
+        $('insightBody').textContent='Choose a component in the bridge to see how it contributed to this month’s close.';
+        $('insightLabel').textContent='Selected component';
+        $('insightValue').textContent='—';
+        const rows=data.mrr.slice().sort((a,b)=>a.snapshot_month.localeCompare(b.snapshot_month)); const chosen=selected('mrrMonthFilter'); const current=chosen==='all'?rows[rows.length-1]:rows.find(r=>r.snapshot_month===chosen); if(!current)return;
+        $('overviewMrr').textContent=fmtMoney(current.ending_mrr_eur); $('overviewArr').textContent=fmtMoney(current.arr_eur); $('overviewSubs').textContent=fmtCount(current.active_subscription_count); $('overviewMrrFoot').innerHTML=`<span class="kpi-accent"></span>${monthLabel(current.snapshot_month)} · month-end active subscriptions`;
+        const tr=data.trial, t=weighted(tr,'converted_trial_count','eligible_trial_count'); $('overviewConversion').textContent=fmtPct(t.n,t.d); $('overviewConversionFoot').textContent=`All mature cohorts · ${fmtCount(t.n)} / ${fmtCount(t.d)} subscriptions`;
+        const w=750,h=220,pad={l:55,r:20,t:12,b:34}, max=Math.max(...rows.map(r=>Number(r.ending_mrr_eur)||0))*1.12, x=i=>pad.l+i*(w-pad.l-pad.r)/(rows.length-1), y=v=>h-pad.b-v/max*(h-pad.t-pad.b);
+        const points=rows.map((r,i)=>`${x(i)},${y(r.ending_mrr_eur)}`).join(' '), idx=rows.findIndex(r=>r.snapshot_month===current.snapshot_month);
+        const grid=[0,.5,1].map(q=>{const yy=y(max*q);return `<line class="chart-gridline" x1="${pad.l}" x2="${w-pad.r}" y1="${yy}" y2="${yy}"/><text class="chart-month-label" x="${pad.l-8}" y="${yy+3}" text-anchor="end">€${Math.round(max*q/1000)}k</text>`}).join('');
+        const dots=rows.map((r,i)=>`<circle class="chart-point ${i===idx?'selected':''}" cx="${x(i)}" cy="${y(r.ending_mrr_eur)}" r="${i===idx?5:3.5}" tabindex="0" role="button" aria-label="${monthLabel(r.snapshot_month)} ending MRR ${fmtExact(r.ending_mrr_eur)}" data-month="${r.snapshot_month}"><title>${monthLabel(r.snapshot_month)} · ${fmtExact(r.ending_mrr_eur)}</title></circle>`).join('');
+        $('mrrTrend').innerHTML=`<svg class="chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Ending MRR trend from ${monthLabel(rows[0].snapshot_month)} to ${monthLabel(rows[rows.length-1].snapshot_month)}"><defs><linearGradient id="mrrFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#78a7e8" stop-opacity=".32"/><stop offset="100%" stop-color="#78a7e8" stop-opacity="0"/></linearGradient></defs>${grid}<polygon class="chart-area" points="${pad.l},${h-pad.b} ${points} ${w-pad.r},${h-pad.b}"/><polyline class="chart-line" points="${points}"/>${dots}${rows.map((r,i)=>i%3===0||i===rows.length-1?`<text class="chart-month-label" x="${x(i)}" y="${h-10}" text-anchor="middle">${monthLabel(r.snapshot_month).replace(' ','\u00a0')}</text>`:'').join('')}</svg>`;
+        $('mrrTrend').querySelectorAll('[data-month]').forEach(dot=>{const pick=()=>{$('mrrMonthFilter').value=dot.dataset.month;drawMrr();};dot.addEventListener('click',pick);dot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});});
+        const components=[['new','New MRR',Number(current.new_mrr_eur)||0],['expansion','Expansion',Number(current.expansion_mrr_eur)||0],['payment','Payment-status change',Number(current.payment_status_mrr_change_eur)||0],['contraction','Contraction',Number(current.contraction_mrr_eur)||0],['churn','Churn',Number(current.churned_mrr_eur)||0]], scale=Math.max(...components.map(c=>Math.abs(c[2])),1);
+        $('mrrBridge').innerHTML=components.map((c,i)=>`<button class="bridge-row" type="button" data-component="${c[0]}" aria-pressed="${i===0}"><span class="bridge-label">${c[1]}</span><span class="bridge-track"><span class="bridge-bar ${c[2]>=0?'positive':'negative'}" style="width:${Math.max(2,Math.abs(c[2])/scale*100)}%"></span></span><span class="bridge-value">${c[2]>=0?'+':'−'}${fmtMoney(Math.abs(c[2]))}</span></button>`).join('')+`<div class="bridge-foot"><span>Opening MRR <b>${fmtMoney(current.beginning_mrr_eur)}</b> → ending MRR <b>${fmtMoney(current.ending_mrr_eur)}</b></span><span class="balance">Net ${fmtMoney(current.ending_mrr_eur-current.beginning_mrr_eur)}</span></div>`;
+        const residual=Number(current.mrr_bridge_difference_eur)||0;$('bridgeResidual').textContent=`${fmtExact(residual)} · ${monthLabel(current.snapshot_month)}`;
+        $('mrrBridge').querySelectorAll('[data-component]').forEach(button=>button.addEventListener('click',()=>{const meta=movementMeta[button.dataset.component], component=components.find(c=>c[0]===button.dataset.component);$('mrrBridge').querySelectorAll('[data-component]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));$('insightTitle').textContent=meta[0];$('insightBody').textContent=`${meta[1]} ${monthLabel(current.snapshot_month)} movement: ${component[2]>=0?'+':'−'}${fmtExact(Math.abs(component[2]))}.`; $('insightLabel').textContent=meta[0];$('insightValue').textContent=`${component[2]>=0?'+':'−'}${fmtExact(Math.abs(component[2]))}`;}));
+        $('mrrBridge').querySelector('[data-component]')?.click();
+      }
+      function drawPayments(){
+        const trials=filterRows(data.trial,'trial_start_month','trialMonthFilter','acquisition_channel','trialChannelFilter'), payments=filterRows(data.payment,'invoice_issue_month','paymentMonthFilter','acquisition_channel','paymentChannelFilter');
+        const t=weighted(trials,'converted_trial_count','eligible_trial_count'), c=weighted(payments,'paid_mature_invoice_count','eligible_mature_invoice_count'), f=weighted(payments,'first_attempt_paid_invoice_count','attempted_invoice_count');
+        $('trialRate').textContent=fmtPct(t.n,t.d); $('trialCounts').textContent=`${fmtCount(t.n)} converted / ${fmtCount(t.d)} eligible trial subscriptions`;
+        $('collectionRate').textContent=fmtPct(c.n,c.d); $('collectionCounts').textContent=`${fmtCount(c.n)} paid / ${fmtCount(c.d)} eligible mature invoices`;
+        $('firstAttemptRate').textContent=fmtPct(f.n,f.d); $('firstAttemptCounts').textContent=`${fmtCount(f.n)} first-attempt paid / ${fmtCount(f.d)} attempted invoices`;
+        const rec=weighted(payments,'recovered_mature_invoice_count','failed_mature_invoice_count'), ref=weighted(payments,'refunded_paid_invoice_count','collected_invoice_count'), refAmt=weighted(payments,'refunded_eur','gross_collected_eur');
+        $('paymentRates').innerHTML=rateRow('Collection',c.n,c.d)+rateRow('First attempt',f.n,f.d,'var(--blue)')+rateRow('Recovery',rec.n,rec.d,'var(--green)')+rateRow('Invoice refund',ref.n,ref.d,'var(--amber)')+rateRow('Refund amount',refAmt.n,refAmt.d,'var(--amber)');
+        renderBars('trialChannelBars',trials,'acquisition_channel','converted_trial_count','eligible_trial_count');renderBars('paymentChannelBars',payments,'acquisition_channel','paid_mature_invoice_count','eligible_mature_invoice_count');
+      }
+      function drawRetention(){
+        const a=filterRows(data.activation,'onboarding_start_month','activationMonthFilter','platform','platformFilter'), r=filterRows(data.retention,'paid_start_month','retentionMonthFilter','acquisition_channel','retentionChannelFilter'), rr=data.revenueRetention.filter(x=>selected('revenueMonthFilter')==='all'||x.reporting_month===selected('revenueMonthFilter'));
+        const av=weighted(a,'activated_customer_count','eligible_onboarding_customer_count'), rv=weighted(r,'retained_customer_count','eligible_paid_start_customer_count');
+        $('activationRate').textContent=fmtPct(av.n,av.d);$('activationCounts').textContent=`${fmtCount(av.n)} activated / ${fmtCount(av.d)} eligible customers`;$('retentionRate').textContent=fmtPct(rv.n,rv.d);$('retentionCounts').textContent=`${fmtCount(rv.n)} retained / ${fmtCount(rv.d)} mature paid-start customers`;
+        $('paymentLapses').textContent=fmtCount(sum(rr,'payment_lapse_customer_count'));
+        const revenue=rr.length?rr[0]:null; $('revenueRetentionRates').innerHTML=revenue?rateRow('Gross revenue retention',Number(revenue.gross_retained_mrr_ex_expansion_eur)||0,Number(revenue.observed_opening_mrr_eur)||0,'var(--teal)')+rateRow('Net revenue retention',Number(revenue.net_retained_mrr_eur)||0,Number(revenue.observed_opening_mrr_eur)||0,'var(--blue)')+rateRow('Logo churn · excluding past due',Number(revenue.canceled_logo_loss_candidate_count)||0,Number(revenue.observed_opening_customer_count)||0,'var(--red)'):`<div class="filter-empty">No revenue retention row for this month.</div>`;
+        renderBars('activationPlatformBars',a,'platform','activated_customer_count','eligible_onboarding_customer_count');renderBars('retentionChannelBars',r,'acquisition_channel','retained_customer_count','eligible_paid_start_customer_count');
+      }
+      document.querySelectorAll('select').forEach(el=>el.addEventListener('change',()=>{if(el.id==='mrrMonthFilter')drawMrr();if(el.id==='trialMonthFilter'||el.id==='trialChannelFilter'||el.id==='paymentMonthFilter'||el.id==='paymentChannelFilter')drawPayments();if(el.id==='activationMonthFilter'||el.id==='platformFilter'||el.id==='retentionMonthFilter'||el.id==='retentionChannelFilter'||el.id==='revenueMonthFilter')drawRetention();}));
+      const tabs=Array.from(document.querySelectorAll('[role="tab"]')),pages=Array.from(document.querySelectorAll('[role="tabpanel"]'));
+      function activate(tab){tabs.forEach(item=>{const on=item===tab;item.setAttribute('aria-selected',String(on));item.tabIndex=on?0:-1;});pages.forEach(page=>{const on=page.id===tab.getAttribute('aria-controls');page.hidden=!on;page.classList.toggle('active',on);});}
+      tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:tabs.length-1))%tabs.length;activate(tabs[next]);tabs[next].focus();});});
+      const definitions={'ending-mrr':{title:'Ending MRR',subtitle:'Month-end · subscription grain · EUR',body:'Sum monthlyized recurring value for subscriptions active at month end. Annual plans are divided by 12. Trials, past-due, canceled, ended, tax, one-time charges, and refunds are excluded.',tag:'Operational run rate, not recognized revenue'},arr:{title:'Annualized run rate (ARR)',subtitle:'Same snapshot and population as ending MRR',body:'Ending MRR multiplied by 12. This is a run-rate measure and does not represent recognized or contracted revenue.',tag:'Formula: ending MRR × 12'},'active-subscriptions':{title:'Active subscriptions',subtitle:'Snapshot date · subscription instances',body:'Count subscription rows whose current status is active at the reporting cutoff. One customer may have multiple subscriptions.',tag:'Subscription grain'},'trial-conversion':{title:'Trial-to-paid conversion',subtitle:'Trial-start subscription cohort · 14-day window',body:'Eligible trial-started subscription instances with a first paid start within 14 elapsed days divided by eligible trial-started subscription instances. Mature cohorts must have the complete 14-day window.',tag:'Weighted count ratio'},collection:{title:'Invoice collection rate',subtitle:'Invoice-issue cohort · 5-day maturity',body:'Paid invoices divided by eligible mature invoices. Void invoices and invoices without the full observation window are excluded.',tag:'Denominator: eligible mature invoices'},'first-attempt':{title:'First-attempt payment success',subtitle:'Invoice grain · attempted invoices',body:'Invoices paid on their first collection attempt divided by invoices with at least one collection attempt. Attempts are summarized to invoice grain.',tag:'Denominator: invoices with ≥1 attempt'},activation:{title:'7-day onboarding activation',subtitle:'Customer grain · first onboarding start',body:'Customers completing onboarding within seven elapsed days divided by customers whose first start has a full seven-day observation window.',tag:'Denominator: mature eligible customers'},retention:{title:'90-day customer retention',subtitle:'Earliest paid-start cohort · mature customers',body:'Customers with a lesson-started or lesson-completed event during days 61–90 after their earliest paid start divided by customers with a full 90-day observation window.',tag:'Denominator: mature eligible paid-start customers'}};
+      const dialog=$('metricDialog');document.querySelectorAll('[data-metric]').forEach(button=>button.addEventListener('click',()=>{const item=definitions[button.dataset.metric];if(!item)return;$('metricDialogTitle').textContent=item.title;$('metricDialogSubtitle').textContent=item.subtitle;$('metricDialogBody').textContent=item.body;$('metricDialogTag').textContent=item.tag;dialog.showModal();}));
+      $('dialogClose').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+      $('guideButton').addEventListener('click',()=>{$('metricDialogTitle').textContent='Metric guide';$('metricDialogSubtitle').textContent='Governed definitions, actual aggregate rows';$('metricDialogBody').textContent='Use the month, channel, and platform selectors to filter each metric at its own grain. Every displayed rate is recomputed from summed numerator and denominator counts; cohort percentages are never averaged. The MRR trend points update the month and bridge together.';$('metricDialogTag').textContent='Aggregate generated snapshot · through 30 June 2026';dialog.showModal();});
+      $('resetFilters').addEventListener('click',()=>{
+        document.querySelectorAll('select').forEach(el=>{el.selectedIndex=0;});
+        ['mrrMonthFilter','revenueMonthFilter'].forEach(id=>{$(id).selectedIndex=$(id).options.length-1;});
+        drawMrr();drawPayments();drawRetention();
+      });
+      drawMrr();drawPayments();drawRetention();
+    })();
+  </script>
+</body>
+</html>
