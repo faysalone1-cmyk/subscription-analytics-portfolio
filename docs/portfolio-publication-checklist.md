@@ -4,7 +4,7 @@ The case-study narrative is drafted in `portfolio-case-study.md`. Dashboard work
 
 - [ ] Finish dashboard acceptance, including Activation & Retention layout, chronological ordering, denominator display, and source reconciliation.
 - [ ] Confirm the intended report page structure and align the dashboard specification with the finished report.
-- [ ] Add the verified dashboard viewer URL and final screenshots to the case study.
+- [ ] Add the Looker Studio viewer URL after final report acceptance. The case study already links the portable HTML dashboard and includes a static SVG overview preview.
 - [ ] Confirm the June MRR movement figures against the saved final report or a reproducible query. Current narrative figures come from the 2026-12-16 dashboard evidence in the progress log.
 - [ ] Review the first-person contribution statement with Faisal for accuracy.
 - [ ] Check the final repository viewer URL and convert local relative evidence links as needed for the portfolio website.

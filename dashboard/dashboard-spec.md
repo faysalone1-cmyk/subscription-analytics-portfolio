@@ -17,8 +17,9 @@ retention reporting-month selector. Each rate is recomputed from summed
 numerator and denominator fields, with eligible counts displayed. These are
 local selector scopes and do not imply a cross-mart global filter.
 
-The HTML page still needs a visual review in a browser and Faisal's choice of
-the proposed color theme before its styling is finalized. The Looker Studio
+Faisal reviewed the HTML dashboard appearance and approved the warm editorial
+theme. The portable copy is available at `dashboard/html/skillspring-dashboard.html`.
+Its data is a static aggregate snapshot. The Looker Studio
 Activation & Retention page is built; its activation and retention tables no
 longer include Record Count and now sort by cohort month in ascending order.
 The table cleanup was confirmed in viewer mode on 2026-12-22. Its broader
