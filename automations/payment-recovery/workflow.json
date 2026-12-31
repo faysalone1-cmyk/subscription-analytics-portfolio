@@ -1,0 +1,373 @@
+{
+  "name": "SkillSpring Payment Recovery Briefing.",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f0bd38e-6afe-4640-a534-2667fc7634be",
+              "name": "reporting_cutoff",
+              "value": "2026-07-01",
+              "type": "string"
+            },
+            {
+              "id": "259de753-d7bd-4a6e-a46c-4e02316e8db5",
+              "name": "maturity_days",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "40af8f4e-662e-4b20-94b4-8627ac550f01",
+              "name": "comparison_days",
+              "value": "7",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3564bb74-adcb-4d83-a7c4-60ef47a5d607",
+      "name": "Reporting Settings"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(item => item.json);\n\nif (\n  rows.length !== 2 ||\n  rows.filter(row => row.period === \"current\").length !== 1 ||\n  rows.filter(row => row.period === \"previous\").length !== 1\n) {\n  throw new Error(\"Expected one current and one previous period.\");\n}\n\nconst validated = rows.map(row => {\n  const counts = {};\n\n  for (const field of [\n    \"eligible_invoices\",\n    \"failed_invoices\",\n    \"recovered_invoices\",\n    \"unrecovered_invoices\",\n  ]) {\n    const value = Number(row[field]);\n\n    if (\n      row[field] === null ||\n      row[field] === undefined ||\n      row[field] === \"\" ||\n      !Number.isSafeInteger(value) ||\n      value < 0\n    ) {\n      throw new Error(`Invalid ${field} in ${row.period}.`);\n    }\n\n    counts[field] = value;\n  }\n\n  if (\n    counts.failed_invoices > counts.eligible_invoices ||\n    counts.recovered_invoices > counts.failed_invoices ||\n    counts.recovered_invoices + counts.unrecovered_invoices\n      !== counts.failed_invoices\n  ) {\n    throw new Error(`Counts do not reconcile in ${row.period}.`);\n  }\n\n  return { json: { ...row, ...counts, validation_passed: true } };\n});\n\nreturn validated;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        688,
+        0
+      ],
+      "id": "ddba27ec-c509-4a4d-a275-f8e353faa2be",
+      "name": "Validate Recovery Results",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const settings = $(\"Reporting Settings\").first().json;\nconst cutoff = settings.reporting_cutoff;\nconst maturityDays = Number(settings.maturity_days);\nconst comparisonDays = Number(settings.comparison_days);\n\nconst observedThrough = new Date(`${cutoff}T00:00:00Z`);\nobservedThrough.setUTCDate(observedThrough.getUTCDate() - 1);\nconst observedThroughDate = observedThrough.toISOString().slice(0, 10);\nconst rows = $input.all().map(item => item.json);\nconst current = rows.find(row => row.period === \"current\");\nconst previous = rows.find(row => row.period === \"previous\");\n\nif (\n  !current || !previous ||\n  current.validation_passed !== true ||\n  previous.validation_passed !== true\n) {\n  throw new Error(\"Both validated reporting periods are required.\");\n}\n\nfunction recoveryRate(row) {\n  return row.failed_invoices === 0\n    ? null\n    : row.recovered_invoices / row.failed_invoices;\n}\n\nfunction percentage(rate) {\n  return rate === null ? \"N/A — no failed invoices\" : `${(rate * 100).toFixed(2)}%`;\n}\n\nconst currentRate = recoveryRate(current);\nconst previousRate = recoveryRate(previous);\n\nconst change = currentRate === null || previousRate === null\n  ? null\n  : (currentRate - previousRate) * 100;\n\nconst changeText = change === null\n  ? \"Recovery rate comparison unavailable because a period has no failed invoices.\"\n  : `Recovery rate changed by ${change >= 0 ? \"+\" : \"\"}${change.toFixed(2)} percentage points.`;\n\nconst briefing = [\n  \"SkillSpring Payment Recovery Briefing\",\n  \"\",\n  `Current invoice cohort: ${current.period_start} to ${current.period_end}`,\n  `Eligible invoices: ${current.eligible_invoices}`,\n  `Invoices with failed attempts: ${current.failed_invoices}`,\n  `Recovered invoices: ${current.recovered_invoices}`,\n  `Unrecovered invoices: ${current.unrecovered_invoices}`,\n  `Recovery rate: ${percentage(currentRate)}`,\n  \"\",\n  `Previous invoice cohort: ${previous.period_start} to ${previous.period_end}`,\n  `Recovered: ${previous.recovered_invoices} of ${previous.failed_invoices}`,\n  `Recovery rate: ${percentage(previousRate)}`,\n  \"\",\n  changeText,\n  \"\",\n `Synthetic data. Outcomes observed through ${observedThroughDate}.`,\n`Invoice issue-date cohorts span ${comparisonDays} days with a minimum ${maturityDays}-day maturity window.`,\n  \"Older invoices have had longer to recover. This comparison is descriptive.\",\n].join(\"\\n\");\n\nreturn [{\n  json: {\n    generated_at: new Date().toISOString(),\n    reporting_cutoff: cutoff,\n    maturity_days: maturityDays,\n    comparison_days: comparisonDays,\n    report_filename: `skillspring-payment-recovery-${cutoff}.txt`,\n    current,\n    previous,\n    current_recovery_rate: currentRate,\n    previous_recovery_rate: previousRate,\n    change_percentage_points: change,\n    briefing,\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        0
+      ],
+      "id": "7c12053c-cb16-48fb-8baa-b35503ca4b8e",
+      "name": "Build Recovery Briefing"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e90f8946-0c4f-4c16-a7ee-77066c1c7721",
+      "name": "Run Payment Recovery Report"
+    },
+    {
+      "parameters": {
+        "projectId": {
+          "__rl": true,
+          "value": "YOUR_GCP_PROJECT_ID",
+          "mode": "id"
+        },
+        "sqlQuery": "DECLARE cutoff DATE DEFAULT\n  DATE('{{ $json.reporting_cutoff }}');\n\nDECLARE maturity_days INT64 DEFAULT\n  CAST('{{ $json.maturity_days }}' AS INT64);\n\nDECLARE comparison_days INT64 DEFAULT\n  CAST('{{ $json.comparison_days }}' AS INT64);\n\nDECLARE latest_eligible_date DATE DEFAULT\n  DATE_SUB(\n    DATE_SUB(cutoff, INTERVAL 1 DAY),\n    INTERVAL maturity_days DAY\n  );\n\n-- The source contains outcomes through June 2026.\nASSERT cutoff = DATE '2026-07-01'\n  AS 'This source supports the July 1 snapshot cutoff.';\n\nASSERT maturity_days >= 5 AND comparison_days > 0\n  AS 'Use at least 5 maturity days and a positive comparison window.';\n\nWITH periods AS (\n  SELECT\n    'current' AS period,\n    DATE_SUB(\n      latest_eligible_date,\n      INTERVAL (comparison_days - 1) DAY\n    ) AS period_start,\n    latest_eligible_date AS period_end\n\n  UNION ALL\n\n  SELECT\n    'previous',\n    DATE_SUB(\n      latest_eligible_date,\n      INTERVAL (2 * comparison_days - 1) DAY\n    ),\n    DATE_SUB(\n      latest_eligible_date,\n      INTERVAL comparison_days DAY\n    )\n),\n\ncounts AS (\n  SELECT\n    p.period,\n    p.period_start,\n    p.period_end,\n    COUNT(i.invoice_id) AS eligible_invoices,\n    COUNTIF(i.failed_attempt_count > 0) AS failed_invoices,\n    COUNTIF(i.is_recovered_payment) AS recovered_invoices\n  FROM periods AS p\n  LEFT JOIN\n    `YOUR_GCP_PROJECT_ID.skillspring_analytics.int_invoice_payment_outcomes` AS i\n    ON DATE(i.issued_at) BETWEEN p.period_start AND p.period_end\n    AND i.invoice_status != 'void'\n  GROUP BY p.period, p.period_start, p.period_end\n)\n\nSELECT\n  *,\n  failed_invoices - recovered_invoices AS unrecovered_invoices,\n  SAFE_DIVIDE(\n    recovered_invoices,\n    failed_invoices\n  ) AS payment_recovery_rate\nFROM counts\nORDER BY period_start DESC;",
+        "options": {
+          "location": "EU",
+          "maximumBytesBilled": "2000000000"
+        }
+      },
+      "type": "n8n-nodes-base.googleBigQuery",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        0
+      ],
+      "id": "90412501-f84f-45b4-b73c-95429aa021e6",
+      "name": "Query Payment Recovery Cohorts",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "briefing",
+        "options": {
+          "fileName": "={{ $json.report_filename }}"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "248da3a9-67af-41e7-ad52-d9cc6da8394a",
+      "name": "Create Text Report"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ '/files/' + $binary.data.fileName }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "e86897a5-3a15-423b-9f6e-c78d205de326",
+      "name": "Save Report to Mac",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const failure = $input.first().json;\nconst timestamp = new Date().toISOString();\nconst executionId = String($execution.id);\n\nconst message = String(\n  failure.error?.message ??\n  failure.error ??\n  failure.message ??\n  \"BigQuery query failed. Check the execution details.\"\n);\n\nconst log = {\n  status: \"failed\",\n  occurred_at: timestamp,\n  execution_id: executionId,\n  workflow: \"SkillSpring Payment Recovery Briefing\",\n  failed_step: \"Query Payment Recovery Cohorts\",\n  message,\n};\n\nreturn [{\n  json: {\n    failure_message: message,\n    log_filename: `skillspring-failure-${executionId}.json`,\n    log_text: JSON.stringify(log, null, 2),\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        144
+      ],
+      "id": "72208f55-79a8-4a22-b4d9-fdc758a767ae",
+      "name": "Build Query Failure Log"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "log_text",
+        "options": {
+          "fileName": "={{ $json.log_filename }}"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        896,
+        144
+      ],
+      "id": "eacba96a-7b7b-4459-9ae0-531e59b8adf5",
+      "name": "Create Failure Log File"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ '/files/' + $binary.data.fileName }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        144
+      ],
+      "id": "e9a73576-5925-42c9-8b74-d64aad672773",
+      "name": "Save Failure Log to Mac"
+    },
+    {
+      "parameters": {
+        "jsCode": "const failure = $input.first().json;\nconst executionId = String($execution.id);\n\nconst message = String(\n  failure.error?.message ??\n  failure.error ??\n  failure.message ??\n  \"Recovery validation failed. Check the execution details.\"\n);\n\nconst log = {\n  status: \"failed\",\n  occurred_at: new Date().toISOString(),\n  execution_id: executionId,\n  workflow: \"SkillSpring Payment Recovery Briefing\",\n  failed_step: \"Validate Recovery Results\",\n  message,\n};\n\nreturn [{\n  json: {\n    failure_message: message,\n    log_filename: `skillspring-failure-${executionId}.json`,\n    log_text: JSON.stringify(log, null, 2),\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        336
+      ],
+      "id": "3a191c5d-19a1-4e7e-aeb7-ba25f26e3e41",
+      "name": "Build Validation Failure Log"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Payment recovery workflow failed. A failure log was saved to SkillSpring Reports. Review this execution for details."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        144
+      ],
+      "id": "228439fe-666d-4f5f-8cfa-2767a1d84759",
+      "name": "Mark Run Failed"
+    },
+    {
+      "parameters": {
+        "jsCode": "const failure = $input.first().json;\nconst executionId = String($execution.id);\n\nconst message = String(\n  failure.error?.message ??\n  failure.error ??\n  failure.message ??\n  \"Saving the report failed. Check the execution details.\"\n);\n\nconst log = {\n  status: \"failed\",\n  occurred_at: new Date().toISOString(),\n  execution_id: executionId,\n  workflow: \"SkillSpring Payment Recovery Briefing\",\n  failed_step: \"Save Report to Mac\",\n  message,\n};\n\nreturn [{\n  json: {\n    failure_message: message,\n    log_filename: `skillspring-failure-${executionId}.json`,\n    log_text: JSON.stringify(log, null, 2),\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        96
+      ],
+      "id": "fdf6a7bc-ca04-4f3b-ae62-8b6d92951201",
+      "name": "Build Report Save Failure Log"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Reporting Settings": {
+      "main": [
+        [
+          {
+            "node": "Query Payment Recovery Cohorts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Recovery Results": {
+      "main": [
+        [
+          {
+            "node": "Build Recovery Briefing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Validation Failure Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Recovery Briefing": {
+      "main": [
+        [
+          {
+            "node": "Create Text Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Payment Recovery Report": {
+      "main": [
+        [
+          {
+            "node": "Reporting Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query Payment Recovery Cohorts": {
+      "main": [
+        [
+          {
+            "node": "Validate Recovery Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Query Failure Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Text Report": {
+      "main": [
+        [
+          {
+            "node": "Save Report to Mac",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Query Failure Log": {
+      "main": [
+        [
+          {
+            "node": "Create Failure Log File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Failure Log File": {
+      "main": [
+        [
+          {
+            "node": "Save Failure Log to Mac",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Failure Log to Mac": {
+      "main": [
+        [
+          {
+            "node": "Mark Run Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Validation Failure Log": {
+      "main": [
+        [
+          {
+            "node": "Create Failure Log File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Report to Mac": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Build Report Save Failure Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Report Save Failure Log": {
+      "main": [
+        [
+          {
+            "node": "Create Failure Log File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

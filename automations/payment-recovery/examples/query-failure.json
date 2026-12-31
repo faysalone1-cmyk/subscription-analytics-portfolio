@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "occurred_at": "2026-12-18T21:06:11.527Z",
+  "execution_id": "23",
+  "workflow": "SkillSpring Payment Recovery Briefing",
+  "failed_step": "Query Payment Recovery Cohorts",
+  "message": "Query error: This source supports the July 1 snapshot cutoff. at [17:1]"
+}

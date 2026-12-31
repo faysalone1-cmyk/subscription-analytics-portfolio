@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "occurred_at": "2026-12-18T21:25:20.413Z",
+  "execution_id": "27",
+  "workflow": "SkillSpring Payment Recovery Briefing",
+  "failed_step": "Validate Recovery Results",
+  "message": "TEST ONLY: controlled recovery validation failure. [line 1]"
+}
