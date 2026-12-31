@@ -1,0 +1,18 @@
+SkillSpring Payment Recovery Briefing
+
+Current invoice cohort: 2026-06-19 to 2026-06-25
+Eligible invoices: 2720
+Invoices with failed attempts: 273
+Recovered invoices: 179
+Unrecovered invoices: 94
+Recovery rate: 65.57%
+
+Previous invoice cohort: 2026-06-12 to 2026-06-18
+Recovered: 185 of 291
+Recovery rate: 63.57%
+
+Recovery rate changed by +1.99 percentage points.
+
+Synthetic data. Outcomes observed through 2026-06-30.
+Invoice issue-date cohorts span 7 days with a minimum 5-day maturity window.
+Older invoices have had longer to recover. This comparison is descriptive.

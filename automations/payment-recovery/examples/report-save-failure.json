@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "occurred_at": "2026-12-31T21:50:17.177Z",
+  "execution_id": "37",
+  "workflow": "SkillSpring Payment Recovery Briefing",
+  "failed_step": "Save Report to Mac",
+  "message": "The file or directory does not exist"
+}
