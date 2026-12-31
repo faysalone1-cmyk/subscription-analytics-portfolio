@@ -15,6 +15,8 @@ revenue, conversion, payments, activation and retention views with independent
 filters. The Looker Studio report remains a separate deliverable under review.
 
 
+![Executive dashboard preview](docs/assets/dashboard-overview.svg)
+
 ## Evidence at a glance
 
 | Evidence | Verified result |

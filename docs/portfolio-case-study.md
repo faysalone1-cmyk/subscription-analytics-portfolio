@@ -5,7 +5,7 @@
 **Author:** Faisal Mughal
 **Tools:** SQL, BigQuery, dbt Core, Python, pandas, NumPy, Git/GitHub, Looker Studio
 **Data:** 2,512,863 deterministic generated records across nine source tables, January 2025–June 2026
-**Status:** Core modeling and analysis are implemented. The dashboard is in final build and review; visual acceptance is still pending.
+**Status:** Core modeling and analysis are implemented. The interactive HTML dashboard is built and its appearance was reviewed by the author. Looker Studio acceptance remains open.
 
 ## The business problem
 
@@ -97,19 +97,18 @@ The generator deliberately changes treatment probabilities. These estimates ther
 
 SkillSpring provides a reproducible source-to-metric workflow, documented business definitions, reconciliation evidence, Python validation, and analyses that distinguish observations from decisions. The work demonstrates how I connect financial and product questions with data modeling and analytical judgment.
 
-The dashboard is being completed over the existing governed marts. A local HTML companion at [`dashboard/html/index.html`](../dashboard/html/index.html) now presents the three agreed sections and offers month, channel, and platform filters over an aggregate-only generated snapshot. Each filtered rate is recalculated from summed numerator and denominator counts, and the MRR trend selection updates its monthly bridge. It is a local snapshot rather than a live warehouse connection.
-
 The [portable interactive dashboard](../dashboard/html/skillspring-dashboard.html)
 presents the governed aggregate snapshot in three views. Month, channel and
 platform filters apply to their respective metrics. The MRR trend selects a
 month and the bridge explains its movement. The snapshot uses generated
 demonstration data and does not query BigQuery from the browser.
 
-The separate Looker Studio report has four pages. Its final layout and source
-reconciliation review remains open. The HTML dashboard is available directly
-from this repository and can be rebuilt using the instructions in
-[the dashboard guide](../dashboard/html/README.md).
+The HTML dashboard can be opened locally and rebuilt using [the dashboard guide](../dashboard/html/README.md). The separate four-page Looker Studio report still needs final layout and source reconciliation review. The portable HTML remains usable when warehouse tables expire.
 
+
+![Executive dashboard preview](assets/dashboard-overview.svg)
+
+*Static preview of the Executive Overview, generated from the same aggregate snapshot as the interactive dashboard.*
 
 ## Scope and limitations
 
