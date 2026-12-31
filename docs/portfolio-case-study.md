@@ -103,10 +103,7 @@ platform filters apply to their respective metrics. The MRR trend selects a
 month and the bridge explains its movement. The snapshot uses generated
 demonstration data and does not query BigQuery from the browser.
 
-The separate Looker Studio report has four pages. Its final layout and source
-reconciliation review remains open. The HTML dashboard is available directly
-from this repository and can be rebuilt using the instructions in
-[the dashboard guide](../dashboard/html/README.md).
+The HTML dashboard can be opened locally and rebuilt using [the dashboard guide](../dashboard/html/README.md). The separate four-page Looker Studio report still needs final layout and source reconciliation review. The portable HTML remains usable when warehouse tables expire.
 
 
 ![Executive dashboard preview](assets/dashboard-overview.svg)
