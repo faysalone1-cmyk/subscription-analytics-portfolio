@@ -1,0 +1,13 @@
+{
+  "status": "reviewed_for_draft_pull_request",
+  "publication_status": "draft_preparation_in_progress_merge_pending",
+  "offline_verification_suites_passed": 7,
+  "python_files_syntax_checked": 11,
+  "pre_manifest_json_files_parsed": 27,
+  "documentation_links_checked": 45,
+  "basic_included_file_scan": "No matched credential tokens/private keys or individual customer-id records; not a comprehensive security audit.",
+  "live_execution_note": "Warehouse results use recorded prior query jobs; no new warehouse build/query was performed for report assembly.",
+  "scope": "investigation folder, root README navigation, dedicated CI and generated-evidence attributes",
+  "integration_note": "Clean review worktree based on current origin/main; unrelated working-tree changes excluded.",
+  "selected_sql_review": "Acquisition, payment and customer-month churn logic reviewed; no metric changes. Association wording clarified."
+}

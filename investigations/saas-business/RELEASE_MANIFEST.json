@@ -1,0 +1,341 @@
+{
+  "scope": "investigations/saas-business",
+  "note": "Hashes cover this folder except this manifest. Root README, CI and generated-evidence attributes are reviewed in Git separately.",
+  "files": [
+    {
+      "path": "investigations/saas-business/.gitignore",
+      "bytes": 106,
+      "sha256": "0ef09b514f31e2f3910f1a9a0d8b6e9118c2e9a2a5d97249900378faa58accd7"
+    },
+    {
+      "path": "investigations/saas-business/01-acquisition-cohort-findings.md",
+      "bytes": 8018,
+      "sha256": "e3cb5f31ac36027617400f4167c0c67d8f5037e9fd533d759768577d0a8831df"
+    },
+    {
+      "path": "investigations/saas-business/02-referral-paid-social-findings.md",
+      "bytes": 7359,
+      "sha256": "6d2d9ca45d3a743a29c1bd64157359828f806595a53a802298b5fe8de3951af7"
+    },
+    {
+      "path": "investigations/saas-business/03-onboarding-engagement-findings.md",
+      "bytes": 7998,
+      "sha256": "8b26d96316f2a2d219287c960e33d51a9851059dc10f0fd622fccfa66071e158"
+    },
+    {
+      "path": "investigations/saas-business/04-paid-engagement-retention-findings.md",
+      "bytes": 10867,
+      "sha256": "250e3c72aea7a75703250d0a3d51eef1893213f18524962c7c3168d8bb626b79"
+    },
+    {
+      "path": "investigations/saas-business/05-payment-leakage-recovery-findings.md",
+      "bytes": 11786,
+      "sha256": "65540d80d83f0de4da5e3bcf7000f25cd4d649f9a5cf671c39037829b890e4e6"
+    },
+    {
+      "path": "investigations/saas-business/06-customer-churn-findings.md",
+      "bytes": 12371,
+      "sha256": "fff49210ef49cf522381d64c281deb4dc40e5ef7d4b1ba3405ddafb019737a41"
+    },
+    {
+      "path": "investigations/saas-business/07-customer-segment-findings.md",
+      "bytes": 12911,
+      "sha256": "6e20ba8fcf98330eaaadede7c4368a02fd01940fec7aaf788537971be554048c"
+    },
+    {
+      "path": "investigations/saas-business/AI_ASSISTED_WORKFLOW.md",
+      "bytes": 3473,
+      "sha256": "61f07ec07e9c857f82bf63a4b86bb5c70afc7241aeded27eaa4f36209a85a449"
+    },
+    {
+      "path": "investigations/saas-business/BUSINESS_REPORT.md",
+      "bytes": 17367,
+      "sha256": "81b275890cc353a6f0a467556111b7906f3728f8de847da58806f0793c605a26"
+    },
+    {
+      "path": "investigations/saas-business/INVESTIGATION_PLAN.md",
+      "bytes": 15627,
+      "sha256": "ddb7e3a4a357c9de06d06c9af1bc9f198e89333e2f662fe620c99c169ab17eca"
+    },
+    {
+      "path": "investigations/saas-business/PR_DESCRIPTION.md",
+      "bytes": 1974,
+      "sha256": "d48d3c79c2761695122674ed4931a135bf1823eb4477a78fe3d26112c09b334d"
+    },
+    {
+      "path": "investigations/saas-business/PUBLISHING.md",
+      "bytes": 4284,
+      "sha256": "bc19a04afae7e846f6d7fd84e74a23e555845f68a71ebb1d385d021911b5f7da"
+    },
+    {
+      "path": "investigations/saas-business/README.md",
+      "bytes": 4782,
+      "sha256": "9d00c76ffed37d9dc3bf27cc842dfd2c58d31d34e8894ceab1dac26416716632"
+    },
+    {
+      "path": "investigations/saas-business/REPRODUCING.md",
+      "bytes": 7125,
+      "sha256": "2efc48b9b64d0b9fb8fb45b3dc50fb9157e6a67a42c30dd556057bf81707a624"
+    },
+    {
+      "path": "investigations/saas-business/REVIEW_NOTES.md",
+      "bytes": 4277,
+      "sha256": "8664f27c6f582e5bc950dd8eccf77db76085b215c0b8706bb160c771b309f1e5"
+    },
+    {
+      "path": "investigations/saas-business/results/00_analytics_schema.json",
+      "bytes": 9205,
+      "sha256": "bca195c77d1bc728d405e73d89e31e98bf18b554949ffa8483e89e01492aed95"
+    },
+    {
+      "path": "investigations/saas-business/results/00_raw_schema.json",
+      "bytes": 2661,
+      "sha256": "78fb40329b9673b594a776ae5977bc903e6a96fd87adde2516beb084c9f6aef3"
+    },
+    {
+      "path": "investigations/saas-business/results/01_customer_value_90d.json",
+      "bytes": 58823,
+      "sha256": "921c841f31ac34efd0d2b8ddab1f17541140339f827da6211c6fc94ae5888186"
+    },
+    {
+      "path": "investigations/saas-business/results/01_customer_value_execution.json",
+      "bytes": 525,
+      "sha256": "97431c78d4b655de20d0645d901943859ff3a153b2984fdf0586fdc1c2e8f92d"
+    },
+    {
+      "path": "investigations/saas-business/results/01_customer_value_reconciliation.json",
+      "bytes": 380,
+      "sha256": "7a499bc7fb0019893c02f63923b3138dec43579c5f0a0d48018c09e221a27d45"
+    },
+    {
+      "path": "investigations/saas-business/results/02_funnel_reconciliation.json",
+      "bytes": 360,
+      "sha256": "849525f61a2c0d1e1503c1ed2e37e2de0ad08073fabfe79da4006f74f226b870"
+    },
+    {
+      "path": "investigations/saas-business/results/02_funnel_validation.json",
+      "bytes": 565,
+      "sha256": "d537c9e7351b0c6250224bf85d8f9bf645ed7b0324676b45dd09c8956f23a7c5"
+    },
+    {
+      "path": "investigations/saas-business/results/02_referral_paid_social_funnel.json",
+      "bytes": 135976,
+      "sha256": "de95319bef646c84c723ec8daecef1be13ced1f10aa443dd7d7eeab51dfd97de"
+    },
+    {
+      "path": "investigations/saas-business/results/03_engagement_reconciliation.json",
+      "bytes": 222,
+      "sha256": "525da8d605f833c8eb0be4ce37a90e26bba3510021af44c98534ab5c9f6082db"
+    },
+    {
+      "path": "investigations/saas-business/results/03_execution_evidence.json",
+      "bytes": 249,
+      "sha256": "be8c5863400df1e354ee06a17f695cd7ae441e8a4805c66636e474e7a69a6478"
+    },
+    {
+      "path": "investigations/saas-business/results/03_onboarding_engagement.json",
+      "bytes": 426345,
+      "sha256": "d1e84e4494304323464744330af687e8f181d8d0172ed2ca09762a0ee8c52301"
+    },
+    {
+      "path": "investigations/saas-business/results/04_execution_evidence.json",
+      "bytes": 214,
+      "sha256": "034fd074f5c36882590bf8f51fb227bbf2056c7fe6292996ee1ba996e87c9657"
+    },
+    {
+      "path": "investigations/saas-business/results/04_paid_engagement_retention.json",
+      "bytes": 3393870,
+      "sha256": "385aa278d07f7da08736530f72c04824ff7aec6713223e5883604f155a8961f3"
+    },
+    {
+      "path": "investigations/saas-business/results/04_paid_engagement_validation.json",
+      "bytes": 4696,
+      "sha256": "98e87455fef070d258f27dc60cda1da19f19ee930bf7734bd199c1dadc40741f"
+    },
+    {
+      "path": "investigations/saas-business/results/05_execution_evidence.json",
+      "bytes": 317,
+      "sha256": "9a0629fe3d82ca90da8c7729feab0319058bbed1886ac51a52ea6226746f2a11"
+    },
+    {
+      "path": "investigations/saas-business/results/05_payment_leakage_recovery.json",
+      "bytes": 23164,
+      "sha256": "93b6846ddfe427972c4d69869e8989b7b9e7db6659c89a78109981fe1e1ae953"
+    },
+    {
+      "path": "investigations/saas-business/results/05_payment_validation.json",
+      "bytes": 290,
+      "sha256": "876f275b2e04c136c889b3ba2226b6a0cceebbd22b64d9ce7a2bd2cf4a657753"
+    },
+    {
+      "path": "investigations/saas-business/results/05_unpaid_paid_start_followup.json",
+      "bytes": 819,
+      "sha256": "5c6c68ae9a10823c1384ab67997c2b71296264a4b32df5bc2070c23bab4eb8af"
+    },
+    {
+      "path": "investigations/saas-business/results/06_churn_reconciliation.json",
+      "bytes": 4634,
+      "sha256": "ee78a2bc63dc7b213ee5d6ed3c9f5ace2cd11e15ef5f5c599557efb04c6dbd0a"
+    },
+    {
+      "path": "investigations/saas-business/results/06_customer_churn.json",
+      "bytes": 293787,
+      "sha256": "1c74def56d1f8520a99f17cf103ab64f1689bc641e7dc2cdf8397e5a1f218766"
+    },
+    {
+      "path": "investigations/saas-business/results/06_execution_evidence.json",
+      "bytes": 367,
+      "sha256": "5e12b8c5ed1f2c48b1a61b753f5866e7a9d51c4afa2eba3815083cbb74851b66"
+    },
+    {
+      "path": "investigations/saas-business/results/06_governed_validation.json",
+      "bytes": 7161,
+      "sha256": "801559581001dcfca0bdd030d024ab90daae9dddb72daf08fe8b8a871650f710"
+    },
+    {
+      "path": "investigations/saas-business/results/07_customer_segments.json",
+      "bytes": 2073697,
+      "sha256": "58a4abc107d85e24e7e604679697d51c0a243bdade20b7ae3cac99b07523a3d9"
+    },
+    {
+      "path": "investigations/saas-business/results/07_execution_evidence.json",
+      "bytes": 249,
+      "sha256": "4a2900fc74a2b23d3152eb4a92a153a7e186fc82aaab9d0f2be64cf8e9e79cba"
+    },
+    {
+      "path": "investigations/saas-business/results/07_segment_mart_validation.json",
+      "bytes": 28853,
+      "sha256": "e4878ad147a2ef1069982acc67b55a726bf57917e0c23188b32999d0dffec212"
+    },
+    {
+      "path": "investigations/saas-business/results/07_segment_reconciliation.json",
+      "bytes": 6746,
+      "sha256": "5d9048322dc735c8d825c2030d769c32863972d9e6f08887301e3bad13f96d18"
+    },
+    {
+      "path": "investigations/saas-business/results/offline_verification.json",
+      "bytes": 811,
+      "sha256": "2d199da63fb2c89ffc7782ded562a8a25b4ce003d58abdaef1cdb11f60fb9ff6"
+    },
+    {
+      "path": "investigations/saas-business/results/portfolio_preparation_review.json",
+      "bytes": 930,
+      "sha256": "1152352a011fa562eb052af191f4bafd27b5268ceb7e226a0602467e0d324a2b"
+    },
+    {
+      "path": "investigations/saas-business/scripts/refresh_release_manifest.py",
+      "bytes": 919,
+      "sha256": "06d0cf88ee181d380a1895a549d089b9b9ee988fe4579d9dff24ec966a9a0b5a"
+    },
+    {
+      "path": "investigations/saas-business/scripts/run_warehouse_analysis.py",
+      "bytes": 3724,
+      "sha256": "3e97b57ffa421fc790742468bc216d9790360e7ad010dd955d5c3a3ce199d15c"
+    },
+    {
+      "path": "investigations/saas-business/scripts/summarize_acquisition_funnel.py",
+      "bytes": 3136,
+      "sha256": "cf1a579ef7083e810724b83d9ca9161f78ff86a28ebbc764f62c71764f79e5a2"
+    },
+    {
+      "path": "investigations/saas-business/scripts/summarize_acquisition_value.py",
+      "bytes": 2089,
+      "sha256": "d2233a1f392a18da99c7b2961ee347a9275eb9dea39973b3008ddc2ef82e7ee3"
+    },
+    {
+      "path": "investigations/saas-business/scripts/summarize_customer_churn.py",
+      "bytes": 4628,
+      "sha256": "e9509f500bdd0a457c6dbc82c988f478f385f850449b1a4c938cddc778213542"
+    },
+    {
+      "path": "investigations/saas-business/scripts/summarize_customer_segments.py",
+      "bytes": 4449,
+      "sha256": "cc3c2701d92db875e4360b0940bc71fdb50a7f9eef8e01be12438cec2ccf0b6e"
+    },
+    {
+      "path": "investigations/saas-business/scripts/summarize_onboarding_engagement.py",
+      "bytes": 3260,
+      "sha256": "cb035e1c03e6caf3da500460d6b93526fd6cc331276066ebed100b018a4c53d5"
+    },
+    {
+      "path": "investigations/saas-business/scripts/summarize_paid_engagement_retention.py",
+      "bytes": 5162,
+      "sha256": "cb72b7d1efec28f53e20312fc86498492f8c6bea944f0949f2e29c58b8473824"
+    },
+    {
+      "path": "investigations/saas-business/scripts/summarize_payment_recovery.py",
+      "bytes": 3609,
+      "sha256": "7b01800821f8706c22bc6d42af1e7ace6dbe798f171296524d43f22bb1595b0e"
+    },
+    {
+      "path": "investigations/saas-business/scripts/verify_release.py",
+      "bytes": 1267,
+      "sha256": "850594c5f3d1c4b514ee62df4a2d66fe25c4340d09c8008434f98264117be074"
+    },
+    {
+      "path": "investigations/saas-business/scripts/verify_saved_evidence.py",
+      "bytes": 1685,
+      "sha256": "21043459fbe904ed9f2279a6ac7d7b6fc56aa5a29f775da18e19f4013fe3b9cb"
+    },
+    {
+      "path": "investigations/saas-business/sql/00_schema_readiness.sql",
+      "bytes": 634,
+      "sha256": "fc8388bcd72835a996aee562a4342cb7b0f705857524851e74ef6954645d040c"
+    },
+    {
+      "path": "investigations/saas-business/sql/01_customer_value_90d.sql",
+      "bytes": 6267,
+      "sha256": "1b1b1779acd6fdb960098b51126eab90f6fc7f89a9aada2d0048a59349b894a0"
+    },
+    {
+      "path": "investigations/saas-business/sql/01_customer_value_readiness.sql",
+      "bytes": 1430,
+      "sha256": "958045a055b2e32c2677f9d7a424bd9e3cbd364c3b69387f49350b5ac3d04dd3"
+    },
+    {
+      "path": "investigations/saas-business/sql/02_referral_paid_social_funnel.sql",
+      "bytes": 9562,
+      "sha256": "bb0e16753b54375990bab1b0915cd049190bd155dc87b0f7eb1ab3f31bb9465a"
+    },
+    {
+      "path": "investigations/saas-business/sql/03_onboarding_engagement.sql",
+      "bytes": 5638,
+      "sha256": "c488ebf0cc55081045c5ff531e12f41e3f77c25e7a969505d837c849299baf18"
+    },
+    {
+      "path": "investigations/saas-business/sql/04_paid_engagement_retention.sql",
+      "bytes": 7683,
+      "sha256": "21abca70cb1d8e5f3cf0714bc45276fb0a523cef68d24af0b459e3bfa259dc89"
+    },
+    {
+      "path": "investigations/saas-business/sql/05_payment_leakage_recovery.sql",
+      "bytes": 9007,
+      "sha256": "94b57635f401f532f693212267c4b0c2402888a13a9ce071fe2121770dc1e37f"
+    },
+    {
+      "path": "investigations/saas-business/sql/05_unpaid_paid_start_followup.sql",
+      "bytes": 3777,
+      "sha256": "d44f302de7b70f5bda7efabe5aba2a4319d4281fd1dc47398fa190b70d95066d"
+    },
+    {
+      "path": "investigations/saas-business/sql/06_churn_validation.sql",
+      "bytes": 1619,
+      "sha256": "e78d034d62063fea9456273514d00eb1b9923d1826705492adeb40d90a3cd524"
+    },
+    {
+      "path": "investigations/saas-business/sql/06_customer_churn.sql",
+      "bytes": 8441,
+      "sha256": "58d590cf772ae231dd65feabdc31d4a09b88155395d42b0f2d114823be74283f"
+    },
+    {
+      "path": "investigations/saas-business/sql/07_customer_segments.sql",
+      "bytes": 7337,
+      "sha256": "8dd225a578346a450f7bbdc247d11061c972bb3608ee062fc6d5775c94946482"
+    },
+    {
+      "path": "investigations/saas-business/sql/07_segment_mart_validation.sql",
+      "bytes": 673,
+      "sha256": "faa13e2dae31ca5fa630a40a9066862ec25ed7902f9a63da6183e61c2539b4dd"
+    }
+  ]
+}

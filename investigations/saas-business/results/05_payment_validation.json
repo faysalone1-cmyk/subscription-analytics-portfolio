@@ -1,0 +1,9 @@
+{
+  "reconciliations": "passed",
+  "all_invoice_count": 128633,
+  "all_unpaid_eur": "158674.60",
+  "mature_unpaid_eur": "155258.16",
+  "immature_unpaid_eur": "3416.44",
+  "recovered_net_after_refunds_eur": "280813.08",
+  "mature_unpaid_share_of_billed": "0.03495594260723665122189781110"
+}

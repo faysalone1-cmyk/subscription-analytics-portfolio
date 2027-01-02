@@ -1,0 +1,244 @@
+{
+  "reconciliations": "passed",
+  "governed_conversion_cells": 108,
+  "governed_product_cells": 96,
+  "standardized": [
+    {
+      "metric": "conversion_14d",
+      "segment_type": "country",
+      "scope": "all",
+      "available_strata": 204,
+      "common_strata": 204,
+      "available_entities": 44134,
+      "common_support_entities": 44134,
+      "minimum_cell_size": 2,
+      "rates": {
+        "DE": 0.5590502484869706,
+        "ES": 0.5656710681767452,
+        "FI": 0.5591449609226288,
+        "FR": 0.5594282220930351,
+        "IE": 0.5857477559023129,
+        "IT": 0.557789565019012,
+        "NL": 0.5651403597361889,
+        "SE": 0.5661282426038884
+      }
+    },
+    {
+      "metric": "conversion_14d",
+      "segment_type": "learning_goal",
+      "scope": "all",
+      "available_strata": 204,
+      "common_strata": 204,
+      "available_entities": 44134,
+      "common_support_entities": 44134,
+      "minimum_cell_size": 8,
+      "rates": {
+        "academic": 0.5561216904749561,
+        "career": 0.5636261951655813,
+        "language": 0.5692479518782597,
+        "personal": 0.5530952807654219
+      }
+    },
+    {
+      "metric": "conversion_14d",
+      "segment_type": "device",
+      "scope": "all",
+      "available_strata": 204,
+      "common_strata": 204,
+      "available_entities": 44134,
+      "common_support_entities": 44134,
+      "minimum_cell_size": 12,
+      "rates": {
+        "android": 0.5584702054656724,
+        "ios": 0.5626729290281756,
+        "web": 0.5657283818244431
+      }
+    },
+    {
+      "metric": "conversion_14d",
+      "segment_type": "plan",
+      "scope": "month",
+      "available_strata": 102,
+      "common_strata": 102,
+      "available_entities": 30933,
+      "common_support_entities": 30933,
+      "minimum_cell_size": 50,
+      "rates": {
+        "premium_monthly": 0.560730427646555,
+        "standard_monthly": 0.5628008852941626
+      }
+    },
+    {
+      "metric": "conversion_14d",
+      "segment_type": "plan",
+      "scope": "year",
+      "available_strata": 102,
+      "common_strata": 102,
+      "available_entities": 13201,
+      "common_support_entities": 13201,
+      "minimum_cell_size": 18,
+      "rates": {
+        "premium_annual": 0.5655181525215854,
+        "standard_annual": 0.5596415721267112
+      }
+    },
+    {
+      "metric": "product_retention_90d",
+      "segment_type": "country",
+      "scope": "all",
+      "available_strata": 180,
+      "common_strata": 176,
+      "available_entities": 20944,
+      "common_support_entities": 20814,
+      "minimum_cell_size": 1,
+      "rates": {
+        "DE": 0.8245125115891975,
+        "ES": 0.8227284339713244,
+        "FI": 0.8194192799462855,
+        "FR": 0.815575997718898,
+        "IE": 0.8292913359373698,
+        "IT": 0.8286242704556316,
+        "NL": 0.8232878523502337,
+        "SE": 0.8249286671551435
+      }
+    },
+    {
+      "metric": "product_retention_90d",
+      "segment_type": "learning_goal",
+      "scope": "all",
+      "available_strata": 180,
+      "common_strata": 180,
+      "available_entities": 20944,
+      "common_support_entities": 20944,
+      "minimum_cell_size": 2,
+      "rates": {
+        "academic": 0.8211596076051458,
+        "career": 0.8221419374190856,
+        "language": 0.8249776876234035,
+        "personal": 0.8277687284811723
+      }
+    },
+    {
+      "metric": "product_retention_90d",
+      "segment_type": "device",
+      "scope": "all",
+      "available_strata": 180,
+      "common_strata": 180,
+      "available_entities": 20944,
+      "common_support_entities": 20944,
+      "minimum_cell_size": 3,
+      "rates": {
+        "android": 0.8283414035810923,
+        "ios": 0.8202469855140123,
+        "web": 0.8227053595695953
+      }
+    },
+    {
+      "metric": "product_retention_90d",
+      "segment_type": "plan",
+      "scope": "month",
+      "available_strata": 90,
+      "common_strata": 90,
+      "available_entities": 14691,
+      "common_support_entities": 14691,
+      "minimum_cell_size": 17,
+      "rates": {
+        "premium_monthly": 0.7974157632368509,
+        "standard_monthly": 0.799794454405097
+      }
+    },
+    {
+      "metric": "product_retention_90d",
+      "segment_type": "plan",
+      "scope": "year",
+      "available_strata": 90,
+      "common_strata": 90,
+      "available_entities": 6253,
+      "common_support_entities": 6253,
+      "minimum_cell_size": 6,
+      "rates": {
+        "premium_annual": 0.8765788684422143,
+        "standard_annual": 0.887414226131639
+      }
+    },
+    {
+      "metric": "subscription_retention_90d",
+      "segment_type": "country",
+      "scope": "all",
+      "available_strata": 180,
+      "common_strata": 176,
+      "available_entities": 20944,
+      "common_support_entities": 20814,
+      "minimum_cell_size": 1,
+      "rates": {
+        "DE": 0.8783645744099295,
+        "ES": 0.8682253877073325,
+        "FI": 0.8881963748754486,
+        "FR": 0.8673073596425616,
+        "IE": 0.8818473334424184,
+        "IT": 0.8755311228467799,
+        "NL": 0.8835329907588888,
+        "SE": 0.8816474999745486
+      }
+    },
+    {
+      "metric": "subscription_retention_90d",
+      "segment_type": "learning_goal",
+      "scope": "all",
+      "available_strata": 180,
+      "common_strata": 180,
+      "available_entities": 20944,
+      "common_support_entities": 20944,
+      "minimum_cell_size": 2,
+      "rates": {
+        "academic": 0.8780540245292521,
+        "career": 0.8786732182679757,
+        "language": 0.8766030630229923,
+        "personal": 0.8769223953586958
+      }
+    },
+    {
+      "metric": "subscription_retention_90d",
+      "segment_type": "device",
+      "scope": "all",
+      "available_strata": 180,
+      "common_strata": 180,
+      "available_entities": 20944,
+      "common_support_entities": 20944,
+      "minimum_cell_size": 3,
+      "rates": {
+        "android": 0.8785302945960807,
+        "ios": 0.8772042103119345,
+        "web": 0.8783466989515896
+      }
+    },
+    {
+      "metric": "subscription_retention_90d",
+      "segment_type": "plan",
+      "scope": "month",
+      "available_strata": 90,
+      "common_strata": 90,
+      "available_entities": 14691,
+      "common_support_entities": 14691,
+      "minimum_cell_size": 17,
+      "rates": {
+        "premium_monthly": 0.8386430509041576,
+        "standard_monthly": 0.8439127150144137
+      }
+    },
+    {
+      "metric": "subscription_retention_90d",
+      "segment_type": "plan",
+      "scope": "year",
+      "available_strata": 90,
+      "common_strata": 90,
+      "available_entities": 6253,
+      "common_support_entities": 6253,
+      "minimum_cell_size": 6,
+      "rates": {
+        "premium_annual": 0.9658272581621498,
+        "standard_annual": 0.9599774688596932
+      }
+    }
+  ]
+}

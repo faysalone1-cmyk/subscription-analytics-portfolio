@@ -1,0 +1,1230 @@
+{
+  "conversion": [
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-01-01",
+      "converted": "151",
+      "eligible": "255"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-01-01",
+      "converted": "172",
+      "eligible": "316"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-01-01",
+      "converted": "326",
+      "eligible": "569"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-01-01",
+      "converted": "290",
+      "eligible": "544"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-01-01",
+      "converted": "244",
+      "eligible": "471"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-01-01",
+      "converted": "216",
+      "eligible": "333"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-02-01",
+      "converted": "127",
+      "eligible": "239"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-02-01",
+      "converted": "159",
+      "eligible": "272"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-02-01",
+      "converted": "324",
+      "eligible": "523"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-02-01",
+      "converted": "282",
+      "eligible": "511"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-02-01",
+      "converted": "216",
+      "eligible": "415"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-02-01",
+      "converted": "201",
+      "eligible": "328"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-03-01",
+      "converted": "131",
+      "eligible": "248"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-03-01",
+      "converted": "160",
+      "eligible": "300"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-03-01",
+      "converted": "354",
+      "eligible": "607"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-03-01",
+      "converted": "297",
+      "eligible": "546"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-03-01",
+      "converted": "242",
+      "eligible": "458"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-03-01",
+      "converted": "231",
+      "eligible": "354"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-04-01",
+      "converted": "133",
+      "eligible": "252"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-04-01",
+      "converted": "173",
+      "eligible": "325"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-04-01",
+      "converted": "341",
+      "eligible": "596"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-04-01",
+      "converted": "318",
+      "eligible": "590"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-04-01",
+      "converted": "232",
+      "eligible": "466"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-04-01",
+      "converted": "208",
+      "eligible": "333"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-05-01",
+      "converted": "144",
+      "eligible": "276"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-05-01",
+      "converted": "188",
+      "eligible": "337"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-05-01",
+      "converted": "363",
+      "eligible": "613"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-05-01",
+      "converted": "319",
+      "eligible": "592"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-05-01",
+      "converted": "237",
+      "eligible": "496"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-05-01",
+      "converted": "233",
+      "eligible": "379"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-06-01",
+      "converted": "119",
+      "eligible": "247"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-06-01",
+      "converted": "171",
+      "eligible": "301"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-06-01",
+      "converted": "371",
+      "eligible": "597"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-06-01",
+      "converted": "272",
+      "eligible": "554"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-06-01",
+      "converted": "220",
+      "eligible": "467"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-06-01",
+      "converted": "224",
+      "eligible": "348"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-07-01",
+      "converted": "146",
+      "eligible": "266"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-07-01",
+      "converted": "166",
+      "eligible": "313"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-07-01",
+      "converted": "371",
+      "eligible": "604"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-07-01",
+      "converted": "344",
+      "eligible": "588"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-07-01",
+      "converted": "243",
+      "eligible": "475"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-07-01",
+      "converted": "230",
+      "eligible": "365"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-08-01",
+      "converted": "172",
+      "eligible": "290"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-08-01",
+      "converted": "177",
+      "eligible": "336"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-08-01",
+      "converted": "387",
+      "eligible": "608"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-08-01",
+      "converted": "298",
+      "eligible": "590"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-08-01",
+      "converted": "242",
+      "eligible": "509"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-08-01",
+      "converted": "246",
+      "eligible": "374"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-09-01",
+      "converted": "128",
+      "eligible": "250"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-09-01",
+      "converted": "169",
+      "eligible": "298"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-09-01",
+      "converted": "395",
+      "eligible": "648"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-09-01",
+      "converted": "289",
+      "eligible": "546"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-09-01",
+      "converted": "233",
+      "eligible": "462"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-09-01",
+      "converted": "243",
+      "eligible": "384"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-10-01",
+      "converted": "146",
+      "eligible": "274"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-10-01",
+      "converted": "181",
+      "eligible": "329"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-10-01",
+      "converted": "362",
+      "eligible": "600"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-10-01",
+      "converted": "354",
+      "eligible": "597"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-10-01",
+      "converted": "221",
+      "eligible": "452"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-10-01",
+      "converted": "222",
+      "eligible": "347"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-11-01",
+      "converted": "131",
+      "eligible": "261"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-11-01",
+      "converted": "182",
+      "eligible": "301"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-11-01",
+      "converted": "383",
+      "eligible": "617"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-11-01",
+      "converted": "292",
+      "eligible": "558"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-11-01",
+      "converted": "224",
+      "eligible": "476"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-11-01",
+      "converted": "233",
+      "eligible": "370"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-12-01",
+      "converted": "134",
+      "eligible": "278"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-12-01",
+      "converted": "177",
+      "eligible": "334"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-12-01",
+      "converted": "381",
+      "eligible": "630"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-12-01",
+      "converted": "335",
+      "eligible": "595"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-12-01",
+      "converted": "254",
+      "eligible": "534"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-12-01",
+      "converted": "243",
+      "eligible": "370"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2026-01-01",
+      "converted": "165",
+      "eligible": "311"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2026-01-01",
+      "converted": "175",
+      "eligible": "310"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2026-01-01",
+      "converted": "393",
+      "eligible": "652"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2026-01-01",
+      "converted": "304",
+      "eligible": "547"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2026-01-01",
+      "converted": "237",
+      "eligible": "453"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2026-01-01",
+      "converted": "247",
+      "eligible": "377"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2026-02-01",
+      "converted": "122",
+      "eligible": "228"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2026-02-01",
+      "converted": "172",
+      "eligible": "294"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2026-02-01",
+      "converted": "339",
+      "eligible": "586"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2026-02-01",
+      "converted": "288",
+      "eligible": "521"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2026-02-01",
+      "converted": "243",
+      "eligible": "452"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2026-02-01",
+      "converted": "234",
+      "eligible": "370"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2026-03-01",
+      "converted": "154",
+      "eligible": "286"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2026-03-01",
+      "converted": "191",
+      "eligible": "354"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2026-03-01",
+      "converted": "389",
+      "eligible": "655"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2026-03-01",
+      "converted": "314",
+      "eligible": "583"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2026-03-01",
+      "converted": "268",
+      "eligible": "479"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2026-03-01",
+      "converted": "233",
+      "eligible": "373"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2026-04-01",
+      "converted": "134",
+      "eligible": "275"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2026-04-01",
+      "converted": "198",
+      "eligible": "359"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2026-04-01",
+      "converted": "363",
+      "eligible": "643"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2026-04-01",
+      "converted": "289",
+      "eligible": "546"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2026-04-01",
+      "converted": "227",
+      "eligible": "461"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2026-04-01",
+      "converted": "256",
+      "eligible": "405"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2026-05-01",
+      "converted": "157",
+      "eligible": "305"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2026-05-01",
+      "converted": "164",
+      "eligible": "300"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2026-05-01",
+      "converted": "435",
+      "eligible": "684"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2026-05-01",
+      "converted": "331",
+      "eligible": "595"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2026-05-01",
+      "converted": "235",
+      "eligible": "485"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2026-05-01",
+      "converted": "220",
+      "eligible": "358"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2026-06-01",
+      "converted": "64",
+      "eligible": "125"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2026-06-01",
+      "converted": "115",
+      "eligible": "190"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2026-06-01",
+      "converted": "198",
+      "eligible": "334"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2026-06-01",
+      "converted": "171",
+      "eligible": "310"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2026-06-01",
+      "converted": "125",
+      "eligible": "251"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2026-06-01",
+      "converted": "117",
+      "eligible": "187"
+    }
+  ],
+  "product": [
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-01-01",
+      "eligible": "86",
+      "retained": "70"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-01-01",
+      "eligible": "99",
+      "retained": "78"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-01-01",
+      "eligible": "166",
+      "retained": "143"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-01-01",
+      "eligible": "152",
+      "retained": "131"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-01-01",
+      "eligible": "126",
+      "retained": "107"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-01-01",
+      "eligible": "118",
+      "retained": "96"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-02-01",
+      "eligible": "132",
+      "retained": "114"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-02-01",
+      "eligible": "148",
+      "retained": "125"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-02-01",
+      "eligible": "315",
+      "retained": "245"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-02-01",
+      "eligible": "270",
+      "retained": "227"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-02-01",
+      "eligible": "222",
+      "retained": "180"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-02-01",
+      "eligible": "206",
+      "retained": "169"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-03-01",
+      "eligible": "140",
+      "retained": "109"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-03-01",
+      "eligible": "171",
+      "retained": "132"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-03-01",
+      "eligible": "365",
+      "retained": "318"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-03-01",
+      "eligible": "319",
+      "retained": "261"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-03-01",
+      "eligible": "245",
+      "retained": "190"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-03-01",
+      "eligible": "225",
+      "retained": "186"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-04-01",
+      "eligible": "128",
+      "retained": "97"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-04-01",
+      "eligible": "169",
+      "retained": "142"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-04-01",
+      "eligible": "324",
+      "retained": "268"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-04-01",
+      "eligible": "315",
+      "retained": "258"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-04-01",
+      "eligible": "230",
+      "retained": "193"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-04-01",
+      "eligible": "198",
+      "retained": "162"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-05-01",
+      "eligible": "135",
+      "retained": "113"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-05-01",
+      "eligible": "187",
+      "retained": "161"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-05-01",
+      "eligible": "372",
+      "retained": "312"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-05-01",
+      "eligible": "301",
+      "retained": "241"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-05-01",
+      "eligible": "224",
+      "retained": "187"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-05-01",
+      "eligible": "236",
+      "retained": "197"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-06-01",
+      "eligible": "129",
+      "retained": "103"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-06-01",
+      "eligible": "165",
+      "retained": "135"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-06-01",
+      "eligible": "355",
+      "retained": "297"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-06-01",
+      "eligible": "275",
+      "retained": "218"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-06-01",
+      "eligible": "241",
+      "retained": "203"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-06-01",
+      "eligible": "217",
+      "retained": "187"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-07-01",
+      "eligible": "132",
+      "retained": "116"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-07-01",
+      "eligible": "177",
+      "retained": "158"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-07-01",
+      "eligible": "371",
+      "retained": "304"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-07-01",
+      "eligible": "329",
+      "retained": "275"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-07-01",
+      "eligible": "233",
+      "retained": "199"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-07-01",
+      "eligible": "238",
+      "retained": "189"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-08-01",
+      "eligible": "166",
+      "retained": "142"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-08-01",
+      "eligible": "159",
+      "retained": "122"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-08-01",
+      "eligible": "396",
+      "retained": "306"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-08-01",
+      "eligible": "311",
+      "retained": "253"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-08-01",
+      "eligible": "237",
+      "retained": "206"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-08-01",
+      "eligible": "230",
+      "retained": "190"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-09-01",
+      "eligible": "138",
+      "retained": "121"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-09-01",
+      "eligible": "172",
+      "retained": "146"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-09-01",
+      "eligible": "369",
+      "retained": "307"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-09-01",
+      "eligible": "308",
+      "retained": "263"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-09-01",
+      "eligible": "232",
+      "retained": "187"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-09-01",
+      "eligible": "249",
+      "retained": "198"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-10-01",
+      "eligible": "135",
+      "retained": "108"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-10-01",
+      "eligible": "178",
+      "retained": "152"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-10-01",
+      "eligible": "385",
+      "retained": "309"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-10-01",
+      "eligible": "307",
+      "retained": "249"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-10-01",
+      "eligible": "233",
+      "retained": "190"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-10-01",
+      "eligible": "224",
+      "retained": "177"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-11-01",
+      "eligible": "138",
+      "retained": "118"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-11-01",
+      "eligible": "173",
+      "retained": "142"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-11-01",
+      "eligible": "361",
+      "retained": "305"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-11-01",
+      "eligible": "326",
+      "retained": "266"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-11-01",
+      "eligible": "210",
+      "retained": "178"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-11-01",
+      "eligible": "226",
+      "retained": "192"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2025-12-01",
+      "eligible": "137",
+      "retained": "110"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2025-12-01",
+      "eligible": "190",
+      "retained": "159"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2025-12-01",
+      "eligible": "385",
+      "retained": "312"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2025-12-01",
+      "eligible": "314",
+      "retained": "262"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2025-12-01",
+      "eligible": "240",
+      "retained": "203"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2025-12-01",
+      "eligible": "221",
+      "retained": "181"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2026-01-01",
+      "eligible": "151",
+      "retained": "125"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2026-01-01",
+      "eligible": "169",
+      "retained": "134"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2026-01-01",
+      "eligible": "378",
+      "retained": "324"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2026-01-01",
+      "eligible": "307",
+      "retained": "248"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2026-01-01",
+      "eligible": "244",
+      "retained": "205"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2026-01-01",
+      "eligible": "257",
+      "retained": "202"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2026-02-01",
+      "eligible": "128",
+      "retained": "111"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2026-02-01",
+      "eligible": "169",
+      "retained": "136"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2026-02-01",
+      "eligible": "338",
+      "retained": "286"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2026-02-01",
+      "eligible": "267",
+      "retained": "214"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2026-02-01",
+      "eligible": "230",
+      "retained": "191"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2026-02-01",
+      "eligible": "217",
+      "retained": "177"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2026-03-01",
+      "eligible": "141",
+      "retained": "119"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2026-03-01",
+      "eligible": "185",
+      "retained": "149"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2026-03-01",
+      "eligible": "383",
+      "retained": "299"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2026-03-01",
+      "eligible": "335",
+      "retained": "278"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2026-03-01",
+      "eligible": "269",
+      "retained": "212"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2026-03-01",
+      "eligible": "240",
+      "retained": "197"
+    },
+    {
+      "acquisition_channel": "affiliate",
+      "cohort_month": "2026-04-01",
+      "eligible": "7",
+      "retained": "6"
+    },
+    {
+      "acquisition_channel": "direct",
+      "cohort_month": "2026-04-01",
+      "eligible": "2",
+      "retained": "2"
+    },
+    {
+      "acquisition_channel": "organic_search",
+      "cohort_month": "2026-04-01",
+      "eligible": "12",
+      "retained": "9"
+    },
+    {
+      "acquisition_channel": "paid_search",
+      "cohort_month": "2026-04-01",
+      "eligible": "6",
+      "retained": "5"
+    },
+    {
+      "acquisition_channel": "paid_social",
+      "cohort_month": "2026-04-01",
+      "eligible": "7",
+      "retained": "7"
+    },
+    {
+      "acquisition_channel": "referral",
+      "cohort_month": "2026-04-01",
+      "eligible": "10",
+      "retained": "6"
+    }
+  ]
+}

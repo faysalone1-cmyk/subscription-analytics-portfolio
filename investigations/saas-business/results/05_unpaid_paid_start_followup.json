@@ -1,0 +1,24 @@
+[
+  {
+    "acquisition_channel": "paid_social",
+    "billed_in_window_eur": "12714.78",
+    "customers_collected_after_90d": "1",
+    "customers_marked_uncollectible": "144",
+    "customers_with_failed_invoice": "145",
+    "customers_with_unattempted_invoice": "0",
+    "no_invoice_in_window_customers": "0",
+    "nonpaying_paid_start_customers": "145",
+    "paid_start_less_than_5d_before_window_end": "1"
+  },
+  {
+    "acquisition_channel": "referral",
+    "billed_in_window_eur": "7332.38",
+    "customers_collected_after_90d": "0",
+    "customers_marked_uncollectible": "110",
+    "customers_with_failed_invoice": "110",
+    "customers_with_unattempted_invoice": "0",
+    "no_invoice_in_window_customers": "0",
+    "nonpaying_paid_start_customers": "110",
+    "paid_start_less_than_5d_before_window_end": "1"
+  }
+]

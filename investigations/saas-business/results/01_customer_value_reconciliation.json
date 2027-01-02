@@ -1,0 +1,13 @@
+{
+  "reconciliations": "passed",
+  "full_calendar_cohort_customers": 41547,
+  "full_calendar_cohort_months": 15,
+  "month_standardized_net_value_eur": {
+    "affiliate": 47.52852739135311,
+    "direct": 48.44003760259049,
+    "organic_search": 52.351088453444724,
+    "paid_search": 47.14524223663461,
+    "paid_social": 43.50358483898499,
+    "referral": 56.40580871366578
+  }
+}

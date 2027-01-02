@@ -1,0 +1,157 @@
+{
+  "output_reconciliations": "passed",
+  "standardization": {
+    "landmark": {
+      "common_strata": 60,
+      "available_strata": 60,
+      "common_support_customers": 6471,
+      "available_customers": 6471,
+      "minimum_stratum_channel_size": 9,
+      "subscription_retention_rate": {
+        "referral": 0.9093927750256567,
+        "paid_social": 0.910607204496675
+      },
+      "active_subscription_retention_rate": {
+        "referral": 0.8995595597798394,
+        "paid_social": 0.8989827195172545
+      },
+      "product_retention_rate": {
+        "referral": 0.8443827631817828,
+        "paid_social": 0.8640646260639575
+      }
+    },
+    "lesson_starts": {
+      "common_strata": 177,
+      "available_strata": 180,
+      "common_support_customers": 6453,
+      "available_customers": 6471,
+      "minimum_stratum_channel_size": 1,
+      "subscription_retention_rate": {
+        "referral": 0.908708232402269,
+        "paid_social": 0.909990287909752
+      },
+      "active_subscription_retention_rate": {
+        "referral": 0.8988949259681833,
+        "paid_social": 0.8982640735280257
+      },
+      "product_retention_rate": {
+        "referral": 0.8438854439127756,
+        "paid_social": 0.8629504373827115
+      }
+    },
+    "lesson_completions": {
+      "common_strata": 174,
+      "available_strata": 180,
+      "common_support_customers": 6438,
+      "available_customers": 6471,
+      "minimum_stratum_channel_size": 1,
+      "subscription_retention_rate": {
+        "referral": 0.9087055980775205,
+        "paid_social": 0.9098532732653114
+      },
+      "active_subscription_retention_rate": {
+        "referral": 0.8989829279278065,
+        "paid_social": 0.8978890618983565
+      },
+      "product_retention_rate": {
+        "referral": 0.843368977791647,
+        "paid_social": 0.8630226806680324
+      }
+    },
+    "active_days": {
+      "common_strata": 177,
+      "available_strata": 180,
+      "common_support_customers": 6455,
+      "available_customers": 6471,
+      "minimum_stratum_channel_size": 1,
+      "subscription_retention_rate": {
+        "referral": 0.9086927249959428,
+        "paid_social": 0.9102380737173466
+      },
+      "active_subscription_retention_rate": {
+        "referral": 0.8989696402398928,
+        "paid_social": 0.8984494060228113
+      },
+      "product_retention_rate": {
+        "referral": 0.8442684648260385,
+        "paid_social": 0.8634031985449754
+      }
+    }
+  },
+  "within_channel_engagement_standardization": {
+    "referral": {
+      "lesson_starts": {
+        "common_strata": 59,
+        "available_strata": 60,
+        "common_support_customers": 3178,
+        "available_customers": 3196,
+        "minimum_cell_size": 1,
+        "subscription_retention_rate": {
+          "0": 0.9073035856912074,
+          "1": 0.9143919225987258,
+          "2+": 0.9024918883018297
+        },
+        "product_retention_rate": {
+          "0": 0.7885065869378222,
+          "1": 0.8862655147653125,
+          "2+": 0.8946195117652915
+        }
+      },
+      "lesson_completions": {
+        "common_strata": 56,
+        "available_strata": 60,
+        "common_support_customers": 3091,
+        "available_customers": 3196,
+        "minimum_cell_size": 1,
+        "subscription_retention_rate": {
+          "0": 0.9050421017733836,
+          "1": 0.9110623542067398,
+          "2+": 0.9057084054338392
+        },
+        "product_retention_rate": {
+          "0": 0.7989549642612405,
+          "1": 0.884725242447715,
+          "2+": 0.8895696754731474
+        }
+      }
+    },
+    "paid_social": {
+      "lesson_starts": {
+        "common_strata": 58,
+        "available_strata": 60,
+        "common_support_customers": 3248,
+        "available_customers": 3275,
+        "minimum_cell_size": 2,
+        "subscription_retention_rate": {
+          "0": 0.9064620111508782,
+          "1": 0.91599328218324,
+          "2+": 0.894244177831172
+        },
+        "product_retention_rate": {
+          "0": 0.8197668957862112,
+          "1": 0.8946730971868816,
+          "2+": 0.903571712346188
+        }
+      },
+      "lesson_completions": {
+        "common_strata": 58,
+        "available_strata": 60,
+        "common_support_customers": 3248,
+        "available_customers": 3275,
+        "minimum_cell_size": 1,
+        "subscription_retention_rate": {
+          "0": 0.9101651005220678,
+          "1": 0.9078160824774415,
+          "2+": 0.9024045841811525
+        },
+        "product_retention_rate": {
+          "0": 0.8271393129719214,
+          "1": 0.8966553313654967,
+          "2+": 0.9094841451169328
+        }
+      }
+    }
+  },
+  "all_channel_mature_paid_customers": 20988,
+  "all_channel_product_retained": 17292
+}
