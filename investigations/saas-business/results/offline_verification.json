@@ -1,0 +1,35 @@
+{
+  "mode": "offline saved-output reconciliation",
+  "status": "passed",
+  "scripts": [
+    {
+      "script": "summarize_acquisition_value.py",
+      "status": "passed"
+    },
+    {
+      "script": "summarize_acquisition_funnel.py",
+      "status": "passed"
+    },
+    {
+      "script": "summarize_onboarding_engagement.py",
+      "status": "passed"
+    },
+    {
+      "script": "summarize_paid_engagement_retention.py",
+      "status": "passed"
+    },
+    {
+      "script": "summarize_payment_recovery.py",
+      "status": "passed"
+    },
+    {
+      "script": "summarize_customer_churn.py",
+      "status": "passed"
+    },
+    {
+      "script": "summarize_customer_segments.py",
+      "status": "passed"
+    }
+  ],
+  "limitation": "Does not rerun SQL, refresh warehouse data, or validate live credentials."
+}

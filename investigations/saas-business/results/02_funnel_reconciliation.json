@@ -1,0 +1,12 @@
+{
+  "reconciliations": "passed",
+  "standardized_conversion_14d": {
+    "paid_social": 0.5053199610024144,
+    "referral": 0.6356310525926123
+  },
+  "descriptive_gap_decomposition_pp": {
+    "trial_entry_rate": -0.0069819942958774615,
+    "paid_start_per_trial_customer": 11.320537686800783,
+    "collection_per_paid_start_customer": 0.45863809929147703
+  }
+}

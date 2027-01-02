@@ -1,0 +1,17 @@
+{
+  "analysis_date": "2026-12-17",
+  "source_cutoff_exclusive": "2026-07-01T00:00:00Z",
+  "bigquery_script_job": "bqjob_r5ef68be4b257d24c_000001a280e1375d_1",
+  "sql_assertions_passed": 19,
+  "standardized_conversion_14d": {
+    "paid_social": 0.5053199610024144,
+    "referral": 0.6356310525926123
+  },
+  "common_month_plan_strata": 60,
+  "small_trial_cells_below_100": 76,
+  "descriptive_gap_decomposition_pp": {
+    "trial_entry": -0.0069819942958774615,
+    "paid_start_per_trial": 11.320537686800783,
+    "collection_per_paid_start": 0.45863809929147703
+  }
+}

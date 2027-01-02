@@ -1,0 +1,9 @@
+{
+  "output_reconciliations": "passed",
+  "standardization_strata": 120,
+  "standardized_conversion": {
+    "referral": 0.6357227627363768,
+    "paid_social": 0.5058793950015005
+  },
+  "minimum_channel_stratum_size": 12
+}

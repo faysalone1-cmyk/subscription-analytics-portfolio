@@ -1,0 +1,6 @@
+{
+  "job_id": "bqjob_r1cb98fb8bdffddb6_000001a2af25c49f_1",
+  "assertions_passed": 12,
+  "cutoff_exclusive": "2026-07-01T00:00:00Z",
+  "execution_date_note": "See BigQuery job metadata for exact execution time."
+}

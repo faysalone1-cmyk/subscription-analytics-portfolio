@@ -2,6 +2,12 @@
 
 SkillSpring is a production-style analytics portfolio project for a fictional consumer learning app with free trials and monthly or annual subscriptions. The project will help Product, Growth, and Finance decide which onboarding or payment experience to improve to increase trial-to-paid conversion and 90-day retention without increasing refunds.
 
+## SaaS business investigation
+
+The completed [five-question business report](investigations/saas-business/BUSINESS_REPORT.md) connects acquisition value, churn, payment recovery, product behavior and customer segments to executable SQL and validated results. [Explore the investigation](investigations/saas-business/README.md), [reproduce the saved evidence](investigations/saas-business/REPRODUCING.md), or review the [AI-assisted workflow](investigations/saas-business/AI_ASSISTED_WORKFLOW.md).
+
+The case study uses generated data and reports descriptive findings; it does not claim realized commercial impact. Its completed investigation scope is distinct from the historical foundation/dashboard milestones below.
+
 ## Project status
 
 Week 4 metric governance is complete and merged through PR #14 (`13ccb99`). The repository contains a governed dimensional model for subscriptions, lifecycle events, product interactions, invoice-payment recovery, and monthly subscription revenue. The validated `skillspring_raw` layer contains 2,512,863 deterministic generated rows across nine physical tables. The analytics layer includes subscription MRR/ARR, invoice payment health, trial conversion, channel MRR, activation, 90-day retention, and customer-month GRR/NRR/logo-churn marts. Week 5 adds an independent Python validator for three governed metrics and a descriptive retention-by-channel investigation. Week 6 now includes the merged experiment-assignment audit and an initial ITT outcome and power analysis on generated data.

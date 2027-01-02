@@ -1,0 +1,2 @@
+# Keep machine-generated aggregate evidence collapsed in GitHub review.
+/investigations/saas-business/results/*.json linguist-generated=true

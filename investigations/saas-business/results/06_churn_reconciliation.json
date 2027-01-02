@@ -1,0 +1,142 @@
+{
+  "reconciliations": "passed",
+  "governed_months_reconciled": 17,
+  "independently_reconstructed_snapshot_rows": "438205",
+  "tenure_billing_renewal": [
+    {
+      "tenure_bucket": "00-29 days",
+      "billing_interval": "month",
+      "renewal_due_proxy": "true",
+      "opening_customer_months": 15853,
+      "canceled_customer_months": 850,
+      "payment_lapse_customer_months": 201,
+      "requested_cancellation_losses": 481,
+      "payment_failure_cancellation_losses": 369
+    },
+    {
+      "tenure_bucket": "00-29 days",
+      "billing_interval": "year",
+      "renewal_due_proxy": "false",
+      "opening_customer_months": 6728,
+      "canceled_customer_months": 0,
+      "payment_lapse_customer_months": 0,
+      "requested_cancellation_losses": 0,
+      "payment_failure_cancellation_losses": 0
+    },
+    {
+      "tenure_bucket": "030-089 days",
+      "billing_interval": "month",
+      "renewal_due_proxy": "true",
+      "opening_customer_months": 26353,
+      "canceled_customer_months": 1457,
+      "payment_lapse_customer_months": 305,
+      "requested_cancellation_losses": 786,
+      "payment_failure_cancellation_losses": 671
+    },
+    {
+      "tenure_bucket": "030-089 days",
+      "billing_interval": "year",
+      "renewal_due_proxy": "false",
+      "opening_customer_months": 12298,
+      "canceled_customer_months": 0,
+      "payment_lapse_customer_months": 0,
+      "requested_cancellation_losses": 0,
+      "payment_failure_cancellation_losses": 0
+    },
+    {
+      "tenure_bucket": "090-179 days",
+      "billing_interval": "month",
+      "renewal_due_proxy": "true",
+      "opening_customer_months": 28123,
+      "canceled_customer_months": 1568,
+      "payment_lapse_customer_months": 350,
+      "requested_cancellation_losses": 834,
+      "payment_failure_cancellation_losses": 734
+    },
+    {
+      "tenure_bucket": "090-179 days",
+      "billing_interval": "year",
+      "renewal_due_proxy": "false",
+      "opening_customer_months": 15343,
+      "canceled_customer_months": 0,
+      "payment_lapse_customer_months": 0,
+      "requested_cancellation_losses": 0,
+      "payment_failure_cancellation_losses": 0
+    },
+    {
+      "tenure_bucket": "180-364 days",
+      "billing_interval": "month",
+      "renewal_due_proxy": "true",
+      "opening_customer_months": 28129,
+      "canceled_customer_months": 1619,
+      "payment_lapse_customer_months": 337,
+      "requested_cancellation_losses": 853,
+      "payment_failure_cancellation_losses": 766
+    },
+    {
+      "tenure_bucket": "180-364 days",
+      "billing_interval": "year",
+      "renewal_due_proxy": "false",
+      "opening_customer_months": 18163,
+      "canceled_customer_months": 0,
+      "payment_lapse_customer_months": 0,
+      "requested_cancellation_losses": 0,
+      "payment_failure_cancellation_losses": 0
+    },
+    {
+      "tenure_bucket": "180-364 days",
+      "billing_interval": "year",
+      "renewal_due_proxy": "true",
+      "opening_customer_months": 2226,
+      "canceled_customer_months": 282,
+      "payment_lapse_customer_months": 26,
+      "requested_cancellation_losses": 241,
+      "payment_failure_cancellation_losses": 41
+    },
+    {
+      "tenure_bucket": "365+ days",
+      "billing_interval": "month",
+      "renewal_due_proxy": "true",
+      "opening_customer_months": 5193,
+      "canceled_customer_months": 290,
+      "payment_lapse_customer_months": 63,
+      "requested_cancellation_losses": 158,
+      "payment_failure_cancellation_losses": 132
+    },
+    {
+      "tenure_bucket": "365+ days",
+      "billing_interval": "year",
+      "renewal_due_proxy": "false",
+      "opening_customer_months": 4373,
+      "canceled_customer_months": 0,
+      "payment_lapse_customer_months": 0,
+      "requested_cancellation_losses": 0,
+      "payment_failure_cancellation_losses": 0
+    },
+    {
+      "tenure_bucket": "365+ days",
+      "billing_interval": "year",
+      "renewal_due_proxy": "true",
+      "opening_customer_months": 2,
+      "canceled_customer_months": 0,
+      "payment_lapse_customer_months": 0,
+      "requested_cancellation_losses": 0,
+      "payment_failure_cancellation_losses": 0
+    }
+  ],
+  "channel_standardization": {
+    "common_strata": 132,
+    "available_strata": 133,
+    "covered_customer_months": 162782,
+    "total_customer_months": 162784,
+    "minimum_channel_cell_size": 17,
+    "cancellation_churn_rates": {
+      "affiliate": 0.03432644486228437,
+      "direct": 0.03623676964702534,
+      "organic_search": 0.03662073389615475,
+      "paid_search": 0.03903427341073153,
+      "paid_social": 0.03705399836212714,
+      "referral": 0.03867635668506816
+    }
+  }
+}

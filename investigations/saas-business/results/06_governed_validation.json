@@ -1,0 +1,192 @@
+{
+  "governed_months": [
+    {
+      "canceled_logo_loss_candidate_count": "23",
+      "grr_active_mrr": "0.940475883",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.940475883",
+      "observed_opening_customer_count": "713",
+      "observed_opening_mrr_eur": "13853.208333401",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "17",
+      "reporting_month": "2025-02-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "71",
+      "grr_active_mrr": "0.950383965",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.957244477",
+      "observed_opening_customer_count": "1921",
+      "observed_opening_mrr_eur": "37169.233333522",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "10",
+      "reporting_month": "2025-03-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "122",
+      "grr_active_mrr": "0.946320637",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.956916801",
+      "observed_opening_customer_count": "3246",
+      "observed_opening_mrr_eur": "62286.693333664",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "27",
+      "reporting_month": "2025-04-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "162",
+      "grr_active_mrr": "0.946189414",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.956460254",
+      "observed_opening_customer_count": "4397",
+      "observed_opening_mrr_eur": "84705.823333792",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "31",
+      "reporting_month": "2025-05-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "189",
+      "grr_active_mrr": "0.949988448",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.96204646",
+      "observed_opening_customer_count": "5622",
+      "observed_opening_mrr_eur": "108226.795000603",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "52",
+      "reporting_month": "2025-06-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "259",
+      "grr_active_mrr": "0.945131344",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.957124526",
+      "observed_opening_customer_count": "6731",
+      "observed_opening_mrr_eur": "130073.898334075",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "43",
+      "reporting_month": "2025-07-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "277",
+      "grr_active_mrr": "0.950320654",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.961245089",
+      "observed_opening_customer_count": "7884",
+      "observed_opening_mrr_eur": "152410.620000892",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "57",
+      "reporting_month": "2025-08-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "339",
+      "grr_active_mrr": "0.944505387",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.957588894",
+      "observed_opening_customer_count": "8999",
+      "observed_opening_mrr_eur": "174265.203334372",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "83",
+      "reporting_month": "2025-09-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "356",
+      "grr_active_mrr": "0.95237948",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.96432841",
+      "observed_opening_customer_count": "10027",
+      "observed_opening_mrr_eur": "194578.093334506",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "53",
+      "reporting_month": "2025-10-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "433",
+      "grr_active_mrr": "0.942963641",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.955944603",
+      "observed_opening_customer_count": "11088",
+      "observed_opening_mrr_eur": "216085.671667977",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "93",
+      "reporting_month": "2025-11-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "409",
+      "grr_active_mrr": "0.949938829",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.961432098",
+      "observed_opening_customer_count": "11976",
+      "observed_opening_mrr_eur": "233614.99000145",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "87",
+      "reporting_month": "2025-12-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "469",
+      "grr_active_mrr": "0.948888297",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.959555506",
+      "observed_opening_customer_count": "12959",
+      "observed_opening_mrr_eur": "253393.371668259",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "100",
+      "reporting_month": "2026-01-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "516",
+      "grr_active_mrr": "0.940614025",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.951251514",
+      "observed_opening_customer_count": "13902",
+      "observed_opening_mrr_eur": "273278.776668281",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "199",
+      "reporting_month": "2026-02-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "585",
+      "grr_active_mrr": "0.946821147",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.958340181",
+      "observed_opening_customer_count": "14553",
+      "observed_opening_mrr_eur": "288044.980001558",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "83",
+      "reporting_month": "2026-03-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "586",
+      "grr_active_mrr": "0.946850189",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.958390638",
+      "observed_opening_customer_count": "15485",
+      "observed_opening_mrr_eur": "308393.536668161",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "119",
+      "reporting_month": "2026-04-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "596",
+      "grr_active_mrr": "0.948045097",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.958715808",
+      "observed_opening_customer_count": "16258",
+      "observed_opening_mrr_eur": "325938.920001422",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "101",
+      "reporting_month": "2026-05-01"
+    },
+    {
+      "canceled_logo_loss_candidate_count": "674",
+      "grr_active_mrr": "0.944805303",
+      "missing_ending_snapshot_count": "0",
+      "nrr_active_mrr": "0.95538946",
+      "observed_opening_customer_count": "17023",
+      "observed_opening_mrr_eur": "342398.566668022",
+      "other_zero_active_status_count": "0",
+      "payment_lapse_customer_count": "127",
+      "reporting_month": "2026-06-01"
+    }
+  ],
+  "independently_reconstructed_snapshot_rows": "438205"
+}

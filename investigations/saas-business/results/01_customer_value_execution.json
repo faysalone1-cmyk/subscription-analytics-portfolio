@@ -1,0 +1,16 @@
+{
+  "analysis_date": "2026-12-16",
+  "cutoff_exclusive": "2026-07-01T00:00:00Z",
+  "bigquery_script_job": "bqjob_r64f4984c963b30df_000001a280db9cc4_1",
+  "assertions_passed": 15,
+  "coverage": {
+    "attempts_before_signup": "0",
+    "duplicate_or_null_plan_keys": "0",
+    "first_signup": "2025-01-01 00:04:25",
+    "invalid_attempt_metadata": "0",
+    "last_payment_attempt": "2026-06-30 23:57:46",
+    "last_refund": "2026-06-30 22:28:57",
+    "last_signup": "2026-06-30 23:51:48",
+    "unmapped_invoice_plans": "0"
+  }
+}
