@@ -74,13 +74,13 @@
     },
     {
       "path": "investigations/saas-business/REPRODUCING.md",
-      "bytes": 6465,
-      "sha256": "41e6b068853f4516044d9fb21a51e5013a7be6a6a21ad3ba9d2cf640dac10b8a"
+      "bytes": 7125,
+      "sha256": "2efc48b9b64d0b9fb8fb45b3dc50fb9157e6a67a42c30dd556057bf81707a624"
     },
     {
       "path": "investigations/saas-business/REVIEW_NOTES.md",
-      "bytes": 3843,
-      "sha256": "3a2ddd16aa851a3a5f1e57cf516737c5f7c05fd17f76d5afba20793f2c8132a5"
+      "bytes": 4277,
+      "sha256": "8664f27c6f582e5bc950dd8eccf77db76085b215c0b8706bb160c771b309f1e5"
     },
     {
       "path": "investigations/saas-business/results/00_analytics_schema.json",
@@ -274,8 +274,8 @@
     },
     {
       "path": "investigations/saas-business/scripts/verify_saved_evidence.py",
-      "bytes": 1256,
-      "sha256": "78128c41174dcfdc32ea223dacc9d9daeb3d9176fb011aa346317b9ed7155ade"
+      "bytes": 1685,
+      "sha256": "21043459fbe904ed9f2279a6ac7d7b6fc56aa5a29f775da18e19f4013fe3b9cb"
     },
     {
       "path": "investigations/saas-business/sql/00_schema_readiness.sql",

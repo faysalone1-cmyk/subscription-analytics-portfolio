@@ -36,3 +36,8 @@ Review checkpoints: 3.73% is pooled monthly cancellation loss over opening-activ
 ## Pull-request scope
 
 A clean dedicated worktree based on current `main` contains the investigation, a small root README navigation addition, a credential-free investigation workflow and generated-evidence diff attributes. Existing dashboard, AI-cost and other local changes are excluded. The intended PR is a draft for review; no merge or automatic merge is authorized by this package.
+
+
+## CI portability correction
+
+The first GitHub evidence run passed every analytical suite but detected a byte-hash mismatch after regeneration of a floating-point summary under a different Python runtime. The master verifier now regenerates derived outputs in a disposable copy, leaving the published evidence bytes untouched. Strict release hashing and numerical tolerance checks remain enabled; no analytical conclusions changed.

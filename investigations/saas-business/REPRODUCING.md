@@ -10,7 +10,7 @@ From the repository root:
 python3 investigations/saas-business/scripts/verify_saved_evidence.py
 ```
 
-Expected: seven suites report PASS. They regenerate aggregate-output reconciliations, common-support/mix sensitivities and the acquisition funnel's descriptive decomposition. Results are written to `results/*reconciliation.json`, the metric-specific validation files and `results/offline_verification.json`.
+Expected: seven suites report PASS. They regenerate aggregate-output reconciliations, common-support/mix sensitivities and the acquisition funnel's descriptive decomposition in a disposable temporary copy. Published numerical evidence remains unchanged; only the deterministic suite-status file `results/offline_verification.json` is written back. Individual summary scripts, if run directly, write their own derived outputs and require deliberate review before replacing historical artifacts.
 
 This confirms consistency of saved outputs and the reproducibility of reported transformations. It does not rerun SQL, refresh source data, establish causal effects, or prove that every source record is correct. Recorded live SQL assertions and independent mart comparisons are separate evidence.
 
@@ -79,3 +79,8 @@ Refreshing hashes records current file bytes; it does not establish analytical c
 
 
 Primary aggregate JSON files use compact serialization to keep Git diffs manageable; their parsed values are unchanged. GitHub marks these machine-generated evidence files as generated. Review the SQL, findings and verification outputs, then use a JSON viewer or the Python summary scripts for detailed aggregate inspection.
+
+
+### Cross-platform evidence integrity
+
+GitHub runs can serialize recomputed floating-point summaries slightly differently from a local Python version even when all numerical tolerance checks pass. The master verifier therefore runs regeneration in a temporary copy. Release hashes still validate the exact published bytes; numerical checks still run independently. Do not refresh hashes automatically in CI or treat representation-only drift as changed business findings.
